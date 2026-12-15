@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ساين & سيا | Sign & Sia</title>
+<meta name="claude:search" content="موقع حجز لوحات إعلانية لشركة دعاية وإعلان في مدينة السادات، بالعربي والإنجليزي. الزائر يحجز في 4 خطوات بسيطة: نوع اليفطة بصورتها، ثم المكان بخريطته ومميزاته ونقط اللوحات على خرائط جوجل، ثم العدد والمدة والسعر، ثم بياناته وإرسال الطلب على واتساب. تصميم بألوان هوية الشركة: بنفسجي غامق مع برتقالي دافي للزراير والعناوين والاختيارات والفوتر، وكلام أبيض.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and tidy, one question per screen, short plain words
+   IDEA: a calm counter form: four questions, answered one at a time
+   PICTURE: the real sign photos and location maps, framed in soft grey
+   COLOUR and TYPE: warm beige #ede6da that matches the brochure maps, cream cards #f7f2ea, dark brown text #2b2420, no other colours; IBM Plex Sans Arabic
+   LAYOUT: slim header, one centred card with step counter, one question, choices, back/next at the bottom; prices folded below */
+:root{color-scheme:dark;--bg:#2d0e52;--card:#3a1463;--ink:#ffffff;--mut:#cbb9e0;--line:#552d80;--soft:#47197a;--sel:#4f2484;--hv:#8a62b3;--acc:#ff8a3d}
+.intro h1{color:var(--acc)}.sum .t span,.sum .t b{color:var(--acc)}.al h4 .num{color:var(--acc)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:600;text-wrap:balance}
+.num{direction:ltr;unicode-bidi:isolate}.nw{white-space:nowrap}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:#230a42;border-bottom:4px solid var(--acc)}header .brand{color:#fff}
+.hd{max-width:760px;margin:0 auto;padding:0 16px;height:62px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;margin-inline-end:auto}
+.brand i{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.1);border:0;display:grid;place-items:center}
+.brand img{height:25px}
+.hb{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 12px;min-height:40px;cursor:pointer;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center}
+.intro{text-align:center;padding:34px 0 22px}
+.intro h1{font-size:clamp(24px,4vw,32px)}
+.intro p{color:var(--mut);margin:6px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.top{padding:20px 24px 0}
+.cnt{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}#stepName{color:var(--acc);font-weight:600}
+.bar{height:4px;background:var(--sel);border-radius:4px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .3s}
+.body{padding:22px 24px 26px;min-height:360px}
+.q{font-size:22px;margin-bottom:4px}
+.qh{color:var(--mut);margin:0 0 20px;font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.opt:hover{border-color:var(--hv)}
+.opt.on{border-color:var(--acc);background:rgba(255,138,61,.13)}
+.opt .im{width:64px;height:84px;flex:none;background:var(--soft);border-radius:12px;position:relative}
+.opt .im img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+.opt .tx{flex:1}
+.mt{width:84px;height:84px;border-radius:12px;overflow:hidden;position:relative;flex:none;border:1px solid var(--line);background:var(--soft)}
+.mt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mt.s{width:56px;height:56px}
+.opt h3{font-size:17px}
+.opt p{margin:0;color:var(--mut);font-size:14px}
+.ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--hv);flex:none;display:grid;place-items:center}
+.opt.on .ck{background:var(--acc);border-color:var(--acc)}
+.opt.on .ck::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.st{font-size:13.5px;color:var(--mut);display:inline-flex;align-items:center;gap:6px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:#b9b5ad}
+.st::before{width:9px;height:9px}.st.ok::before{background:#3ccf74}.st.soon::before{background:#f5c02e}.st.no::before{background:#ff5a4f}.st.ok,.st.soon,.st.no{color:var(--ink)}
+.det{margin-top:18px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.det .mp{background:var(--soft);padding:12px;display:flex;justify-content:center}
+.det .mp img{display:block;width:100%;max-width:340px;height:auto;border-radius:10px;border:1px solid var(--line)}
+.det .in{padding:16px 18px}
+.det h4{font-size:17px}
+.det .sub{color:var(--mut);font-size:14px;margin:2px 0 12px}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.feat li::before{content:"—";color:#b9b5ad;margin-inline-end:8px}
+.lk{color:var(--acc);display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+details{margin-top:12px;font-size:14px;color:var(--mut)}
+summary{cursor:pointer;padding:4px 0}
+.pins{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pins a{min-width:34px;height:34px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;text-decoration:none;color:var(--ink);font-size:13px;padding:0 6px}
+.pins a:hover{background:var(--soft)}
+.pick{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;margin-bottom:22px}
+.pick .im{width:52px;height:68px;position:relative;flex:none}
+.pick .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pick b{display:block}.pick small{color:var(--mut)}
+.lbl{font-weight:600;margin:0 0 10px}
+.qty{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.qty button{width:50px;height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
+.qty input{background:var(--card);width:80px;height:50px;text-align:center;border-radius:12px;border:1.5px solid var(--line);font-size:20px;font-weight:600}
+.note{font-size:14px;color:var(--mut);min-height:1.5em;margin-bottom:16px}
+.durs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.du{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;cursor:pointer;text-align:center}
+.du b{display:block;font-weight:600}.du span{font-size:13.5px;color:var(--mut)}
+.du.on{border-color:var(--acc);background:rgba(255,138,61,.13)}
+.sum{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;display:grid;gap:4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum div>span{color:var(--mut)}
+[hidden]{display:none!important}
+.sum .t{font-size:20px;font-weight:700;margin-top:6px}.sum .t span{color:var(--ink)}
+.rev{list-style:none;margin:0 0 6px;padding:0}
+.rev li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rev .im{width:40px;height:52px;position:relative;flex:none}
+.rev .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rev .tx{flex:1;font-size:15px}.rev small{color:var(--mut)}
+.x{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px}
+.add{background:none;border:0;padding:10px 0;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.form{display:grid;gap:14px;margin-top:18px}
+.form label{display:block;font-size:15px;margin-bottom:6px}
+.form input{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--line);padding:8px 14px;font-size:16px;background:var(--card)}
+.form input:focus{border-color:var(--acc);outline:none}
+.err{color:#ff9a8f;font-size:14px;min-height:1.4em;margin-top:8px}
+.priv{color:var(--mut);font-size:13.5px;margin:6px 0 0}
+.nav{display:flex;gap:10px;padding:16px 24px;border-top:1px solid var(--line);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:14px;border:0;background:var(--acc);color:var(--bg);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{background:var(--sel);color:var(--mut);cursor:not-allowed}
+.nav .grow{flex:1}
+.prices{margin:28px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 20px}
+.prices summary{font-weight:600;color:var(--ink);font-size:16px;padding:14px 0}
+table{width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:15px;color:var(--ink)}
+th,td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mut);font-size:14px}
+td:first-child,th:first-child{text-align:start}
+td small{display:block;color:var(--mut);font-size:12px}
+.notes{color:var(--mut);font-size:14px;margin:6px 0 14px;padding-inline-start:18px}
+footer{text-align:center;color:#2d0e52;background:var(--acc);font-size:14px;font-weight:500;padding:22px 16px 26px;margin-top:30px}
+footer a,footer .admlink{color:#2d0e52}
+@media(max-width:560px){.mt{width:64px;height:64px}.mt.s{width:48px;height:48px}.opt{gap:10px;padding:10px}.top{padding:16px 16px 0}.body{padding:18px 16px 22px}.nav{padding:12px 16px}.btn{padding:10px 18px}}
+.adm{padding:22px 22px 26px}.adm h2{margin:0 0 4px;font-size:22px}.adm .qh{margin-bottom:14px}
+.al{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--soft)}
+.al h4{margin:0 0 8px;font-size:16px}.al h4 small{color:var(--mut);font-weight:400;font-size:13px;margin-inline-start:6px}
+.ar{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:8px}.ar label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mut);gap:3px}
+.ar input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;min-height:42px}
+.ar input[type=number]{width:76px}.ar input[type=date]{width:150px}.ar .x{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:42px;padding:0 12px;cursor:pointer}
+.ab{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ab .btn{min-height:40px;padding:6px 16px;font-size:14.5px}.ab .ok{font-size:13.5px;color:var(--mut)}
+.admlink{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:0}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <a class="brand" href="#"><i><img src="img/logo.webp" alt="Sign & Sia"></i><span data-t="brand"></span></a>
+  <button class="hb" id="lang"></button>
+  <a class="hb num" href="https://wa.me/201093818303" target="_blank" rel="noopener">01093818303</a>
+</div></header>
+
+<main class="wrap">
+  <div class="intro"><h1 data-t="heroT"></h1><p data-t="heroP"></p></div>
+  <div class="card" id="card">
+    <div class="top"><div class="cnt"><span id="cnt"></span><span id="stepName"></span></div><div class="bar"><i id="barI"></i></div></div>
+    <div class="body" id="body"></div>
+    <div class="nav"><button class="btn ghost" id="back" data-t="back"></button><span class="grow"></span><button class="btn" id="next"></button><a class="btn" id="wa" target="_blank" rel="noopener" href="#" hidden data-t="wa"></a></div>
+  </div>
+  <details class="prices"><summary data-t="prT"></summary><div style="overflow-x:auto"><table id="ptable"></table></div>
+    <ul class="notes"><li data-t="n0"></li><li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li><li data-t="n4"></li></ul></details>
+  <div class="card adm" id="adm" hidden></div>
+</main>
+<footer><span data-t="foot"></span> · <a class="num" href="https://wa.me/201093818303" target="_blank" rel="noopener">01093818303</a> · <a class="num" href="https://wa.me/201107272722" target="_blank" rel="noopener">01107272722</a> · <button class="admlink" id="admBtn">للإدارة</button></footer>
+
+<script>
+{
+const PTS={"1":[[30.366909,30.494915],[30.36671,30.495038],[30.366525,30.495143],[30.366291,30.495245],[30.366038,30.495349],[30.365673,30.495482],[30.366038,30.494798],[30.365772,30.494943],[30.365386,30.495107],[30.364963,30.495233],[30.36457,30.495311],[30.364237,30.495337],[30.363752,30.495331]],"2":[[30.377131,30.50972],[30.377129,30.509905],[30.377159,30.510032],[30.377175,30.510158],[30.377191,30.510268],[30.377196,30.510608],[30.37716,30.51043],[30.37717,30.510768],[30.377208,30.510967],[30.377187,30.511126],[30.377227,30.511413],[30.377214,30.511256],[30.377286,30.511599],[30.377305,30.511784],[30.377401,30.511904],[30.37745,30.512084],[30.377564,30.512219],[30.37769,30.512411],[30.377914,30.512588],[30.378109,30.512875]],"3":[[30.384572,30.521067],[30.384822,30.521059],[30.384836,30.521353],[30.385139,30.521614],[30.385943,30.522009],[30.386578,30.521904],[30.386944,30.522116],[30.385084,30.521299],[30.385344,30.521508],[30.385386,30.521812],[30.385614,30.521668],[30.38567,30.521933],[30.385862,30.521772],[30.386098,30.521853],[30.386172,30.522075],[30.386347,30.521881],[30.386422,30.522099],[30.386657,30.522107],[30.386801,30.521916],[30.387075,30.521929]],"4":[[30.371249,30.501094],[30.371099,30.500945],[30.370993,30.500775],[30.370849,30.500639],[30.371482,30.501328],[30.37157,30.501504],[30.371738,30.501582],[30.371837,30.501758],[30.371983,30.501864],[30.372076,30.502044],[30.372231,30.502151],[30.372303,30.502348]],"5":[[30.38354,30.519285],[30.383625,30.519186],[30.383703,30.519086],[30.383779,30.519001],[30.383868,30.518899],[30.383945,30.518804],[30.384029,30.51871]],"6":[[30.398117,30.51416],[30.398018,30.514153],[30.39802,30.51405],[30.397918,30.514041],[30.397918,30.51394],[30.397823,30.513922],[30.397799,30.513802],[30.397688,30.513768],[30.397664,30.513665],[30.397552,30.513616],[30.397537,30.513496],[30.397433,30.513472],[30.397421,30.513365],[30.397306,30.51332],[30.393888,30.509415],[30.393831,30.509271],[30.393712,30.509212],[30.393674,30.509091],[30.393562,30.50904],[30.393519,30.508927],[30.394159,30.509711],[30.394249,30.509734],[30.39428,30.509859],[30.394398,30.509894],[30.394463,30.510067],[30.394574,30.510089],[30.394612,30.510248],[30.394767,30.51032]],"7":[[30.383741,30.497769],[30.383671,30.497719],[30.383636,30.497598],[30.383533,30.497564],[30.38348,30.497429],[30.383361,30.497381],[30.383349,30.497247],[30.38399,30.498042],[30.384061,30.498171],[30.38421,30.498261],[30.384314,30.498469],[30.384491,30.498574],[30.384568,30.498752],[30.384705,30.498829],[30.384772,30.498997],[30.384927,30.499081]],"8":[[30.357201,30.519456],[30.357253,30.519622],[30.357197,30.519542],[30.357193,30.519711],[30.357258,30.519849],[30.357179,30.519969],[30.357256,30.520103],[30.357165,30.520199],[30.357272,30.520325],[30.357177,30.520468],[30.357258,30.520686],[30.357176,30.520784],[30.357254,30.521016]],"9":[[30.35713,30.529233],[30.357304,30.529458],[30.357285,30.529098],[30.357235,30.528908],[30.357289,30.528734],[30.357257,30.528579],[30.357285,30.528479],[30.357258,30.528362],[30.35729,30.528244],[30.357264,30.528129],[30.357299,30.528019],[30.357263,30.527896],[30.357013,30.529492]],"10":[[30.342881,30.497677],[30.343166,30.497744],[30.34358,30.497835],[30.343861,30.497909],[30.344111,30.497971],[30.344377,30.498041],[30.344614,30.498099],[30.344834,30.49815],[30.345074,30.498216],[30.345294,30.49828],[30.345519,30.498343],[30.345745,30.498389],[30.345981,30.498453],[30.346245,30.498504],[30.346489,30.498568]],"11":[[30.360543,30.495684]],"12":[[30.360954,30.503355]],"13":[[30.368648,30.506563]],"14":[[30.37738,30.504297],[30.376655,30.503927]],"15":[[30.377739,30.504715],[30.377292,30.504641]],"16":[[30.370464,30.494915],[30.370732,30.4955],[30.370954,30.496324],[30.371702,30.497712],[30.372044,30.49823]],"17":[[30.36396,30.488213],[30.364081,30.487941],[30.364197,30.487677],[30.364325,30.487378],[30.36445,30.487105],[30.364568,30.486818],[30.364691,30.48654],[30.364815,30.486255],[30.364927,30.485999],[30.365057,30.485712],[30.365183,30.485404],[30.365294,30.485163],[30.365421,30.484866],[30.365546,30.484592],[30.365667,30.484318],[30.365798,30.484023],[30.365914,30.483757],[30.366059,30.483395],[30.366236,30.483042],[30.366515,30.482428],[30.366829,30.481769]]};
+const T={
+ar:{brand:'ساين & سيا',heroT:'احجز لوحتك الإعلانية في مدينة السادات',heroP:'4 خطوات بسيطة، وطلبك يوصلنا على واتساب.',steps:['نوع اليفطة','المكان','العدد والمدة','بياناتك'],cnt:(a,b)=>`خطوة ${a} من ${b}`,
+ q1:'اختار نوع اليفطة',h1:'كل نوع بصورته ومقاساته.',q2:'اختار المكان',h2:'دوس على المكان علشان تشوف خريطته ومميزاته.',q3:'العدد والمدة',h3:'السعر بيتحسب لوحده.',q4:'بياناتك',h4:'راجع طلبك واكتب اسمك ورقمك.',
+ from:'يبدأ من',egp:'جنيه',egpm:'جنيه في الشهر',cm:'سم',avail:n=>`${n} متاحة الآن`,bookedTo:d=>`محجوزة حتى ${d}`,soon:(n,d)=>`تفضى خلال ${n} يوم (${d})`,panels:n=>`${n} لوحة`,locs:n=>`${n} مكان`,
+ gmaps:'افتح المكان على خرائط جوجل ↗',pins:n=>`مكان كل لوحة على الخريطة (${n})`,
+ fQty:'عدد اللوحات',fDur:'مدة الحجز',of:n=>`من ${n} لوحة`,qWarn:(a,d)=>`المتاح الآن ${a}، والباقي يبدأ من ${d}.`,qNone:d=>`كلها محجوزة الآن، والحجز يبدأ من ${d}.`,
+ months:n=>n==12?'12 شهر':`${n} شهور`,cash:'كاش 12 شهر',perM:'سعر اللوحة في الشهر',dp:p=>`المقدم ${p}%`,rest:'الباقي أقساط',restC:'الباقي بعد التسليم',tot:'الإجمالي',grand:'إجمالي الطلب',remove:'حذف',more:'+ أضف مكان تاني',
+ rName:'الاسم',rPhone:'رقم الموبايل',rCo:'الشركة (اختياري)',wa:'ابعت على واتساب',priv:'بياناتك بتتحفظ على جهازك بس.',eName:'اكتب اسمك.',ePhone:'اكتب رقم موبايل صحيح، 11 رقم يبدأ بـ 01.',
+ next:'التالي',back:'رجوع',prT:'جدول الأسعار',size:'المقاس',n0:'عرض كاش لمقاس 140 × 90: 1,500 جنيه في الشهر لمدة 12 شهر، مقدم 50% والباقي بعد التسليم.',n1:'كل الباقات تشمل تصميم وتغيير البانر لأول مرة.',n2:'الخامة بانر عاكس.',n3:'كل اللوحات عليها طبقة حماية ضد الكسر.',n4:'مقدم 3 شهور 35%، و6 و12 شهر 25%، ومتاح تقسيط 25% كل 3 شهور.',
+ foot:'ساين & سيا للدعاية والإعلان · مدينة السادات',mH:'طلب حجز لوحات - ساين & سيا',mN:'الاسم',mP:'الموبايل',mC:'الشركة',mL:'الطلبات',mT:'الإجمالي',mD:'المقدم'},
+en:{brand:'Sign & Sia',heroT:'Book your billboard in Sadat City',heroP:'4 simple steps, and your request reaches us on WhatsApp.',steps:['Sign type','Location','Quantity','Your details'],cnt:(a,b)=>`Step ${a} of ${b}`,
+ q1:'Choose the sign type',h1:'Each type with its photo and sizes.',q2:'Choose the location',h2:'Tap a location to see its map and highlights.',q3:'Quantity and duration',h3:'The price is worked out for you.',q4:'Your details',h4:'Check your request and add your name and number.',
+ from:'From',egp:'EGP',egpm:'EGP per month',cm:'cm',avail:n=>`${n} available now`,bookedTo:d=>`Booked until ${d}`,soon:(n,d)=>`Free in ${n} days (${d})`,panels:n=>`${n} panels`,locs:n=>`${n} locations`,
+ gmaps:'Open on Google Maps ↗',pins:n=>`Each panel on the map (${n})`,
+ fQty:'Number of panels',fDur:'Booking duration',of:n=>`of ${n} panels`,qWarn:(a,d)=>`${a} are free now; the rest start from ${d}.`,qNone:d=>`All booked now; your booking would start from ${d}.`,
+ months:n=>`${n} months`,cash:'Cash, 12 months',perM:'Per panel per month',dp:p=>`Down payment ${p}%`,rest:'Rest in installments',restC:'Rest on delivery',tot:'Total',grand:'Request total',remove:'Remove',more:'+ Add another location',
+ rName:'Name',rPhone:'Mobile number',rCo:'Company (optional)',wa:'Send on WhatsApp',priv:'Your details stay on this device only.',eName:'Please enter your name.',ePhone:'Enter a valid mobile number: 11 digits starting with 01.',
+ next:'Next',back:'Back',prT:'Price table',size:'Size',n0:'Cash offer for 140 × 90: 1,500 EGP a month for 12 months, 50% down and the rest on delivery.',n1:'All packages include designing and changing the banner the first time.',n2:'Backlit banner material.',n3:'Every panel has an anti-break protective layer.',n4:'3 months: 35% down; 6 and 12 months: 25%; installments of 25% every 3 months.',
+ foot:'Sign & Sia Advertising · Sadat City',mH:'Billboard booking request - Sign & Sia',mN:'Name',mP:'Mobile',mC:'Company',mL:'Items',mT:'Total',mD:'Down payment'}
+};
+const TYPES={gold:{ar:'يافطة دهبية',en:'Gold sign',img:'img/gold.webp',from:2000,sizes:['140×90','210×120']},grid:{ar:'يافطة دهبية بشبكة',en:'Gold sign with grille',img:'img/grid.webp',from:2000,sizes:['140×90','300×165']},mega:{ar:'ميجا',en:'Mega',img:'img/mega.webp',from:7000,sizes:['400×200']}};
+const PRICES={'140×90':[[3,2700,35],[6,2400,25],[12,2000,25]],'210×120':[[3,3500,35],[6,3200,25],[12,2800,25]],'300×165':[[3,7500,35],[6,5500,25],[12,4500,25]],'400×200':[[3,9500,35],[6,8000,25],[12,7000,25]]};
+const CASH={'140×90':1500};
+const L=[
+{ar:'منطقة بلازا',arL:'',en:'Plaza Area',enL:'',size:'300×165',type:'grid',g:[[13,'2027-10-01']],f:[["على مدخل مدينة السادات", "At the Sadat City entrance"], ["أمام ممشى بلازا إستريب السياحي", "Opposite the Plaza Strip tourist walkway"], ["بجوار المسطح وكمبوند بابل العمراني", "Next to the green area and Babel compound"]]},
+{ar:'المحور المركزي القديم',arL:'مول بيراميدز - كمبوند زهوة - مول دبي',en:'Old Central Axis',enL:'Pyramids Mall · Zahwa Compound · Dubai Mall',size:'140×90',type:'gold',g:[[20,'2027-08-15']],f:[["من أهم شوارع المدينة الرئيسية", "One of the city's main streets"], ["في اتجاه جامعة مدينة السادات والمنطقة الـ7 والـ15", "Heading to Sadat City University and Districts 7 and 15"], ["أمام كمبوند زهوة ومول بوليفارد السادات", "Opposite Zahwa compound and Boulevard Sadat Mall"], ["أمام مجمع المعاهد", "Opposite the Institutes Complex"]]},
+{ar:'المحور المركزي القديم',arL:'مول الديب - أمام كمبوند جذور',en:'Old Central Axis',enL:'El Deeb Mall · opposite Gozour Compound',size:'140×90',type:'gold',g:[[20,'2027-11-23']],f:[["من أهم شوارع المدينة الرئيسية", "One of the city's main streets"], ["في اتجاه جامعة مدينة السادات والمنطقة الـ15", "Heading to Sadat City University and District 15"], ["أمام كمبوند جذور السادات", "Opposite Gozour Sadat compound"], ["بعد مول الديب", "Just after El Deeb Mall"]]},
+{ar:'المحور المركزي القديم',arL:'أمام مول الزهور - القسم',en:'Old Central Axis',enL:'Opposite El Zohour Mall · Police station',size:'140×90',type:'gold',g:[[12,'2027-12-01']],f:[["من أكثر النقط الحيوية في المدينة", "One of the busiest spots in the city"], ["أمام مول الزهور والقسم", "Opposite El Zohour Mall and the police station"], ["بجوار مول الداون تاون", "Next to Downtown Mall"], ["أمام إشارة مرور", "Facing a traffic light"]]},
+{ar:'طريق الكنيسة',arL:'أمام مول الديب - طريق المنطقة 14 - الكنيسة',en:'Church Road',enL:'Opposite El Deeb Mall · Zone 14 road · Church',size:'140×90',type:'grid',g:[[7,null]],f:[["على طريق المنطقة الـ14", "On the District 14 road"], ["أمام مول الديب", "Opposite El Deeb Mall"], ["في اتجاه كنيسة السيدة مريم", "Heading to the Virgin Mary Church"]]},
+{ar:'المحور المركزي الجديد',arL:'سيتي كلوب - مدرسة فيوتشر',en:'New Central Axis',enL:'City Club · Future School',size:'140×90',type:'grid',g:[[8,'2027-02-01'],[14,'2027-03-20'],[6,null]],f:[["على المحور المركزي الجديد", "On the New Central Axis"], ["أمام مخرج نادي سيتي كلوب", "Opposite the City Club exit"], ["أمام مدرسة فيوتشر مباشرة", "Directly opposite Future School"]]},
+{ar:'المحور المركزي الجديد',arL:'مدخل جامعة الريادة - أمام بنزينة بترومين',en:'New Central Axis',enL:'Al Ryada University entrance · opposite Petromin station',size:'140×90',type:'grid',g:[[9,'2027-08-15'],[7,'2027-02-01']],f:[["على المحور المركزي الجديد", "On the New Central Axis"], ["أمام بنزينة بترومين ومدخل الريادة", "Opposite Petromin station and the Al Ryada entrance"], ["أمام ميدان نجم جروب", "Opposite Nagm Group square"]]},
+{ar:'طريق البراميتر',arL:'أمام جهاز مدينة السادات',en:'Perimeter Road',enL:'Opposite Sadat City Authority',size:'140×90',type:'gold',g:[[13,'2027-02-01']],f:[["مكان حيوي على طريق البراميتر", "A lively spot on the Perimeter Road"], ["أمام جهاز مدينة السادات", "Opposite the Sadat City Authority"], ["أمام دورانين", "Facing two U-turns"]]},
+{ar:'مدخل مدينة السادات',arL:'أمام دوران بريما',en:'Sadat City Entrance',enL:'Opposite Prima roundabout',size:'140×90',type:'gold',g:[[13,'2027-01-01']],f:[["على مدخل مدينة السادات من ناحية ميدان بريما", "At the Sadat City entrance, by Prima square"], ["في أول طريق البراميتر", "At the start of the Perimeter Road"]]},
+{ar:'المدخل السكني',arL:'بعد الكارتة مباشرة',en:'Residential Entrance',enL:'Right after the toll gate',size:'210×120',type:'gold',g:[[15,'2027-03-20']],f:[["من أهم مداخل مدينة السادات", "One of the main entrances to Sadat City"], ["على المدخل السكني للمدينة", "On the city's residential entrance"], ["أمام المجموعة الفرنسية", "Opposite the French Group"]]},
+{ar:'المدخل السكني',arL:'أمام تمثال الرئيس السادات - مدخل الموقف',en:'Residential Entrance',enL:'Opposite the Sadat statue · bus station entrance',size:'400×200',type:'mega',g:[[1,'2027-03-20']],f:[["في آخر المدخل السكني", "At the end of the residential entrance"], ["بجوار تمثال السادات", "Next to the Sadat statue"], ["أمام مدخل الموقف", "Opposite the bus station entrance"]]},
+{ar:'ميدان الساعة',arL:'مدخل الموقف - مدخل شارع أبو بكر الصديق',en:'Clock Square',enL:'Bus station entrance · Abu Bakr El Seddik St.',size:'400×200',type:'mega',g:[[1,'2027-03-20']],f:[["في ميدان الساعة", "In Clock Square"], ["في آخر شارع أبو بكر الصديق", "At the end of Abu Bakr El Seddik St."], ["أمام الموقف", "Opposite the bus station"]]},
+{ar:'المنطقة الثالثة',arL:'بجوار المستشفى التخصصي - مدخل المحكمة',en:'Third District',enL:'Next to the Specialized Hospital · court entrance',size:'400×200',type:'mega',g:[[1,'2027-03-20']],f:[["من أكثر الأماكن زحمة في المدينة", "One of the most crowded places in the city"], ["بجوار المستشفى التخصصي", "Next to the Specialized Hospital"], ["أمام سوق المنطقة الـ3", "Opposite the District 3 market"], ["بجوار المحكمة والبريد المصري", "Next to the court and Egypt Post"]]},
+{ar:'شارع طه حسين',arL:'أمام كلية الطب البيطري - مدخل الداون تاون',en:'Taha Hussein St.',enL:'Opposite Faculty of Veterinary Medicine · Downtown entrance',size:'400×200',type:'mega',g:[[2,'2027-03-20']],f:[["على مدخل المدينة", "At the city entrance"], ["بجوار كلية الطب البيطري", "Next to the Faculty of Veterinary Medicine"], ["أمام مسطح الـ5", "Opposite the District 5 green area"], ["قبل مول الداون تاون بخطوات وفي اتجاهه", "A few steps before Downtown Mall, facing traffic heading to it"]]},
+{ar:'شارع طه حسين',arL:'أمام مول الداون تاون - حزب الجبهة الوطنية',en:'Taha Hussein St.',enL:'Opposite Downtown Mall · National Front Party',size:'400×200',type:'mega',g:[[2,'2027-09-01']],f:[["أمام حزب الجبهة الوطنية", "Opposite the National Front Party"], ["بجوار مول الداون تاون", "Next to Downtown Mall"], ["في اتجاه كمبوند Nest", "Heading to Nest compound"]]},
+{ar:'شارع طه حسين',arL:'أمام المجمع الإسلامي - شركة الكهربا',en:'Taha Hussein St.',enL:'Opposite the Islamic Complex · Electricity Company',size:'400×200',type:'mega',g:[[5,'2027-01-01']],f:[["في آخر شارع طه حسين", "At the end of Taha Hussein St."], ["أمام المجمع الإسلامي، من أقدم معالم السادات", "Opposite the Islamic Complex, one of Sadat City's oldest landmarks"], ["أمام مول مزايا ومول كايرو ومول حليم ومول ليدر", "Opposite Mazaya, Cairo, Halim and Leader malls"], ["بجوار شركة الكهرباء وحي المال والأعمال", "Next to the Electricity Company and the business district"]]},
+{ar:'شارع النخبة',arL:'أمام كمبوند رواسي - كمبوند اي فيلا',en:'El Nokhba St.',enL:'Opposite Rawasy Compound · iVilla Compound',size:'210×120',type:'gold',g:[[20,null]],f:[["على شارع النخبة", "On El Nokhba St."], ["أمام كمبوند رواسي وكمبوند اي فيلا", "Opposite Rawasy and iVilla compounds"]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=ls.get('ss-lang','ar'),step=0,type=null,loc=null,n=1,plan='12',cart=[],acc=ls.get('ss-acc',{name:'',phone:'',co:''});
+const t=(k,...a)=>{const v=T[lang][k];return typeof v==='function'?v(...a):v};
+const fmt=x=>Number(x).toLocaleString('en-US');
+const today=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())})();
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fd=s=>{const d=pd(s);return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`};
+const szT=s=>`<span class="num nw">${s.replace('×',' × ')}</span> ${t('cm')}`;
+const szP=s=>`${s.replace('×',' × ')} ${t('cm')}`;
+const total=l=>l.g.reduce((a,g)=>a+g[0],0);
+const free=l=>l.g.reduce((a,[c,u])=>a+(!u||pd(u)<=today?c:0),0);
+const booked=l=>l.g.filter(([,u])=>u&&pd(u)>today).sort((a,b)=>pd(a[1])-pd(b[1]));
+const nm=l=>lang==='ar'?l.ar:l.en,lm=l=>lang==='ar'?l.arL:l.enL;
+const full=l=>nm(l)+(lm(l)?' – '+lm(l):'');
+const status=l=>{const fr=free(l);if(fr)return `<span class="st ok">${t('avail',fr)}</span>`;const u=booked(l)[0][1],dd=Math.round((pd(u)-today)/864e5);return dd<=30?`<span class="st soon">${t('soon',dd,fd(u))}</span>`:`<span class="st no">${t('bookedTo',fd(u))}</span>`};
+const gm=(a,b)=>`https://www.google.com/maps/search/?api=1&query=${a},${b}`;
+const center=i=>{const p=PTS[i+1];return [p.reduce((a,x)=>a+x[0],0)/p.length,p.reduce((a,x)=>a+x[1],0)/p.length].map(v=>v.toFixed(6))};
+const opts=l=>{const o=PRICES[l.size].map(([m,p,d])=>({k:String(m),m,p,d,lab:t('months',m)}));if(CASH[l.size])o.push({k:'cash',m:12,p:CASH[l.size],d:50,lab:t('cash'),cash:1});return o};
+function item(){const l=L[loc],o=opts(l).find(o=>o.k===plan)||opts(l)[2];const q=Math.max(1,Math.min(total(l),n));const tv=o.p*o.m*q;return{loc,n:q,plan:o.k,lab:o.lab,m:o.m,p:o.p,d:o.d,cash:!!o.cash,total:tv,dp:Math.round(tv*o.d/100)}}
+const items=()=>step===3?cart:cart;
+
+function chrome(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t];if(typeof v==='string')e.textContent=v});
+  $('lang').textContent=lang==='ar'?'English':'عربي';
+  document.title=lang==='ar'?'ساين & سيا | احجز لوحتك في مدينة السادات':'Sign & Sia | Book a billboard in Sadat City';
+  $('ptable').innerHTML=`<thead><tr><th>${t('size')}</th>${[3,6,12].map(m=>`<th>${t('months',m)}</th>`).join('')}</tr></thead><tbody>${Object.entries(PRICES).map(([s,ps])=>`<tr><td>${szT(s)}</td>${ps.map(([m,p])=>`<td><span class="num">${fmt(p)}</span><small><span class="num">${fmt(p*m)}</span> ${t('egp')}</small></td>`).join('')}</tr>`).join('')}</tbody>`;
+  render();
+}
+function render(){
+  $('cnt').textContent=t('cnt',step+1,4);$('stepName').textContent=t('steps')[step];$('barI').style.width=((step+1)/4*100)+'%';
+  const b=$('body');
+  if(step===0){
+    b.innerHTML=`<h2 class="q">${t('q1')}</h2><p class="qh">${t('h1')}</p><div class="opts">${Object.entries(TYPES).map(([k,p])=>{const c=L.filter(l=>l.type===k);return `<button class="opt ${k===type?'on':''}" data-ty="${k}"><span class="im"><img src="${p.img}" alt=""></span><span class="tx"><h3>${esc(p[lang])}</h3><p>${p.sizes.map(szT).join(' · ')}</p><p>${t('from')} <span class="num">${fmt(p.from)}</span> ${t('egpm')} · ${t('locs',c.length)}</p></span><span class="ck"></span></button>`}).join('')}</div>`;
+  }
+  if(step===1){
+    const p=TYPES[type];
+    b.innerHTML=`<h2 class="q">${t('q2')}</h2><p class="qh">${t('h2')}</p><div class="opts">${L.map((l,i)=>({l,i})).filter(({l})=>l.type===type).map(({l,i})=>`<button class="opt ${i===loc?'on':''}" data-loc="${i}"><span class="mt"><img src="img/maps/${i+1}.webp" alt="" loading="lazy"></span><span class="im" style="width:40px;height:54px"><img src="${p.img}" alt=""></span><span class="tx"><h3>${esc(nm(l))}</h3>${lm(l)?`<p>${esc(lm(l))}</p>`:''}<p>${szT(l.size)} · ${t('panels',total(l))} · ${status(l)}</p></span><span class="ck"></span></button>`).join('')}</div>${loc!==null?detail():''}`;
+  }
+  if(step===2){
+    const l=L[loc],c=item(),fr=free(l),bk=booked(l);n=c.n;
+    b.innerHTML=`<h2 class="q">${t('q3')}</h2><p class="qh">${t('h3')}</p>${pick(l)}
+      <p class="lbl">${t('fQty')}</p><div class="qty"><button id="qm" aria-label="-">−</button><input id="qty" type="number" min="1" max="${total(l)}" value="${c.n}" inputmode="numeric"><button id="qp" aria-label="+">+</button><span style="color:var(--mut)">${t('of',total(l))}</span></div>
+      <div class="note" id="qnote">${fr===0?t('qNone',fd(bk[0][1])):c.n>fr?t('qWarn',fr,fd(bk[0][1])):''}</div>
+      <p class="lbl">${t('fDur')}</p><div class="durs">${opts(l).map(o=>`<button class="du ${o.k===c.plan?'on':''}" data-pl="${o.k}"><b>${esc(o.lab)}</b><span><span class="num">${fmt(o.p)}</span> ${t('egpm')}</span></button>`).join('')}</div>
+      <div class="sum" id="sum">${sum(c)}</div>`;
+    $('qty').oninput=()=>{const v=parseInt($('qty').value);if(v){n=v;const c2=item();$('sum').innerHTML=sum(c2);$('qnote').textContent=fr===0?t('qNone',fd(bk[0][1])):c2.n>fr?t('qWarn',fr,fd(bk[0][1])):''}};
+    $('qty').onblur=render;$('qm').onclick=()=>{n=Math.max(1,n-1);render()};$('qp').onclick=()=>{n++;render()};
+  }
+  if(step===3){
+    const g=cart.reduce((a,c)=>a+c.total,0),d=cart.reduce((a,c)=>a+c.dp,0);
+    b.innerHTML=`<h2 class="q">${t('q4')}</h2><p class="qh">${t('h4')}</p>
+      <ul class="rev">${cart.map((c,i)=>{const l=L[c.loc];return `<li><span class="mt s"><img src="img/maps/${c.loc+1}.webp" alt=""></span><span class="im"><img src="${TYPES[l.type].img}" alt=""></span><span class="tx"><b>${esc(full(l))}</b><br><small><span class="num">${c.n}</span> × ${szT(l.size)} · ${esc(c.lab)}</small></span><span style="text-align:end"><b><span class="num">${fmt(c.total)}</span> ${t('egp')}</b><br><button class="x" data-rm="${i}">${t('remove')}</button></span></li>`}).join('')}</ul>
+      <button class="add" id="more">${t('more')}</button>
+      <div class="sum" style="margin-top:6px"><div><span>${lang==='ar'?'إجمالي المقدم':'Total down payment'}</span><b><span class="num">${fmt(d)}</span> ${t('egp')}</b></div><div class="t"><span>${t('grand')}</span><b><span class="num">${fmt(g)}</span> ${t('egp')}</b></div></div>
+      <div class="form"><div><label for="fn">${t('rName')}</label><input id="fn" autocomplete="name"></div><div><label for="fp">${t('rPhone')}</label><input id="fp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div><div><label for="fc">${t('rCo')}</label><input id="fc" autocomplete="organization"></div></div>
+      <div class="err" id="err"></div><p class="priv">${t('priv')}</p>`;
+    $('fn').value=acc.name||'';$('fp').value=acc.phone||'';$('fc').value=acc.co||'';
+    ['fn','fp','fc'].forEach(id=>$(id).oninput=()=>{$('err').textContent='';updWa()});
+    $('more').onclick=()=>{type=null;loc=null;go(0)};
+    updWa();
+  }
+  $('back').style.visibility=step===0?'hidden':'visible';
+  $('next').hidden=step===3;$('wa').hidden=step!==3;
+  $('next').textContent=t('next');
+  $('next').disabled=(step===0&&!type)||(step===1&&loc===null)||(step===3&&!cart.length);
+  $('wa').classList.toggle('dis',!cart.length);
+}
+function detail(){
+  const l=L[loc],c=center(loc),pts=PTS[loc+1];
+  return `<div class="det" id="det"><div class="mp"><img src="img/maps/${loc+1}.webp" alt="${esc(full(l))}"></div><div class="in">
+    <h4>${esc(nm(l))}</h4><p class="sub">${lm(l)?esc(lm(l))+' · ':''}${status(l)}</p>
+    <ul class="feat">${l.f.map(x=>`<li>${esc(x[lang==='ar'?0:1])}</li>`).join('')}</ul>
+    <a class="lk" href="${gm(c[0],c[1])}" target="_blank" rel="noopener">${t('gmaps')}</a>
+    <details><summary>${t('pins',pts.length)}</summary><div class="pins">${pts.map((p,k)=>`<a class="num" href="${gm(p[0],p[1])}" target="_blank" rel="noopener">${k+1}</a>`).join('')}</div></details>
+  </div></div>`;
+}
+const pick=l=>`<div class="pick"><span class="mt s"><img src="img/maps/${loc+1}.webp" alt=""></span><span class="im"><img src="${TYPES[l.type].img}" alt=""></span><span><b>${esc(full(l))}</b><small>${esc(TYPES[l.type][lang])} · ${szT(l.size)}</small></span></div>`;
+const sum=c=>`<div><span>${t('perM')}</span><b><span class="num">${fmt(c.p)}</span> ${t('egp')}</b></div><div><span>${t('dp',c.d)}</span><b><span class="num">${fmt(c.dp)}</span> ${t('egp')}</b></div><div><span>${c.cash?t('restC'):t('rest')}</span><b><span class="num">${fmt(c.total-c.dp)}</span> ${t('egp')}</b></div><div class="t"><span>${t('tot')}</span><b><span class="num">${fmt(c.total)}</span> ${t('egp')}</b></div>`;
+function form(){const name=$('fn').value.trim(),phone=$('fp').value.replace(/[\s-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return{name,phone,co:$('fc').value.trim(),ok:!!name&&/^(\+?20)?01[0125]\d{8}$/.test(phone)}}
+function msg(a){const g=cart.reduce((s,c)=>s+c.total,0),d=cart.reduce((s,c)=>s+c.dp,0);
+  return `${t('mH')}\n\n${t('mN')}: ${a.name}\n${t('mP')}: ${a.phone}${a.co?`\n${t('mC')}: ${a.co}`:''}\n\n${t('mL')}:\n`+cart.map((c,i)=>`${i+1}) ${full(L[c.loc])}\n   ${c.n} × ${szP(L[c.loc].size)} · ${c.lab} · ${fmt(c.p)} ${t('egpm')} = ${fmt(c.total)} ${t('egp')}`).join('\n')+`\n\n${t('mD')}: ${fmt(d)} ${t('egp')}\n${t('mT')}: ${fmt(g)} ${t('egp')}`}
+function updWa(){const f=form();$('wa').href=f.ok&&cart.length?'https://wa.me/201093818303?text='+encodeURIComponent(msg(f)):'#'}
+function go(s){step=s;render();const r=$('card').getBoundingClientRect();if(r.top<0)$('card').scrollIntoView({behavior:'smooth'})}
+
+$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';ls.set('ss-lang',lang);chrome();if(admOpen)admRender()};
+$('body').addEventListener('click',e=>{
+  const ty=e.target.closest('[data-ty]');if(ty){if(type!==ty.dataset.ty){type=ty.dataset.ty;loc=null}render();return}
+  const lc=e.target.closest('[data-loc]');if(lc){loc=+lc.dataset.loc;n=Math.max(1,free(L[loc]));plan='12';render();$('det').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  const pl=e.target.closest('[data-pl]');if(pl){plan=pl.dataset.pl;render();return}
+  const rm=e.target.closest('[data-rm]');if(rm){cart.splice(+rm.dataset.rm,1);render()}});
+$('back').onclick=()=>{if(step===3&&cart.length){const c=cart.pop();loc=c.loc;type=L[c.loc].type;n=c.n;plan=c.plan}go(step-1)};
+$('next').onclick=()=>{if(step===2){const c=item();const i=cart.findIndex(x=>x.loc===c.loc);if(i>-1)cart[i]=c;else cart.push(c)}go(step+1)};
+$('wa').onclick=e=>{if(!cart.length){e.preventDefault();return}const f=form();
+  if(!f.name){e.preventDefault();$('err').textContent=t('eName');return $('fn').focus()}
+  if(!f.ok){e.preventDefault();$('err').textContent=t('ePhone');return $('fp').focus()}
+  acc={name:f.name,phone:f.phone,co:f.co};ls.set('ss-acc',acc);$('wa').href='https://wa.me/201093818303?text='+encodeURIComponent(msg(f))};
+/* ---- admin: booking dates saved in the artifact database (owner-only writes) ---- */
+const DEF=L.map(l=>l.g.map(g=>g.slice()));let DB=null,admOpen=false;
+const fromDoc=d=>Array.isArray(d&&d.g)?d.g.map(x=>[Math.max(0,parseInt(x.c)||0),x.u||null]).filter(x=>x[0]>0):null;
+function applyDocs(docs){L.forEach((l,i)=>{l.g=DEF[i].map(g=>g.slice())});docs.forEach(d=>{const m=/^l(\d+)$/.exec(d.id);if(!m)return;const i=+m[1]-1,g=fromDoc(d.data());if(L[i]&&g&&g.length)L[i].g=g});if(!admOpen)render()}
+(async()=>{try{const db=await claude.use('db');if(!db)return;DB=db;db.collection('bookings').onSnapshot(q=>applyDocs(q.docs),()=>{})}catch(e){}})();
+const AT={ar:{h:'تعديل الحجوزات',p:'لكل مكان: اكتب عدد اللوحات وتاريخ نهاية حجزها. سيب التاريخ فاضي لو اللوحات متاحة. وبعدين دوس حفظ.',c:'عدد اللوحات',u:'محجوزة لحد',add:'+ مجموعة تانية',save:'حفظ',saved:'اتحفظ ✓',saving:'بيتحفظ…',bad:'مش متحفظ: الحفظ للمالك بس، ولازم تكون داخل على حسابك في Claude.',nodb:'الحفظ مش شغال هنا. افتح الموقع من حسابك في Claude.',close:'رجوع للموقع',rm:'حذف',reset:'رجّع زي البروشور'},
+en:{h:'Edit bookings',p:'For each location: enter the panel count and the date its booking ends. Leave the date empty if the panels are free. Then press Save.',c:'Panels',u:'Booked until',add:'+ Another group',save:'Save',saved:'Saved ✓',saving:'Saving…',bad:'Not saved: only the owner can save, signed in to Claude.',nodb:'Saving is not available here. Open the site from your Claude account.',close:'Back to the site',rm:'Remove',reset:'Reset to brochure'}};
+const at=k=>AT[lang][k];
+const grow=(c,u)=>`<div class="ar"><label>${at('c')}<input type="number" min="1" value="${c}" class="ac"></label><label>${at('u')}<input type="date" value="${u||''}" class="au"></label><button class="x" data-arm title="${at('rm')}" aria-label="${at('rm')}">✕</button></div>`;
+function admRender(){const a=$('adm');
+  a.innerHTML=`<h2>${at('h')}</h2><p class="qh">${at('p')}</p>${DB?'':`<p class="err">${at('nodb')}</p>`}${L.map((l,i)=>`<div class="al" data-ai="${i}"><h4><span class="num">${i+1}.</span> ${esc(nm(l))}<small>${esc(lm(l))} · ${esc(szP(l.size))}</small></h4><div class="rows">${l.g.map(g=>grow(g[0],g[1])).join('')}</div><div class="ab"><button class="btn" data-asave>${at('save')}</button><button class="btn ghost" data-aadd>${at('add')}</button><button class="btn ghost" data-areset>${at('reset')}</button><span class="ok"></span></div></div>`).join('')}<button class="btn ghost" id="admClose">${at('close')}</button>`;
+  $('admClose').onclick=()=>admShow(false)}
+function admShow(on){admOpen=on;$('adm').hidden=!on;$('card').hidden=on;document.querySelector('.prices').hidden=on;document.querySelector('.intro').hidden=on;if(on){admRender();window.scrollTo(0,0)}else render()}
+$('admBtn').onclick=()=>admShow(true);
+$('adm').addEventListener('click',async e=>{const box=e.target.closest('[data-ai]');if(!box)return;const i=+box.dataset.ai,ok=box.querySelector('.ok');
+  if(e.target.closest('[data-arm]')){e.target.closest('.ar').remove();return}
+  if(e.target.closest('[data-aadd]')){box.querySelector('.rows').insertAdjacentHTML('beforeend',grow(1,''));return}
+  const rs=!!e.target.closest('[data-areset]');
+  if(rs||e.target.closest('[data-asave]')){
+    const g=rs?DEF[i].map(x=>({c:x[0],u:x[1]||''})):[...box.querySelectorAll('.ar')].map(r=>({c:parseInt(r.querySelector('.ac').value)||0,u:r.querySelector('.au').value||''})).filter(x=>x.c>0);
+    if(!g.length){ok.textContent=at('c')+'?';return}
+    if(!DB){ok.textContent=at('nodb');return}
+    ok.textContent=at('saving');
+    try{await DB.doc('bookings/l'+(i+1)).set({g});L[i].g=g.map(x=>[x.c,x.u||null]);ok.textContent=at('saved');if(rs)box.querySelector('.rows').innerHTML=L[i].g.map(x=>grow(x[0],x[1])).join('')}
+    catch(err){ok.textContent=at('bad')}}});
+
+/* ---- public site: booking dates from a published Google Sheet (CSV). Paste the link between the quotes. ---- */
+const SHEET_CSV='';
+function csvRows(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
+function normDate(v){v=String(v||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!v)return null;let m=/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(v);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/.exec(v);if(m){let a=+m[1],b=+m[2];if(b>12)[a,b]=[b,a];return `${m[3]}-${String(b).padStart(2,'0')}-${String(a).padStart(2,'0')}`}return null}
+if(SHEET_CSV)fetch(SHEET_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(txt=>{const G={};csvRows(txt).forEach(r=>{const i=parseInt(String(r[0]).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))),c=parseInt(String(r[2]||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));if(!(i>=1&&i<=L.length&&c>0))return;(G[i]=G[i]||[]).push({id:'x',c,u:normDate(r[3])})});
+  applyDocs(Object.entries(G).map(([i,g])=>({id:'l'+i,data:()=>({g:g.map(x=>({c:x.c,u:x.u||''}))})})))}).catch(()=>{});
+if(typeof claude==='undefined')$('admBtn').previousSibling.remove(),$('admBtn').remove();
+if(location.hash==='#admin')admShow(true);
+chrome();
+}
+</script>
+</body>
+</html>
