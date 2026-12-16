@@ -2,6 +2,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>
+/* Google Analytics: only on the public site, so previews and the owner's editor don't count as visits */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(/(^|\.)signsia\.github\.io$/.test(location.hostname)){gtag('js',new Date());gtag('config','G-E3DHPD9Z0C');
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-E3DHPD9Z0C';document.head.appendChild(s)}
+function track(n,p){try{gtag('event',n,p||{})}catch(e){}}
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="description" content="احجز لوحتك الإعلانية في مدينة السادات مع ساين & سيا: لوحات إعلانية بمقاسات متنوعة في أهم شوارع المدينة. اختار النوع والمكان والعدد وابعت طلبك على واتساب.">
@@ -316,6 +323,8 @@ header .brand{gap:1px}
 header .brand{gap:7px}
 header .brand i img,header .brand img.wm{height:32px}
 @media(max-width:700px){header .brand{gap:6px}header .brand i img,header .brand img.wm{height:30px}}
+
+.fin .anl{flex-basis:100%;order:9;text-align:center;font-size:12px;color:rgba(255,255,255,.45)}
 </style>
 </head>
 <body>
@@ -358,7 +367,7 @@ header .brand i img,header .brand img.wm{height:32px}
 </div></section>
 
 
-<footer><div class="fin"><a class="brand" href="#top"><i><img src="img/mark.webp" alt=""></i><img class="wm" src="img/wordmark.webp" alt="Sign &amp; Sia | ساين &amp; سيا"></a><span class="fc" data-t="foot"></span><span class="fp"><a class="num" href="https://wa.me/201093818303" target="_blank" rel="noopener">01093818303</a> · <a class="num" href="https://wa.me/201107272722" target="_blank" rel="noopener">01107272722</a></span><button class="admlink" id="admBtn">للإدارة</button></div></footer>
+<footer><div class="fin"><a class="brand" href="#top"><i><img src="img/mark.webp" alt=""></i><img class="wm" src="img/wordmark.webp" alt="Sign &amp; Sia | ساين &amp; سيا"></a><span class="fc" data-t="foot"></span><small class="anl" data-t="anl"></small><span class="fp"><a class="num" href="https://wa.me/201093818303" target="_blank" rel="noopener">01093818303</a> · <a class="num" href="https://wa.me/201107272722" target="_blank" rel="noopener">01107272722</a></span><button class="admlink" id="admBtn">للإدارة</button></div></footer>
 
 <script>
 {
@@ -372,7 +381,7 @@ ar:{brand:'ساين & سيا',nLocs:'الأماكن',sTypes:'أنواع يفط',
  months:n=>n==12?'12 شهر':`${n} شهور`,cash:'كاش 12 شهر',perM:'سعر اللوحة في الشهر',dp:p=>`المقدم ${p}%`,rest:'الباقي أقساط',restC:'الباقي بعد التسليم',tot:'الإجمالي',grand:'إجمالي الطلب',remove:'حذف',more:'+ أضف مكان تاني',
  rName:'الاسم',rPhone:'رقم الموبايل',rCo:'الشركة (اختياري)',wa:'ابعت على واتساب',priv:'بياناتك بتتحفظ على جهازك بس.',eName:'اكتب اسمك.',ePhone:'اكتب رقم موبايل صحيح، 11 رقم يبدأ بـ 01.',
  next:'التالي',back:'رجوع',prT:'جدول الأسعار',size:'المقاس',n0:'عرض كاش لمقاس 140 × 90: 1,500 جنيه في الشهر لمدة 12 شهر، مقدم 50% والباقي بعد التسليم.',n1:'كل الباقات تشمل تصميم وتغيير البانر لأول مرة.',n2:'الخامة بانر عاكس.',n3:'كل اللوحات عليها طبقة حماية ضد الكسر.',n4:'مقدم 3 شهور 35%، و6 و12 شهر 25%، ومتاح تقسيط 25% كل 3 شهور.',
- foot:'ساين & سيا للدعاية والإعلان · مدينة السادات',mH:'طلب حجز لوحات - ساين & سيا',mN:'الاسم',mP:'الموبايل',mC:'الشركة',mL:'الطلبات',mT:'الإجمالي',mD:'المقدم'},
+ foot:'ساين & سيا للدعاية والإعلان · مدينة السادات',anl:'بنستخدم Google Analytics عشان نعرف عدد الزوار ونحسّن الموقع.',mH:'طلب حجز لوحات - ساين & سيا',mN:'الاسم',mP:'الموبايل',mC:'الشركة',mL:'الطلبات',mT:'الإجمالي',mD:'المقدم'},
 en:{brand:'Sign & Sia',nLocs:'Locations',sTypes:'sign types',lT:'Billboard locations',lP:'17 locations on Sadat City’s main streets and entrances. Pick one to see its map and book it.',lBtn:'Book →',cT:'Not sure which spot fits your ad?',cP:'Message us on WhatsApp or call, and we will help you pick the place and size.',cWa:'WhatsApp us',nTypes:'Sign types',nBook:'Book',nPrices:'Prices',heroP2:'Billboards in a range of sizes on Sadat City’s main streets and entrances. Pick a spot, see it on the map, and book in minutes.',cta:'Book now',cta2:'See locations',sLoc:'locations in the city',sPan:'billboards',sFrom:'EGP a month, starting from',tT:'Sign types',tP:'Three types in several sizes, all reflective banner with an anti-break protective layer.',tBtn:'Book this type',bT:'Book in 4 steps',prP:'Price per panel per month, by size and booking length.',heroT:'Book your billboard in Sadat City',heroP:'4 simple steps, and your request reaches us on WhatsApp.',steps:['Sign type','Location','Quantity','Your details'],cnt:(a,b)=>`Step ${a} of ${b}`,
  q1:'Choose the sign type',h1:'Each type with its photo and sizes.',q2:'Choose the location',h2:'Tap a location to see its map and highlights.',q3:'Quantity and duration',h3:'The price is worked out for you.',q4:'Your details',h4:'Check your request and add your name and number.',
  from:'From',egp:'EGP',egpm:'EGP per month',cm:'cm',avail:n=>`${n} available now`,bookedTo:d=>`Booked until ${d}`,soon:(n,d)=>`Free in ${n} days (${d})`,panels:n=>`${n} panels`,locs:n=>`${n} locations`,
@@ -381,7 +390,7 @@ en:{brand:'Sign & Sia',nLocs:'Locations',sTypes:'sign types',lT:'Billboard locat
  months:n=>`${n} months`,cash:'Cash, 12 months',perM:'Per panel per month',dp:p=>`Down payment ${p}%`,rest:'Rest in installments',restC:'Rest on delivery',tot:'Total',grand:'Request total',remove:'Remove',more:'+ Add another location',
  rName:'Name',rPhone:'Mobile number',rCo:'Company (optional)',wa:'Send on WhatsApp',priv:'Your details stay on this device only.',eName:'Please enter your name.',ePhone:'Enter a valid mobile number: 11 digits starting with 01.',
  next:'Next',back:'Back',prT:'Price table',size:'Size',n0:'Cash offer for 140 × 90: 1,500 EGP a month for 12 months, 50% down and the rest on delivery.',n1:'All packages include designing and changing the banner the first time.',n2:'Backlit banner material.',n3:'Every panel has an anti-break protective layer.',n4:'3 months: 35% down; 6 and 12 months: 25%; installments of 25% every 3 months.',
- foot:'Sign & Sia Advertising · Sadat City',mH:'Billboard booking request - Sign & Sia',mN:'Name',mP:'Mobile',mC:'Company',mL:'Items',mT:'Total',mD:'Down payment'}
+ foot:'Sign & Sia Advertising · Sadat City',anl:'We use Google Analytics to count visits and improve the site.',mH:'Billboard booking request - Sign & Sia',mN:'Name',mP:'Mobile',mC:'Company',mL:'Items',mT:'Total',mD:'Down payment'}
 };
 const TYPES={gold:{ar:'يافطة دهبية',en:'Gold sign',img:'img/gold.webp',from:2000,sizes:['140×90','210×120']},grid:{ar:'يافطة دهبية بشبكة',en:'Gold sign with grille',img:'img/grid.webp',from:2000,sizes:['140×90','300×165']},mega:{ar:'ميجا',en:'Mega',img:'img/mega.webp',from:7000,sizes:['400×200']}};
 const PRICES={'140×90':[[3,2700,35],[6,2400,25],[12,2000,25]],'210×120':[[3,3500,35],[6,3200,25],[12,2800,25]],'300×165':[[3,7500,35],[6,5500,25],[12,4500,25]],'400×200':[[3,9500,35],[6,8000,25],[12,7000,25]]};
@@ -493,20 +502,21 @@ function form(){const name=$('fn').value.trim(),phone=$('fp').value.replace(/[\s
 function msg(a){const g=cart.reduce((s,c)=>s+c.total,0),d=cart.reduce((s,c)=>s+c.dp,0);
   return `${t('mH')}\n\n${t('mN')}: ${a.name}\n${t('mP')}: ${a.phone}${a.co?`\n${t('mC')}: ${a.co}`:''}\n\n${t('mL')}:\n`+cart.map((c,i)=>`${i+1}) ${full(L[c.loc])}\n   ${c.n} × ${szP(L[c.loc].size)} · ${c.lab} · ${fmt(c.p)} ${t('egpm')} = ${fmt(c.total)} ${t('egp')}`).join('\n')+`\n\n${t('mD')}: ${fmt(d)} ${t('egp')}\n${t('mT')}: ${fmt(g)} ${t('egp')}`}
 function updWa(){const f=form();$('wa').href=f.ok&&cart.length?'https://wa.me/201093818303?text='+encodeURIComponent(msg(f)):'#'}
-function go(s){step=s;render();const r=$('card').getBoundingClientRect();if(r.top<0)$('card').scrollIntoView({behavior:'smooth'})}
+function go(s){step=s;render();track('booking_step',{step_number:s+1,step_name:['type','location','quantity_duration','details'][s]});const r=$('card').getBoundingClientRect();if(r.top<0)$('card').scrollIntoView({behavior:'smooth'})}
 
-$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';ls.set('ss-lang',lang);chrome();if(admOpen)admRender()};
+$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';track('switch_language',{language:lang});ls.set('ss-lang',lang);chrome();if(admOpen)admRender()};
 $('body').addEventListener('click',e=>{
-  const ty=e.target.closest('[data-ty]');if(ty){if(type!==ty.dataset.ty){type=ty.dataset.ty;loc=null}render();return}
-  const lc=e.target.closest('[data-loc]');if(lc){loc=+lc.dataset.loc;n=Math.max(1,free(L[loc]));plan='12';render();$('det').scrollIntoView({behavior:'smooth',block:'nearest'});return}
-  const pl=e.target.closest('[data-pl]');if(pl){plan=pl.dataset.pl;render();return}
+  const ty=e.target.closest('[data-ty]');if(ty){if(type!==ty.dataset.ty){type=ty.dataset.ty;loc=null;track('select_sign_type',{sign_type:type})}render();return}
+  const lc=e.target.closest('[data-loc]');if(lc){loc=+lc.dataset.loc;track('select_location',{location_id:loc+1,location_name:L[loc].ar+' – '+L[loc].arL});n=Math.max(1,free(L[loc]));plan='12';render();$('det').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  const pl=e.target.closest('[data-pl]');if(pl){plan=pl.dataset.pl;track('select_duration',{plan:plan});render();return}
   const rm=e.target.closest('[data-rm]');if(rm){cart.splice(+rm.dataset.rm,1);render()}});
 $('back').onclick=()=>{if(step===3&&cart.length){const c=cart.pop();loc=c.loc;type=L[c.loc].type;n=c.n;plan=c.plan}go(step-1)};
 $('next').onclick=()=>{if(step===2){const c=item();const i=cart.findIndex(x=>x.loc===c.loc);if(i>-1)cart[i]=c;else cart.push(c)}go(step+1)};
 $('wa').onclick=e=>{if(!cart.length){e.preventDefault();return}const f=form();
   if(!f.name){e.preventDefault();$('err').textContent=t('eName');return $('fn').focus()}
   if(!f.ok){e.preventDefault();$('err').textContent=t('ePhone');return $('fp').focus()}
-  acc={name:f.name,phone:f.phone,co:f.co};ls.set('ss-acc',acc);$('wa').href='https://wa.me/201093818303?text='+encodeURIComponent(msg(f))};
+  acc={name:f.name,phone:f.phone,co:f.co};track('generate_lead',{currency:'EGP',value:cart.reduce((a,c)=>a+c.total,0),locations:cart.length,boards:cart.reduce((a,c)=>a+c.n,0)});ls.set('ss-acc',acc);$('wa').href='https://wa.me/201093818303?text='+encodeURIComponent(msg(f))};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(a&&a.id!=='wa')track('contact_whatsapp',{place:a.closest('header')?'header':a.closest('footer')?'footer':'hero'});const tel=e.target.closest('a[href^="tel:"]');if(tel)track('contact_call')},true);
 /* ---- admin: booking dates saved in the artifact database (owner-only writes) ---- */
 const DEF=L.map(l=>l.g.map(g=>g.slice()));let DB=null,admOpen=false;
 const fromDoc=d=>Array.isArray(d&&d.g)?d.g.map(x=>[Math.max(0,parseInt(x.c)||0),x.u||null]).filter(x=>x[0]>0):null;
