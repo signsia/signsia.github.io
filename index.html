@@ -15,7 +15,7 @@ function track(n,p){try{gtag('event',n,p||{})}catch(e){}}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ساين & سيا | Sign & Sia">
 <meta property="og:title" content="ساين & سيا | احجز لوحتك الإعلانية في مدينة السادات">
-<meta property="og:description" content="لوحات إعلانية بمقاسات متنوعة في أهم شوارع مدينة السادات. شوف الأماكن والأسعار واحجز في 4 خطوات.">
+<meta property="og:description" content="لوحات إعلانية بمقاسات متنوعة في أهم شوارع مدينة السادات. شوف الأماكن على الخريطة واحجز في 4 خطوات.">
 <meta property="og:url" content="https://signsia.github.io/">
 <meta property="og:image" content="https://signsia.github.io/og.png?v=4">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@ function track(n,p){try{gtag('event',n,p||{})}catch(e){}}
 <link rel="icon" href="img/logo.webp">
 <link rel="artifact-thumbnail" href="og.png">
 <title>ساين & سيا | Sign & Sia</title>
-<meta name="claude:search" content="صفحة حجز يفط إعلانية لشركة دعاية وإعلان في مدينة السادات، بالعربي والإنجليزي. واجهة بتدرج بنفسجي غامق فيها رسمة شارع بالليل واليفط الحقيقية واقفة على الرصيف بمسافات متساوية، وتحتها شريط أرقام بولد، وحجز في 4 خطوات بالخرايط والأسعار، والطلب بيوصل على واتساب.">
+<meta name="claude:search" content="صفحة حجز يفط إعلانية لشركة دعاية وإعلان في مدينة السادات، بالعربي والإنجليزي. واجهة بتدرج بنفسجي غامق فيها رسمة شارع بالليل واليفط الحقيقية واقفة على الرصيف بمسافات متساوية، وتحتها شريط أرقام بولد، وحجز في 4 خطوات بالخرايط، والطلب بيوصل على واتساب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -330,7 +330,7 @@ header .brand i img,header .brand img.wm{height:32px}
 <body>
 <header><div class="hd">
   <a class="brand" href="#top"><i><img src="img/mark.webp" alt=""></i><img class="wm" src="img/wordmark.webp" alt="Sign &amp; Sia | ساين &amp; سيا"></a>
-  <nav class="nv"><a href="#book" data-t="nBook"></a><a href="#prices" data-t="nPrices"></a></nav>
+  <nav class="nv"><a href="#book" data-t="nBook"></a></nav>
   <button class="hb" id="lang"></button>
   <a class="hb wa num" href="https://wa.me/201093818303" target="_blank" rel="noopener">01093818303</a>
 </div></header>
@@ -351,7 +351,7 @@ header .brand i img,header .brand img.wm{height:32px}
     <ellipse cx="350" cy="374" rx="98" ry="6" fill="#000" opacity=".35"/><image href="img/grid.webp" x="284.1" y="112" width="131.9" height="260"/><ellipse cx="600" cy="374" rx="95" ry="6" fill="#000" opacity=".35"/><image href="img/mega.webp" x="540.3" y="32" width="119.5" height="340"/><ellipse cx="850" cy="374" rx="69" ry="6" fill="#000" opacity=".35"/><image href="img/gold.webp" x="808.4" y="162" width="83.2" height="210"/>
   </svg>
 </section>
-<div class="figs"><div><div class="fig"><b class="num" id="sLoc"></b><span data-t="sLoc"></span></div><div class="fig"><b class="num" id="sPan"></b><span data-t="sPan"></span></div><div class="fig"><b class="num">3</b><span data-t="sTypes"></span></div><div class="fig"><b class="num" id="sFrom"></b><span data-t="sFrom"></span></div></div></div>
+<div class="figs"><div><div class="fig"><b class="num" id="sLoc"></b><span data-t="sLoc"></span></div><div class="fig"><b class="num" id="sPan"></b><span data-t="sPan"></span></div><div class="fig"><b class="num">3</b><span data-t="sTypes"></span></div><div class="fig"><b class="num">4</b><span data-t="sFrom"></span></div></div></div>
 
 
 
@@ -362,8 +362,6 @@ header .brand i img,header .brand img.wm{height:32px}
     <div class="nav"><button class="btn ghost" id="back" data-t="back"></button><span class="grow"></span><button class="btn" id="next"></button><a class="btn" id="wa" target="_blank" rel="noopener" href="#" hidden data-t="wa"></a></div>
   </div>
   <div class="card adm" id="adm" hidden></div>
-  <details class="prices" id="prices"><summary data-t="prT"></summary><div style="overflow-x:auto"><table id="ptable"></table></div>
-    <ul class="notes"><li data-t="n0"></li><li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li><li data-t="n4"></li></ul></details>
 </div></section>
 
 
@@ -373,28 +371,26 @@ header .brand i img,header .brand img.wm{height:32px}
 {
 const PTS={"1":[[30.366909,30.494915],[30.36671,30.495038],[30.366525,30.495143],[30.366291,30.495245],[30.366038,30.495349],[30.365673,30.495482],[30.366038,30.494798],[30.365772,30.494943],[30.365386,30.495107],[30.364963,30.495233],[30.36457,30.495311],[30.364237,30.495337],[30.363752,30.495331]],"2":[[30.377131,30.50972],[30.377129,30.509905],[30.377159,30.510032],[30.377175,30.510158],[30.377191,30.510268],[30.377196,30.510608],[30.37716,30.51043],[30.37717,30.510768],[30.377208,30.510967],[30.377187,30.511126],[30.377227,30.511413],[30.377214,30.511256],[30.377286,30.511599],[30.377305,30.511784],[30.377401,30.511904],[30.37745,30.512084],[30.377564,30.512219],[30.37769,30.512411],[30.377914,30.512588],[30.378109,30.512875]],"3":[[30.384572,30.521067],[30.384822,30.521059],[30.384836,30.521353],[30.385139,30.521614],[30.385943,30.522009],[30.386578,30.521904],[30.386944,30.522116],[30.385084,30.521299],[30.385344,30.521508],[30.385386,30.521812],[30.385614,30.521668],[30.38567,30.521933],[30.385862,30.521772],[30.386098,30.521853],[30.386172,30.522075],[30.386347,30.521881],[30.386422,30.522099],[30.386657,30.522107],[30.386801,30.521916],[30.387075,30.521929]],"4":[[30.371249,30.501094],[30.371099,30.500945],[30.370993,30.500775],[30.370849,30.500639],[30.371482,30.501328],[30.37157,30.501504],[30.371738,30.501582],[30.371837,30.501758],[30.371983,30.501864],[30.372076,30.502044],[30.372231,30.502151],[30.372303,30.502348]],"5":[[30.38354,30.519285],[30.383625,30.519186],[30.383703,30.519086],[30.383779,30.519001],[30.383868,30.518899],[30.383945,30.518804],[30.384029,30.51871]],"6":[[30.398117,30.51416],[30.398018,30.514153],[30.39802,30.51405],[30.397918,30.514041],[30.397918,30.51394],[30.397823,30.513922],[30.397799,30.513802],[30.397688,30.513768],[30.397664,30.513665],[30.397552,30.513616],[30.397537,30.513496],[30.397433,30.513472],[30.397421,30.513365],[30.397306,30.51332],[30.393888,30.509415],[30.393831,30.509271],[30.393712,30.509212],[30.393674,30.509091],[30.393562,30.50904],[30.393519,30.508927],[30.394159,30.509711],[30.394249,30.509734],[30.39428,30.509859],[30.394398,30.509894],[30.394463,30.510067],[30.394574,30.510089],[30.394612,30.510248],[30.394767,30.51032]],"7":[[30.383741,30.497769],[30.383671,30.497719],[30.383636,30.497598],[30.383533,30.497564],[30.38348,30.497429],[30.383361,30.497381],[30.383349,30.497247],[30.38399,30.498042],[30.384061,30.498171],[30.38421,30.498261],[30.384314,30.498469],[30.384491,30.498574],[30.384568,30.498752],[30.384705,30.498829],[30.384772,30.498997],[30.384927,30.499081]],"8":[[30.357201,30.519456],[30.357253,30.519622],[30.357197,30.519542],[30.357193,30.519711],[30.357258,30.519849],[30.357179,30.519969],[30.357256,30.520103],[30.357165,30.520199],[30.357272,30.520325],[30.357177,30.520468],[30.357258,30.520686],[30.357176,30.520784],[30.357254,30.521016]],"9":[[30.35713,30.529233],[30.357304,30.529458],[30.357285,30.529098],[30.357235,30.528908],[30.357289,30.528734],[30.357257,30.528579],[30.357285,30.528479],[30.357258,30.528362],[30.35729,30.528244],[30.357264,30.528129],[30.357299,30.528019],[30.357263,30.527896],[30.357013,30.529492]],"10":[[30.342881,30.497677],[30.343166,30.497744],[30.34358,30.497835],[30.343861,30.497909],[30.344111,30.497971],[30.344377,30.498041],[30.344614,30.498099],[30.344834,30.49815],[30.345074,30.498216],[30.345294,30.49828],[30.345519,30.498343],[30.345745,30.498389],[30.345981,30.498453],[30.346245,30.498504],[30.346489,30.498568]],"11":[[30.360543,30.495684]],"12":[[30.360954,30.503355]],"13":[[30.368648,30.506563]],"14":[[30.37046,30.49491],[30.37073,30.4955]],"15":[[30.3717,30.49771],[30.37204,30.49823]],"16":[[30.37665,30.50393],[30.37738,30.5043],[30.37697,30.5057],[30.37729,30.50464],[30.37774,30.50471]],"17":[[30.36396,30.488213],[30.364081,30.487941],[30.364197,30.487677],[30.364325,30.487378],[30.36445,30.487105],[30.364568,30.486818],[30.364691,30.48654],[30.364815,30.486255],[30.364927,30.485999],[30.365057,30.485712],[30.365183,30.485404],[30.365294,30.485163],[30.365421,30.484866],[30.365546,30.484592],[30.365667,30.484318],[30.365798,30.484023],[30.365914,30.483757],[30.366059,30.483395],[30.366236,30.483042],[30.366515,30.482428],[30.366829,30.481769]]};
 const T={
-ar:{brand:'ساين & سيا',nLocs:'الأماكن',sTypes:'أنواع يفط',lT:'أماكن اللوحات',lP:'17 مكان في أهم شوارع ومداخل مدينة السادات. اختار مكان عشان تشوف خريطته وتحجزه.',lBtn:'احجز ←',cT:'عاوز تعرف أنسب مكان لإعلانك؟',cP:'كلمنا على واتساب أو اتصل بينا، وهنساعدك تختار المكان والمقاس.',cWa:'كلمنا على واتساب',nTypes:'أنواع اليفط',nBook:'احجز',nPrices:'الأسعار',heroP2:'لوحات إعلانية بمقاسات متنوعة في أهم شوارع ومداخل مدينة السادات. اختار المكان، شوفه على الخريطة، واحجز في دقايق.',cta:'احجز دلوقتي',cta2:'شوف الأماكن',sLoc:'مكان في المدينة',sPan:'لوحة إعلانية',sFrom:'جنيه في الشهر تبدأ منها',tT:'أنواع اليفط',tP:'3 أنواع بمقاسات مختلفة، كلها بانر عاكس وعليها طبقة حماية ضد الكسر.',tBtn:'احجز النوع ده',bT:'احجز في 4 خطوات',prP:'سعر اللوحة الواحدة في الشهر حسب المقاس ومدة الحجز.',heroT:'احجز لوحتك الإعلانية في مدينة السادات',heroP:'4 خطوات بسيطة، وطلبك يوصلنا على واتساب.',steps:['نوع اليفطة','المكان','العدد والمدة','بياناتك'],cnt:(a,b)=>`خطوة ${a} من ${b}`,
- q1:'اختار نوع اليفطة',h1:'كل نوع بصورته ومقاساته.',q2:'اختار المكان',h2:'دوس على المكان علشان تشوف خريطته ومميزاته.',q3:'العدد والمدة',h3:'السعر بيتحسب لوحده.',q4:'بياناتك',h4:'راجع طلبك واكتب اسمك ورقمك.',
- from:'يبدأ من',egp:'جنيه',egpm:'جنيه في الشهر',cm:'سم',avail:n=>`${n} متاحة الآن`,bookedTo:d=>`محجوزة حتى ${d}`,soon:(n,d)=>`تفضى خلال ${n} يوم (${d})`,panels:n=>`${n} لوحة`,locs:n=>`${n} مكان`,
+ar:{brand:'ساين & سيا',nLocs:'الأماكن',sTypes:'أنواع يفط',lT:'أماكن اللوحات',lP:'17 مكان في أهم شوارع ومداخل مدينة السادات. اختار مكان عشان تشوف خريطته وتحجزه.',lBtn:'احجز ←',cT:'عاوز تعرف أنسب مكان لإعلانك؟',cP:'كلمنا على واتساب أو اتصل بينا، وهنساعدك تختار المكان والمقاس.',cWa:'كلمنا على واتساب',nTypes:'أنواع اليفط',nBook:'احجز',heroP2:'لوحات إعلانية بمقاسات متنوعة في أهم شوارع ومداخل مدينة السادات. اختار المكان، شوفه على الخريطة، واحجز في دقايق.',cta:'احجز دلوقتي',cta2:'شوف الأماكن',sLoc:'مكان في المدينة',sPan:'لوحة إعلانية',sFrom:'خطوات وتحجز لوحتك',tT:'أنواع اليفط',tP:'3 أنواع بمقاسات مختلفة، كلها بانر عاكس وعليها طبقة حماية ضد الكسر.',tBtn:'احجز النوع ده',bT:'احجز في 4 خطوات',prP:'سعر اللوحة الواحدة في الشهر حسب المقاس ومدة الحجز.',heroT:'احجز لوحتك الإعلانية في مدينة السادات',heroP:'4 خطوات بسيطة، وطلبك يوصلنا على واتساب ونبعتلك عرض السعر.',steps:['نوع اليفطة','المكان','العدد والمدة','بياناتك'],cnt:(a,b)=>`خطوة ${a} من ${b}`,
+ q1:'اختار نوع اليفطة',h1:'كل نوع بصورته ومقاساته.',q2:'اختار المكان',h2:'دوس على المكان علشان تشوف خريطته ومميزاته.',q3:'العدد والمدة',h3:'اختار العدد والمدة، وهنبعتلك عرض السعر على واتساب.',q4:'بياناتك',h4:'راجع طلبك واكتب اسمك ورقمك، وهنتواصل معاك بالسعر.',
+ cm:'سم',panels:n=>`${n} لوحة`,locs:n=>`${n} مكان`,
  gmaps:'افتح المكان على خرائط جوجل ↗',pins:n=>`مكان كل لوحة على الخريطة (${n})`,
- fQty:'عدد اللوحات',fDur:'مدة الحجز',of:n=>`من ${n} لوحة`,qWarn:(a,d)=>`المتاح الآن ${a}، والباقي يبدأ من ${d}.`,qNone:d=>`كلها محجوزة الآن، والحجز يبدأ من ${d}.`,
- months:n=>n==12?'12 شهر':`${n} شهور`,cash:'كاش 12 شهر',perM:'سعر اللوحة في الشهر',dp:p=>`المقدم ${p}%`,rest:'الباقي أقساط',restC:'الباقي بعد التسليم',tot:'الإجمالي',grand:'إجمالي الطلب',remove:'حذف',more:'+ أضف مكان تاني',
+ fQty:'عدد اللوحات',fDur:'مدة الحجز',of:n=>`من ${n} لوحة`,
+ months:n=>n==12?'12 شهر':`${n} شهور`,remove:'حذف',more:'+ أضف مكان تاني',
  rName:'الاسم',rPhone:'رقم الموبايل',rCo:'الشركة (اختياري)',wa:'ابعت على واتساب',priv:'بياناتك بتتحفظ على جهازك بس.',eName:'اكتب اسمك.',ePhone:'اكتب رقم موبايل صحيح، 11 رقم يبدأ بـ 01.',
- next:'التالي',back:'رجوع',prT:'جدول الأسعار',size:'المقاس',n0:'عرض كاش لمقاس 140 × 90: 1,500 جنيه في الشهر لمدة 12 شهر، مقدم 50% والباقي بعد التسليم.',n1:'كل الباقات تشمل تصميم وتغيير البانر لأول مرة.',n2:'الخامة بانر عاكس.',n3:'كل اللوحات عليها طبقة حماية ضد الكسر.',n4:'مقدم 3 شهور 35%، و6 و12 شهر 25%، ومتاح تقسيط 25% كل 3 شهور.',
- foot:'ساين & سيا للدعاية والإعلان · مدينة السادات',anl:'بنستخدم Google Analytics عشان نعرف عدد الزوار ونحسّن الموقع.',mH:'طلب حجز لوحات - ساين & سيا',mN:'الاسم',mP:'الموبايل',mC:'الشركة',mL:'الطلبات',mT:'الإجمالي',mD:'المقدم'},
-en:{brand:'Sign & Sia',nLocs:'Locations',sTypes:'sign types',lT:'Billboard locations',lP:'17 locations on Sadat City’s main streets and entrances. Pick one to see its map and book it.',lBtn:'Book →',cT:'Not sure which spot fits your ad?',cP:'Message us on WhatsApp or call, and we will help you pick the place and size.',cWa:'WhatsApp us',nTypes:'Sign types',nBook:'Book',nPrices:'Prices',heroP2:'Billboards in a range of sizes on Sadat City’s main streets and entrances. Pick a spot, see it on the map, and book in minutes.',cta:'Book now',cta2:'See locations',sLoc:'locations in the city',sPan:'billboards',sFrom:'EGP a month, starting from',tT:'Sign types',tP:'Three types in several sizes, all reflective banner with an anti-break protective layer.',tBtn:'Book this type',bT:'Book in 4 steps',prP:'Price per panel per month, by size and booking length.',heroT:'Book your billboard in Sadat City',heroP:'4 simple steps, and your request reaches us on WhatsApp.',steps:['Sign type','Location','Quantity','Your details'],cnt:(a,b)=>`Step ${a} of ${b}`,
- q1:'Choose the sign type',h1:'Each type with its photo and sizes.',q2:'Choose the location',h2:'Tap a location to see its map and highlights.',q3:'Quantity and duration',h3:'The price is worked out for you.',q4:'Your details',h4:'Check your request and add your name and number.',
- from:'From',egp:'EGP',egpm:'EGP per month',cm:'cm',avail:n=>`${n} available now`,bookedTo:d=>`Booked until ${d}`,soon:(n,d)=>`Free in ${n} days (${d})`,panels:n=>`${n} panels`,locs:n=>`${n} locations`,
+ next:'التالي',back:'رجوع',size:'المقاس',
+ foot:'ساين & سيا للدعاية والإعلان · مدينة السادات',anl:'بنستخدم Google Analytics عشان نعرف عدد الزوار ونحسّن الموقع.',mH:'طلب حجز لوحات - ساين & سيا',mN:'الاسم',mP:'الموبايل',mC:'الشركة',mL:'الطلبات',mQ:'محتاج عرض السعر لو سمحت.'},
+en:{brand:'Sign & Sia',nLocs:'Locations',sTypes:'sign types',lT:'Billboard locations',lP:'17 locations on Sadat City’s main streets and entrances. Pick one to see its map and book it.',lBtn:'Book →',cT:'Not sure which spot fits your ad?',cP:'Message us on WhatsApp or call, and we will help you pick the place and size.',cWa:'WhatsApp us',nTypes:'Sign types',nBook:'Book',heroP2:'Billboards in a range of sizes on Sadat City’s main streets and entrances. Pick a spot, see it on the map, and book in minutes.',cta:'Book now',cta2:'See locations',sLoc:'locations in the city',sPan:'billboards',sFrom:'steps to book',tT:'Sign types',tP:'Three types in several sizes, all reflective banner with an anti-break protective layer.',tBtn:'Book this type',bT:'Book in 4 steps',prP:'Price per panel per month, by size and booking length.',heroT:'Book your billboard in Sadat City',heroP:'4 simple steps. Your request reaches us on WhatsApp and we send you a quote.',steps:['Sign type','Location','Quantity','Your details'],cnt:(a,b)=>`Step ${a} of ${b}`,
+ q1:'Choose the sign type',h1:'Each type with its photo and sizes.',q2:'Choose the location',h2:'Tap a location to see its map and highlights.',q3:'Quantity and duration',h3:'Pick the quantity and duration, and we will send you a quote on WhatsApp.',q4:'Your details',h4:'Check your request and add your name and number, and we will reach you with the price.',
+ cm:'cm',panels:n=>`${n} panels`,locs:n=>`${n} locations`,
  gmaps:'Open on Google Maps ↗',pins:n=>`Each panel on the map (${n})`,
- fQty:'Number of panels',fDur:'Booking duration',of:n=>`of ${n} panels`,qWarn:(a,d)=>`${a} are free now; the rest start from ${d}.`,qNone:d=>`All booked now; your booking would start from ${d}.`,
- months:n=>`${n} months`,cash:'Cash, 12 months',perM:'Per panel per month',dp:p=>`Down payment ${p}%`,rest:'Rest in installments',restC:'Rest on delivery',tot:'Total',grand:'Request total',remove:'Remove',more:'+ Add another location',
+ fQty:'Number of panels',fDur:'Booking duration',of:n=>`of ${n} panels`,
+ months:n=>`${n} months`,remove:'Remove',more:'+ Add another location',
  rName:'Name',rPhone:'Mobile number',rCo:'Company (optional)',wa:'Send on WhatsApp',priv:'Your details stay on this device only.',eName:'Please enter your name.',ePhone:'Enter a valid mobile number: 11 digits starting with 01.',
- next:'Next',back:'Back',prT:'Price table',size:'Size',n0:'Cash offer for 140 × 90: 1,500 EGP a month for 12 months, 50% down and the rest on delivery.',n1:'All packages include designing and changing the banner the first time.',n2:'Backlit banner material.',n3:'Every panel has an anti-break protective layer.',n4:'3 months: 35% down; 6 and 12 months: 25%; installments of 25% every 3 months.',
- foot:'Sign & Sia Advertising · Sadat City',anl:'We use Google Analytics to count visits and improve the site.',mH:'Billboard booking request - Sign & Sia',mN:'Name',mP:'Mobile',mC:'Company',mL:'Items',mT:'Total',mD:'Down payment'}
+ next:'Next',back:'Back',size:'Size',
+ foot:'Sign & Sia Advertising · Sadat City',anl:'We use Google Analytics to count visits and improve the site.',mH:'Billboard booking request - Sign & Sia',mN:'Name',mP:'Mobile',mC:'Company',mL:'Items',mQ:'Please send me a quote.'}
 };
-const TYPES={gold:{ar:'يافطة دهبية',en:'Gold sign',img:'img/gold.webp',from:2000,sizes:['140×90','210×120']},grid:{ar:'يافطة دهبية بشبكة',en:'Gold sign with grille',img:'img/grid.webp',from:2000,sizes:['140×90','300×165']},mega:{ar:'ميجا',en:'Mega',img:'img/mega.webp',from:7000,sizes:['400×200']}};
-const PRICES={'140×90':[[3,2700,35],[6,2400,25],[12,2000,25]],'210×120':[[3,3500,35],[6,3200,25],[12,2800,25]],'300×165':[[3,7500,35],[6,5500,25],[12,4500,25]],'400×200':[[3,9500,35],[6,8000,25],[12,7000,25]]};
-const CASH={'140×90':1500};
+const TYPES={gold:{ar:'يافطة دهبية',en:'Gold sign',img:'img/gold.webp',sizes:['140×90','210×120']},grid:{ar:'يافطة دهبية بشبكة',en:'Gold sign with grille',img:'img/grid.webp',sizes:['140×90','300×165']},mega:{ar:'ميجا',en:'Mega',img:'img/mega.webp',sizes:['400×200']}};
 const L=[
 {ar:'منطقة بلازا',arL:'',en:'Plaza Area',enL:'',size:'300×165',type:'grid',g:[[13,'2027-10-01']],f:[["على مدخل مدينة السادات", "At the Sadat City entrance"], ["أمام ممشى بلازا إستريب السياحي", "Opposite the Plaza Strip tourist walkway"], ["بجوار المسطح وكمبوند بابل العمراني", "Next to the green area and Babel compound"]]},
 {ar:'المحور المركزي القديم',arL:'مول بيراميدز - كمبوند زهوة - مول دبي',en:'Old Central Axis',enL:'Pyramids Mall · Zahwa Compound · Dubai Mall',size:'140×90',type:'gold',g:[[20,'2027-08-15']],f:[["من أهم شوارع المدينة الرئيسية", "One of the city's main streets"], ["في اتجاه جامعة مدينة السادات والمنطقة الـ7 والـ15", "Heading to Sadat City University and Districts 7 and 15"], ["أمام كمبوند زهوة ومول بوليفارد السادات", "Opposite Zahwa compound and Boulevard Sadat Mall"], ["أمام مجمع المعاهد", "Opposite the Institutes Complex"]]},
@@ -430,11 +426,10 @@ const free=l=>l.g.reduce((a,[c,u])=>a+(!u||pd(u)<=today?c:0),0);
 const booked=l=>l.g.filter(([,u])=>u&&pd(u)>today).sort((a,b)=>pd(a[1])-pd(b[1]));
 const nm=l=>lang==='ar'?l.ar:l.en,lm=l=>lang==='ar'?l.arL:l.enL;
 const full=l=>nm(l)+(lm(l)?' – '+lm(l):'');
-const status=l=>{const fr=free(l);if(fr)return `<span class="st ok">${t('avail',fr)}</span>`;const u=booked(l)[0][1],dd=Math.round((pd(u)-today)/864e5);return dd<=30?`<span class="st soon">${t('soon',dd,fd(u))}</span>`:`<span class="st no">${t('bookedTo',fd(u))}</span>`};
 const gm=(a,b)=>`https://www.google.com/maps/search/?api=1&query=${a},${b}`;
 const center=i=>{const p=PTS[i+1];return [p.reduce((a,x)=>a+x[0],0)/p.length,p.reduce((a,x)=>a+x[1],0)/p.length].map(v=>v.toFixed(6))};
-const opts=l=>{const o=PRICES[l.size].map(([m,p,d])=>({k:String(m),m,p,d,lab:t('months',m)}));if(CASH[l.size])o.push({k:'cash',m:12,p:CASH[l.size],d:50,lab:t('cash'),cash:1});return o};
-function item(){const l=L[loc],o=opts(l).find(o=>o.k===plan)||opts(l)[2];const q=Math.max(1,Math.min(total(l),n));const tv=o.p*o.m*q;return{loc,n:q,plan:o.k,lab:o.lab,m:o.m,p:o.p,d:o.d,cash:!!o.cash,total:tv,dp:Math.round(tv*o.d/100)}}
+const opts=l=>[3,6,12].map(m=>({k:String(m),m,lab:t('months',m)}));
+function item(){const l=L[loc],o=opts(l).find(o=>o.k===plan)||opts(l)[2];const q=Math.max(1,Math.min(total(l),n));return{loc,n:q,plan:o.k,lab:o.lab,m:o.m}}
 const items=()=>step===3?cart:cart;
 
 function chrome(){
@@ -442,38 +437,33 @@ function chrome(){
   document.querySelectorAll('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t];if(typeof v==='string')e.textContent=v});
   $('lang').textContent=lang==='ar'?'English':'عربي';
   document.title=lang==='ar'?'ساين & سيا | احجز لوحتك في مدينة السادات':'Sign & Sia | Book a billboard in Sadat City';
-  $('ptable').innerHTML=`<thead><tr><th>${t('size')}</th>${[3,6,12].map(m=>`<th>${t('months',m)}</th>`).join('')}</tr></thead><tbody>${Object.entries(PRICES).map(([s,ps])=>`<tr><td>${szT(s)}</td>${ps.map(([m,p])=>`<td><span class="num">${fmt(p)}</span><small><span class="num">${fmt(p*m)}</span> ${t('egp')}</small></td>`).join('')}</tr>`).join('')}</tbody>`;
-  $('sLoc').textContent=L.length;$('sPan').textContent=L.reduce((a,l)=>a+total(l),0);$('sFrom').textContent=fmt(Math.min(...Object.values(PRICES).map(p=>Math.min(...p.map(x=>x[1]))),...Object.values(CASH)));
-  if($('tgrid'))$('tgrid').innerHTML=Object.entries(TYPES).map(([k,p])=>{const c=L.filter(l=>l.type===k);return `<div class="tc"><div class="ph"><img src="${p.img}" alt="${esc(p[lang])}"></div><div class="bd"><h3>${esc(p[lang])}</h3><p>${p.sizes.map(szT).join(' · ')}</p><p>${t('locs',c.length)} · ${t('panels',c.reduce((a,l)=>a+total(l),0))}</p><p class="pr">${t('from')} <b class="num">${fmt(p.from)}</b> ${t('egpm')}</p><button class="btn" data-bt="${k}">${t('tBtn')}</button></div></div>`}).join('');
-  if($('lgrid'))$('lgrid').innerHTML=L.map((l,i)=>`<button class="lc" data-lg="${i}"><span class="lm"><img src="img/maps/${i+1}.webp" alt="" loading="lazy"><span class="tg">${esc(TYPES[l.type][lang])}</span></span><span class="lb"><h3>${esc(nm(l))}</h3><small>${esc(lm(l))}</small><small>${szT(l.size)} · ${t('panels',total(l))}</small><span class="lf">${status(l)}<span class="go">${t('lBtn')}</span></span></span></button>`).join('');
+  $('sLoc').textContent=L.length;$('sPan').textContent=L.reduce((a,l)=>a+total(l),0)
+  if($('tgrid'))$('tgrid').innerHTML=Object.entries(TYPES).map(([k,p])=>{const c=L.filter(l=>l.type===k);return `<div class="tc"><div class="ph"><img src="${p.img}" alt="${esc(p[lang])}"></div><div class="bd"><h3>${esc(p[lang])}</h3><p>${p.sizes.map(szT).join(' · ')}</p><p>${t('locs',c.length)} · ${t('panels',c.reduce((a,l)=>a+total(l),0))}</p><button class="btn" data-bt="${k}">${t('tBtn')}</button></div></div>`}).join('');
+  if($('lgrid'))$('lgrid').innerHTML=L.map((l,i)=>`<button class="lc" data-lg="${i}"><span class="lm"><img src="img/maps/${i+1}.webp" alt="" loading="lazy"><span class="tg">${esc(TYPES[l.type][lang])}</span></span><span class="lb"><h3>${esc(nm(l))}</h3><small>${esc(lm(l))}</small><small>${szT(l.size)} · ${t('panels',total(l))}</small><span class="lf"><span class="go">${t('lBtn')}</span></span></span></button>`).join('');
   render();
 }
 function render(){
   $('cnt').textContent=t('cnt',step+1,4);$('stepName').textContent=t('steps')[step];$('barI').style.width=((step+1)/4*100)+'%';
   const b=$('body');
   if(step===0){
-    b.innerHTML=`<h2 class="q">${t('q1')}</h2><p class="qh">${t('h1')}</p><div class="opts">${Object.entries(TYPES).map(([k,p])=>{const c=L.filter(l=>l.type===k);return `<button class="opt ${k===type?'on':''}" data-ty="${k}"><span class="im"><img src="${p.img}" alt=""></span><span class="tx"><h3>${esc(p[lang])}</h3><p>${p.sizes.map(szT).join(' · ')}</p><p>${t('from')} <span class="num">${fmt(p.from)}</span> ${t('egpm')} · ${t('locs',c.length)}</p></span><span class="ck"></span></button>`}).join('')}</div>`;
+    b.innerHTML=`<h2 class="q">${t('q1')}</h2><p class="qh">${t('h1')}</p><div class="opts">${Object.entries(TYPES).map(([k,p])=>{const c=L.filter(l=>l.type===k);return `<button class="opt ${k===type?'on':''}" data-ty="${k}"><span class="im"><img src="${p.img}" alt=""></span><span class="tx"><h3>${esc(p[lang])}</h3><p>${p.sizes.map(szT).join(' · ')}</p><p>${t('locs',c.length)}</p></span><span class="ck"></span></button>`}).join('')}</div>`;
   }
   if(step===1){
     const p=TYPES[type];
-    b.innerHTML=`<h2 class="q">${t('q2')}</h2><p class="qh">${t('h2')}</p><div class="opts">${L.map((l,i)=>({l,i})).filter(({l})=>l.type===type).map(({l,i})=>`<button class="opt ${i===loc?'on':''}" data-loc="${i}"><span class="mt"><img src="img/maps/${i+1}.webp" alt="" loading="lazy"></span><span class="im" style="width:40px;height:54px"><img src="${p.img}" alt=""></span><span class="tx"><h3>${esc(nm(l))}</h3>${lm(l)?`<p>${esc(lm(l))}</p>`:''}<p>${szT(l.size)} · ${t('panels',total(l))} · ${status(l)}</p></span><span class="ck"></span></button>`).join('')}</div>${loc!==null?detail():''}`;
+    b.innerHTML=`<h2 class="q">${t('q2')}</h2><p class="qh">${t('h2')}</p><div class="opts">${L.map((l,i)=>({l,i})).filter(({l})=>l.type===type).map(({l,i})=>`<button class="opt ${i===loc?'on':''}" data-loc="${i}"><span class="mt"><img src="img/maps/${i+1}.webp" alt="" loading="lazy"></span><span class="im" style="width:40px;height:54px"><img src="${p.img}" alt=""></span><span class="tx"><h3>${esc(nm(l))}</h3>${lm(l)?`<p>${esc(lm(l))}</p>`:''}<p>${szT(l.size)} · ${t('panels',total(l))}</p></span><span class="ck"></span></button>`).join('')}</div>${loc!==null?detail():''}`;
   }
   if(step===2){
-    const l=L[loc],c=item(),fr=free(l),bk=booked(l);n=c.n;
+    const l=L[loc],c=item();n=c.n;
     b.innerHTML=`<h2 class="q">${t('q3')}</h2><p class="qh">${t('h3')}</p>${pick(l)}
       <p class="lbl">${t('fQty')}</p><div class="qty"><button id="qm" aria-label="-">−</button><input id="qty" type="number" min="1" max="${total(l)}" value="${c.n}" inputmode="numeric"><button id="qp" aria-label="+">+</button><span style="color:var(--mut)">${t('of',total(l))}</span></div>
-      <div class="note" id="qnote">${fr===0?t('qNone',fd(bk[0][1])):c.n>fr?t('qWarn',fr,fd(bk[0][1])):''}</div>
-      <p class="lbl">${t('fDur')}</p><div class="durs">${opts(l).map(o=>`<button class="du ${o.k===c.plan?'on':''}" data-pl="${o.k}"><b>${esc(o.lab)}</b><span><span class="num">${fmt(o.p)}</span> ${t('egpm')}</span></button>`).join('')}</div>
-      <div class="sum" id="sum">${sum(c)}</div>`;
-    $('qty').oninput=()=>{const v=parseInt($('qty').value);if(v){n=v;const c2=item();$('sum').innerHTML=sum(c2);$('qnote').textContent=fr===0?t('qNone',fd(bk[0][1])):c2.n>fr?t('qWarn',fr,fd(bk[0][1])):''}};
+      <p class="lbl">${t('fDur')}</p><div class="durs">${opts(l).map(o=>`<button class="du ${o.k===c.plan?'on':''}" data-pl="${o.k}"><b>${esc(o.lab)}</b></button>`).join('')}</div>`;
+    $('qty').oninput=()=>{const v=parseInt($('qty').value);if(v){n=v}};
     $('qty').onblur=render;$('qm').onclick=()=>{n=Math.max(1,n-1);render()};$('qp').onclick=()=>{n++;render()};
   }
   if(step===3){
-    const g=cart.reduce((a,c)=>a+c.total,0),d=cart.reduce((a,c)=>a+c.dp,0);
     b.innerHTML=`<h2 class="q">${t('q4')}</h2><p class="qh">${t('h4')}</p>
-      <ul class="rev">${cart.map((c,i)=>{const l=L[c.loc];return `<li><span class="mt s"><img src="img/maps/${c.loc+1}.webp" alt=""></span><span class="im"><img src="${TYPES[l.type].img}" alt=""></span><span class="tx"><b>${esc(full(l))}</b><br><small><span class="num">${c.n}</span> × ${szT(l.size)} · ${esc(c.lab)}</small></span><span style="text-align:end"><b><span class="num">${fmt(c.total)}</span> ${t('egp')}</b><br><button class="x" data-rm="${i}">${t('remove')}</button></span></li>`}).join('')}</ul>
+      <ul class="rev">${cart.map((c,i)=>{const l=L[c.loc];return `<li><span class="mt s"><img src="img/maps/${c.loc+1}.webp" alt=""></span><span class="im"><img src="${TYPES[l.type].img}" alt=""></span><span class="tx"><b>${esc(full(l))}</b><br><small><span class="num">${c.n}</span> × ${szT(l.size)} · ${esc(c.lab)}</small></span><span style="text-align:end"><button class="x" data-rm="${i}">${t('remove')}</button></span></li>`}).join('')}</ul>
       <button class="add" id="more">${t('more')}</button>
-      <div class="sum" style="margin-top:6px"><div><span>${lang==='ar'?'إجمالي المقدم':'Total down payment'}</span><b><span class="num">${fmt(d)}</span> ${t('egp')}</b></div><div class="t"><span>${t('grand')}</span><b><span class="num">${fmt(g)}</span> ${t('egp')}</b></div></div>
       <div class="form"><div><label for="fn">${t('rName')}</label><input id="fn" autocomplete="name"></div><div><label for="fp">${t('rPhone')}</label><input id="fp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div><div><label for="fc">${t('rCo')}</label><input id="fc" autocomplete="organization"></div></div>
       <div class="err" id="err"></div><p class="priv">${t('priv')}</p>`;
     $('fn').value=acc.name||'';$('fp').value=acc.phone||'';$('fc').value=acc.co||'';
@@ -490,24 +480,23 @@ function render(){
 function detail(){
   const l=L[loc],c=center(loc),pts=PTS[loc+1];
   return `<div class="det" id="det"><div class="mp"><img src="img/maps/${loc+1}.webp" alt="${esc(full(l))}"></div><div class="in">
-    <h4>${esc(nm(l))}</h4><p class="sub">${lm(l)?esc(lm(l))+' · ':''}${status(l)}</p>
+    <h4>${esc(nm(l))}</h4>${lm(l)?`<p class="sub">${esc(lm(l))}</p>`:''}
     <ul class="feat">${l.f.map(x=>`<li>${esc(x[lang==='ar'?0:1])}</li>`).join('')}</ul>
     <a class="lk" href="${gm(c[0],c[1])}" target="_blank" rel="noopener">${t('gmaps')}</a>
     <details><summary>${t('pins',pts.length)}</summary><div class="pins">${pts.map((p,k)=>`<a class="num" href="${gm(p[0],p[1])}" target="_blank" rel="noopener">${k+1}</a>`).join('')}</div></details>
   </div></div>`;
 }
 const pick=l=>`<div class="pick"><span class="mt s"><img src="img/maps/${loc+1}.webp" alt=""></span><span class="im"><img src="${TYPES[l.type].img}" alt=""></span><span><b>${esc(full(l))}</b><small>${esc(TYPES[l.type][lang])} · ${szT(l.size)}</small></span></div>`;
-const sum=c=>`<div><span>${t('perM')}</span><b><span class="num">${fmt(c.p)}</span> ${t('egp')}</b></div><div><span>${t('dp',c.d)}</span><b><span class="num">${fmt(c.dp)}</span> ${t('egp')}</b></div><div><span>${c.cash?t('restC'):t('rest')}</span><b><span class="num">${fmt(c.total-c.dp)}</span> ${t('egp')}</b></div><div class="t"><span>${t('tot')}</span><b><span class="num">${fmt(c.total)}</span> ${t('egp')}</b></div>`;
 function form(){const name=$('fn').value.trim(),phone=$('fp').value.replace(/[\s-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return{name,phone,co:$('fc').value.trim(),ok:!!name&&/^(\+?20)?01[0125]\d{8}$/.test(phone)}}
-function msg(a){const g=cart.reduce((s,c)=>s+c.total,0),d=cart.reduce((s,c)=>s+c.dp,0);
-  return `${t('mH')}\n\n${t('mN')}: ${a.name}\n${t('mP')}: ${a.phone}${a.co?`\n${t('mC')}: ${a.co}`:''}\n\n${t('mL')}:\n`+cart.map((c,i)=>`${i+1}) ${full(L[c.loc])}\n   ${c.n} × ${szP(L[c.loc].size)} · ${c.lab} · ${fmt(c.p)} ${t('egpm')} = ${fmt(c.total)} ${t('egp')}`).join('\n')+`\n\n${t('mD')}: ${fmt(d)} ${t('egp')}\n${t('mT')}: ${fmt(g)} ${t('egp')}`}
+function msg(a){
+  return `${t('mH')}\n\n${t('mN')}: ${a.name}\n${t('mP')}: ${a.phone}${a.co?`\n${t('mC')}: ${a.co}`:''}\n\n${t('mL')}:\n`+cart.map((c,i)=>`${i+1}) ${full(L[c.loc])}\n   ${c.n} × ${szP(L[c.loc].size)} · ${c.lab}`).join('\n')+`\n\n${t('mQ')}`}
 function updWa(){const f=form();$('wa').href=f.ok&&cart.length?'https://wa.me/201093818303?text='+encodeURIComponent(msg(f)):'#'}
 function go(s){step=s;render();track('booking_step',{step_number:s+1,step_name:['type','location','quantity_duration','details'][s]});const r=$('card').getBoundingClientRect();if(r.top<0)$('card').scrollIntoView({behavior:'smooth'})}
 
 $('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';track('switch_language',{language:lang});ls.set('ss-lang',lang);chrome();if(admOpen)admRender()};
 $('body').addEventListener('click',e=>{
   const ty=e.target.closest('[data-ty]');if(ty){if(type!==ty.dataset.ty){type=ty.dataset.ty;loc=null;track('select_sign_type',{sign_type:type})}render();return}
-  const lc=e.target.closest('[data-loc]');if(lc){loc=+lc.dataset.loc;track('select_location',{location_id:loc+1,location_name:L[loc].ar+' – '+L[loc].arL});n=Math.max(1,free(L[loc]));plan='12';render();$('det').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  const lc=e.target.closest('[data-loc]');if(lc){loc=+lc.dataset.loc;track('select_location',{location_id:loc+1,location_name:L[loc].ar+' – '+L[loc].arL});n=1;plan='12';render();$('det').scrollIntoView({behavior:'smooth',block:'nearest'});return}
   const pl=e.target.closest('[data-pl]');if(pl){plan=pl.dataset.pl;track('select_duration',{plan:plan});render();return}
   const rm=e.target.closest('[data-rm]');if(rm){cart.splice(+rm.dataset.rm,1);render()}});
 $('back').onclick=()=>{if(step===3&&cart.length){const c=cart.pop();loc=c.loc;type=L[c.loc].type;n=c.n;plan=c.plan}go(step-1)};
@@ -515,7 +504,7 @@ $('next').onclick=()=>{if(step===2){const c=item();const i=cart.findIndex(x=>x.l
 $('wa').onclick=e=>{if(!cart.length){e.preventDefault();return}const f=form();
   if(!f.name){e.preventDefault();$('err').textContent=t('eName');return $('fn').focus()}
   if(!f.ok){e.preventDefault();$('err').textContent=t('ePhone');return $('fp').focus()}
-  acc={name:f.name,phone:f.phone,co:f.co};track('generate_lead',{currency:'EGP',value:cart.reduce((a,c)=>a+c.total,0),locations:cart.length,boards:cart.reduce((a,c)=>a+c.n,0)});ls.set('ss-acc',acc);$('wa').href='https://wa.me/201093818303?text='+encodeURIComponent(msg(f))};
+  acc={name:f.name,phone:f.phone,co:f.co};track('generate_lead',{locations:cart.length,boards:cart.reduce((a,c)=>a+c.n,0)});ls.set('ss-acc',acc);$('wa').href='https://wa.me/201093818303?text='+encodeURIComponent(msg(f))};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(a&&a.id!=='wa')track('contact_whatsapp',{place:a.closest('header')?'header':a.closest('footer')?'footer':'hero'});const tel=e.target.closest('a[href^="tel:"]');if(tel)track('contact_call')},true);
 /* ---- admin: booking dates saved in the artifact database (owner-only writes) ---- */
 const DEF=L.map(l=>l.g.map(g=>g.slice()));let DB=null,admOpen=false;
@@ -530,7 +519,7 @@ function admRender(){const a=$('adm');
   a.innerHTML=`<h2>${at('h')}</h2><p class="qh">${at('p')}</p>${DB?'':`<p class="err">${at('nodb')}</p>`}${L.map((l,i)=>`<div class="al" data-ai="${i}"><h4><span class="num">${i+1}.</span> ${esc(nm(l))}<small>${esc(lm(l))} · ${esc(szP(l.size))}</small></h4><div class="rows">${l.g.map(g=>grow(g[0],g[1])).join('')}</div><div class="ab"><button class="btn" data-asave>${at('save')}</button><button class="btn ghost" data-aadd>${at('add')}</button><button class="btn ghost" data-areset>${at('reset')}</button><span class="ok"></span></div></div>`).join('')}<button class="btn ghost" id="admClose">${at('close')}</button>`;
   $('admClose').onclick=()=>admShow(false)}
 function admShow(on){admOpen=on;$('adm').hidden=!on;$('card').hidden=on;['top'].forEach(id=>$(id).hidden=on);document.querySelector('.figs').hidden=on;if(on){admRender();window.scrollTo(0,0)}else render()}
-$('lgrid')&&$('lgrid').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b)return;loc=+b.dataset.lg;type=L[loc].type;n=Math.max(1,free(L[loc]));plan='12';step=1;render();$('book').scrollIntoView({behavior:'smooth'})});
+$('lgrid')&&$('lgrid').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b)return;loc=+b.dataset.lg;type=L[loc].type;n=1;plan='12';step=1;render();$('book').scrollIntoView({behavior:'smooth'})});
 $('tgrid')&&$('tgrid').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(!b)return;type=b.dataset.bt;loc=null;step=1;render();$('book').scrollIntoView({behavior:'smooth'})});
 $('admBtn').onclick=()=>admShow(true);
 $('adm').addEventListener('click',async e=>{const box=e.target.closest('[data-ai]');if(!box)return;const i=+box.dataset.ai,ok=box.querySelector('.ok');
