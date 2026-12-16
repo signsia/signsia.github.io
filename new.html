@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ساين & سيا | لوحات إعلانية في مدينة السادات</title>
+<meta name="description" content="لوحات إعلانية في أهم شوارع ومداخل مدينة السادات. شوف كل مكان على الخريطة وإيه اللي حواليه، واطلب عرض سعر على واتساب.">
+<meta property="og:title" content="ساين & سيا | لِف السادات كلها وانت قاعد مكانك">
+<meta property="og:description" content="17 مكان إعلاني في أهم شوارع ومداخل مدينة السادات. اطلب عرض سعر على واتساب.">
+<meta property="og:image" content="https://signsia.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/*LOCALFONTS*/
+:root{--deep:#1c0736;--brand:#3b0f6b;--ink:#1d1428;--mut:#6b6177;--line:#ebe6f0;--tint:#f6f3f9;--gold:#c8a96a;--gold2:#e2c88f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Almarai,Tahoma,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:inherit}img{display:block;max-width:100%}
+.in{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+header{position:sticky;top:0;z-index:20;background:rgba(28,7,54,.96);backdrop-filter:blur(8px)}
+.hd{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;margin-inline-end:auto}.brand img{height:32px}
+.nv{display:flex;gap:22px;margin-inline-end:18px}.nv a{color:#d9cce8;text-decoration:none;font-size:15px}.nv a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:12px;font:700 16px Almarai,Tahoma,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.gold{background:var(--gold);color:#1c0736}.gold:hover{background:var(--gold2)}
+.line{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}.line:hover{border-color:#fff}
+.sm{height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.hero{background:linear-gradient(180deg,#14042a 0%,#2a0b4d 70%,#3b0f6b 100%);color:#fff;overflow:hidden}
+.hin{text-align:center;padding:64px 0 10px;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.25;margin:0 0 14px;font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d6c9e6;font-size:clamp(16px,2.2vw,19px);margin:0 auto 26px;max-width:600px}
+.hbtn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.street{display:block;width:100%;height:auto;margin-top:18px}
+section{padding:72px 0}
+.kick{color:var(--brand);font-weight:700;font-size:14px;letter-spacing:.3px;margin:0 0 6px}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.3;margin:0 0 10px;font-weight:800}
+.lead{color:var(--mut);margin:0 0 28px;max-width:640px;font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:700 14px Almarai,Tahoma,sans-serif;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.lc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.lc:hover{box-shadow:0 14px 40px rgba(34,7,63,.12);transform:translateY(-2px)}
+.mp{position:relative;aspect-ratio:16/10;background:var(--tint);flex:none}.mp .clip{position:absolute;inset:0;overflow:hidden}
+.mp .clip img{width:100%;height:100%;object-fit:cover}
+.ty{position:absolute;bottom:-26px;inset-inline-start:16px;width:58px;height:74px;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.15);padding:6px;display:flex;align-items:center;justify-content:center}
+.ty img{max-height:100%;max-width:100%;object-fit:contain}
+.tag{position:absolute;top:12px;inset-inline-end:12px;background:rgba(28,7,54,.85);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.bd h3{margin:0;font-size:19px;padding-inline-start:70px;min-height:28px}
+.bd .sub{color:var(--mut);font-size:14px;margin:2px 0 0;padding-inline-start:70px}
+.sz{display:inline-block;margin:12px 0 0;font-size:13px;font-weight:700;color:var(--brand);background:var(--tint);padding:4px 10px;border-radius:8px;align-self:flex-start}
+.ft{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:6px;font-size:14.5px;color:#3d3348}
+.ft li{position:relative;padding-inline-start:18px}.ft li:before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--gold)}
+.acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1}
+.pri{background:var(--brand);color:#fff}.pri:hover{background:#4c1587}
+.ghost{border-color:var(--line);color:var(--ink);background:#fff}.ghost:hover{border-color:var(--brand)}
+.why{background:var(--tint)}
+.w4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.w{background:#fff;border-radius:16px;padding:22px;border:1px solid var(--line)}
+.w b{display:block;font-size:17px;margin:12px 0 4px}.w p{margin:0;color:var(--mut);font-size:14.5px}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--deep);display:flex;align-items:center;justify-content:center}
+.ic svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.off{background:var(--deep);color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.off .pc{font-size:64px;font-weight:800;color:var(--gold);line-height:1}
+.off h3{margin:0 0 6px;font-size:22px}.off p{margin:0;color:#cdbde2}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.who span{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-size:14px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sv{border-top:3px solid var(--gold);padding:18px 2px 0}.sv b{font-size:17px}.sv p{color:var(--mut);margin:6px 0 0;font-size:14.5px}
+.cta{background:linear-gradient(135deg,#2a0b4d,#3b0f6b);color:#fff;text-align:center;border-radius:24px;padding:48px 24px}
+.cta p{color:#d6c9e6;margin:0 0 22px}
+footer{background:#140428;color:#bdb3c8;padding:26px 0;font-size:14px}
+.fin{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.fin a.num{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 14px;font-weight:700}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fab svg{width:30px;height:30px;fill:#fff}
+@media(max-width:900px){.w4,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.off{grid-template-columns:1fr;text-align:center}.who{justify-content:center}.nv{display:none}}
+@media(max-width:560px){section{padding:54px 0}.grid{grid-template-columns:1fr}.w4{grid-template-columns:1fr 1fr;gap:10px}.w{padding:16px}.svc{grid-template-columns:1fr 1fr}.hin{padding-top:44px}.hd .wa{display:none}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding-inline:18px;scrollbar-width:none}.chip{flex:none}}
+</style></head><body>
+<header><div class="in hd">
+ <a class="brand" href="#top"><img src="img/mark.webp" alt=""><img src="img/wordmark.webp" alt="Sign &amp; Sia | ساين &amp; سيا"></a>
+ <nav class="nv"><a href="#locs">الأماكن</a><a href="#why">ليه إحنا</a><a href="#svc">خدماتنا</a></nav>
+ <a class="btn gold sm wa" href="https://wa.me/201093818303" target="_blank" rel="noopener">اطلب عرض سعر</a>
+</div></header>
+
+<section class="hero" id="top" style="padding:0"><div class="in">
+ <div class="hin"><h1>لِف السادات كلها<br><span>وانت قاعد مكانك</span></h1>
+ <p>أهم شوارع ومداخل مدينة السادات في مكان واحد. شوف كل مكان على الخريطة وإيه اللي حواليه، واختار اللي يوصّلك لعميلك.</p>
+ <div class="hbtn"><a class="btn gold" href="#locs">شوف الأماكن</a><a class="btn line" href="https://wa.me/201093818303" target="_blank" rel="noopener">كلمنا على واتساب</a></div></div></div>
+ <svg class="street" id="street" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs><mask id="moon"><rect width="1200" height="440" fill="#fff"/><circle cx="1052" cy="62" r="22" fill="#000"/></mask></defs>
+    <circle cx="1040" cy="72" r="24" fill="#f1e6cc" mask="url(#moon)"/>
+    <g fill="#fff" opacity=".5"><circle cx="120" cy="60" r="1.6"/><circle cx="260" cy="30" r="1.2"/><circle cx="430" cy="80" r="1.4"/><circle cx="700" cy="40" r="1.2"/><circle cx="880" cy="95" r="1.5"/><circle cx="960" cy="30" r="1.1"/><circle cx="1150" cy="120" r="1.3"/></g>
+    <g fill="#ffffff" opacity=".06"><rect x="20" y="190" width="90" height="182"/><rect x="120" y="160" width="70" height="212"/><rect x="200" y="205" width="100" height="167"/><rect x="330" y="175" width="80" height="197"/><rect x="420" y="150" width="60" height="222"/><rect x="500" y="195" width="110" height="177"/><rect x="640" y="170" width="90" height="202"/><rect x="740" y="140" width="70" height="232"/><rect x="820" y="185" width="110" height="187"/><rect x="950" y="165" width="80" height="207"/><rect x="1040" y="200" width="90" height="172"/><rect x="1130" y="175" width="70" height="197"/></g>
+    <g fill="#13041f" opacity=".6"><rect x="0" y="250" width="150" height="122"/><rect x="150" y="230" width="110" height="142"/><rect x="260" y="280" width="120" height="92"/><rect x="380" y="215" width="90" height="157"/><rect x="470" y="265" width="130" height="107"/><rect x="600" y="240" width="110" height="132"/><rect x="710" y="285" width="120" height="87"/><rect x="830" y="225" width="100" height="147"/><rect x="930" y="260" width="140" height="112"/><rect x="1070" y="235" width="130" height="137"/></g>
+    <g fill="#e8c98a" opacity=".28"><rect x="36" y="268" width="8" height="11"/><rect x="58" y="268" width="8" height="11"/><rect x="102" y="268" width="8" height="11"/><rect x="124" y="268" width="8" height="11"/><rect x="14" y="294" width="8" height="11"/><rect x="58" y="294" width="8" height="11"/><rect x="80" y="294" width="8" height="11"/><rect x="124" y="294" width="8" height="11"/><rect x="14" y="320" width="8" height="11"/><rect x="36" y="320" width="8" height="11"/><rect x="80" y="320" width="8" height="11"/><rect x="102" y="320" width="8" height="11"/><rect x="36" y="346" width="8" height="11"/><rect x="58" y="346" width="8" height="11"/><rect x="102" y="346" width="8" height="11"/><rect x="124" y="346" width="8" height="11"/><rect x="164" y="248" width="8" height="11"/><rect x="186" y="248" width="8" height="11"/><rect x="230" y="248" width="8" height="11"/><rect x="186" y="274" width="8" height="11"/><rect x="208" y="274" width="8" height="11"/><rect x="164" y="300" width="8" height="11"/><rect x="208" y="300" width="8" height="11"/><rect x="230" y="300" width="8" height="11"/><rect x="164" y="326" width="8" height="11"/><rect x="186" y="326" width="8" height="11"/><rect x="230" y="326" width="8" height="11"/><rect x="274" y="298" width="8" height="11"/><rect x="318" y="298" width="8" height="11"/><rect x="340" y="298" width="8" height="11"/><rect x="274" y="324" width="8" height="11"/><rect x="296" y="324" width="8" height="11"/><rect x="340" y="324" width="8" height="11"/><rect x="362" y="324" width="8" height="11"/><rect x="296" y="350" width="8" height="11"/><rect x="318" y="350" width="8" height="11"/><rect x="362" y="350" width="8" height="11"/><rect x="416" y="233" width="8" height="11"/><rect x="438" y="233" width="8" height="11"/><rect x="394" y="259" width="8" height="11"/><rect x="438" y="259" width="8" height="11"/><rect x="394" y="285" width="8" height="11"/><rect x="416" y="285" width="8" height="11"/><rect x="416" y="311" width="8" height="11"/><rect x="438" y="311" width="8" height="11"/><rect x="394" y="337" width="8" height="11"/><rect x="438" y="337" width="8" height="11"/><rect x="484" y="283" width="8" height="11"/><rect x="528" y="283" width="8" height="11"/><rect x="550" y="283" width="8" height="11"/><rect x="484" y="309" width="8" height="11"/><rect x="506" y="309" width="8" height="11"/><rect x="550" y="309" width="8" height="11"/><rect x="572" y="309" width="8" height="11"/><rect x="506" y="335" width="8" height="11"/><rect x="528" y="335" width="8" height="11"/><rect x="572" y="335" width="8" height="11"/><rect x="614" y="258" width="8" height="11"/><rect x="658" y="258" width="8" height="11"/><rect x="680" y="258" width="8" height="11"/><rect x="614" y="284" width="8" height="11"/><rect x="636" y="284" width="8" height="11"/><rect x="680" y="284" width="8" height="11"/><rect x="636" y="310" width="8" height="11"/><rect x="658" y="310" width="8" height="11"/><rect x="614" y="336" width="8" height="11"/><rect x="658" y="336" width="8" height="11"/><rect x="680" y="336" width="8" height="11"/><rect x="724" y="303" width="8" height="11"/><rect x="746" y="303" width="8" height="11"/><rect x="790" y="303" width="8" height="11"/><rect x="812" y="303" width="8" height="11"/><rect x="746" y="329" width="8" height="11"/><rect x="768" y="329" width="8" height="11"/><rect x="812" y="329" width="8" height="11"/><rect x="844" y="243" width="8" height="11"/><rect x="866" y="243" width="8" height="11"/><rect x="910" y="243" width="8" height="11"/><rect x="866" y="269" width="8" height="11"/><rect x="888" y="269" width="8" height="11"/><rect x="844" y="295" width="8" height="11"/><rect x="888" y="295" width="8" height="11"/><rect x="910" y="295" width="8" height="11"/><rect x="844" y="321" width="8" height="11"/><rect x="866" y="321" width="8" height="11"/><rect x="910" y="321" width="8" height="11"/><rect x="866" y="347" width="8" height="11"/><rect x="888" y="347" width="8" height="11"/><rect x="944" y="278" width="8" height="11"/><rect x="966" y="278" width="8" height="11"/><rect x="1010" y="278" width="8" height="11"/><rect x="1032" y="278" width="8" height="11"/><rect x="966" y="304" width="8" height="11"/><rect x="988" y="304" width="8" height="11"/><rect x="1032" y="304" width="8" height="11"/><rect x="1054" y="304" width="8" height="11"/><rect x="944" y="330" width="8" height="11"/><rect x="988" y="330" width="8" height="11"/><rect x="1010" y="330" width="8" height="11"/><rect x="1054" y="330" width="8" height="11"/><rect x="1084" y="253" width="8" height="11"/><rect x="1128" y="253" width="8" height="11"/><rect x="1150" y="253" width="8" height="11"/><rect x="1084" y="279" width="8" height="11"/><rect x="1106" y="279" width="8" height="11"/><rect x="1150" y="279" width="8" height="11"/><rect x="1172" y="279" width="8" height="11"/><rect x="1106" y="305" width="8" height="11"/><rect x="1128" y="305" width="8" height="11"/><rect x="1172" y="305" width="8" height="11"/><rect x="1084" y="331" width="8" height="11"/><rect x="1128" y="331" width="8" height="11"/><rect x="1150" y="331" width="8" height="11"/></g>
+    <polygon points="255,168 235,372 295,372 265,168" fill="#f6dca0" opacity=".07"/><rect x="223" y="150" width="4" height="222" fill="#0b0215"/><path d="M225 152 q0-10 22-10 h14 v6 h-14 q-16 0-16 4z" fill="#0b0215"/><rect x="251" y="146" width="18" height="5" rx="2.5" fill="#f6dca0"/><polygon points="505,168 485,372 545,372 515,168" fill="#f6dca0" opacity=".07"/><rect x="473" y="150" width="4" height="222" fill="#0b0215"/><path d="M475 152 q0-10 22-10 h14 v6 h-14 q-16 0-16 4z" fill="#0b0215"/><rect x="501" y="146" width="18" height="5" rx="2.5" fill="#f6dca0"/><polygon points="755,168 735,372 795,372 765,168" fill="#f6dca0" opacity=".07"/><rect x="723" y="150" width="4" height="222" fill="#0b0215"/><path d="M725 152 q0-10 22-10 h14 v6 h-14 q-16 0-16 4z" fill="#0b0215"/><rect x="751" y="146" width="18" height="5" rx="2.5" fill="#f6dca0"/><polygon points="1005,168 985,372 1045,372 1015,168" fill="#f6dca0" opacity=".07"/><rect x="973" y="150" width="4" height="222" fill="#0b0215"/><path d="M975 152 q0-10 22-10 h14 v6 h-14 q-16 0-16 4z" fill="#0b0215"/><rect x="1001" y="146" width="18" height="5" rx="2.5" fill="#f6dca0"/>
+    <rect y="372" width="1200" height="16" fill="#2c0f4c"/><rect y="386" width="1200" height="3" fill="#4a2a70"/><rect y="389" width="1200" height="51" fill="#10031d"/>
+    <g fill="#c8a96a" opacity=".55"><rect x="30" y="412" width="60" height="5" rx="2"/><rect x="180" y="412" width="60" height="5" rx="2"/><rect x="330" y="412" width="60" height="5" rx="2"/><rect x="480" y="412" width="60" height="5" rx="2"/><rect x="630" y="412" width="60" height="5" rx="2"/><rect x="780" y="412" width="60" height="5" rx="2"/><rect x="930" y="412" width="60" height="5" rx="2"/><rect x="1080" y="412" width="60" height="5" rx="2"/></g>
+    <ellipse cx="350" cy="374" rx="98" ry="6" fill="#000" opacity=".35"/><image href="img/grid.webp" x="284.1" y="112" width="131.9" height="260"/><ellipse cx="600" cy="374" rx="95" ry="6" fill="#000" opacity=".35"/><image href="img/mega.webp" x="540.3" y="32" width="119.5" height="340"/><ellipse cx="850" cy="374" rx="69" ry="6" fill="#000" opacity=".35"/><image href="img/gold.webp" x="808.4" y="162" width="83.2" height="210"/>
+  </svg>
+</section>
+
+<section id="locs"><div class="in">
+ <p class="kick">أماكن اللوحات</p>
+ <h2>إعلانك هيتشاف فين؟</h2>
+ <p class="lead">اختار الجمهور اللي يهمك، وشوف الأماكن اللي بتعدّي عليه كل يوم.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="why" id="why"><div class="in">
+ <p class="kick">ليه ساين & سيا</p><h2>من الورشة لحد الشارع</h2><p class="lead">بنصنّع ونطبع ونركّب ونتابع بنفسنا، فإعلانك يطلع بسرعة ويفضل شكله نضيف.</p>
+ <div class="w4">
+  <div class="w"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><b>أماكن مدروسة</b><p>على المداخل والمحاور وقدام الجامعات والمولات والمستشفيات.</p></div>
+  <div class="w"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><b>تنفيذ سريع</b><p>ورشتنا الخاصة بتخلّي البانر يتطبع ويتركّب في وقت قياسي.</p></div>
+  <div class="w"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg></div><b>خامات تعيش</b><p>بانر عاكس وطبقة حماية ضد الكسر على كل لوحة.</p></div>
+  <div class="w"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l3-8 4 5 3-3 2 6"/></svg></div><b>تصميم مجاني</b><p>أول تصميم وتركيب للبانر علينا.</p></div>
+ </div>
+</div></section>
+
+<section><div class="in">
+ <div class="off"><div class="pc num">10%</div>
+  <div><h3>خصم خاص ليك</h3><p>قول لنا وانت بتطلب عرض السعر، والخصم بيتحسب على طول.</p>
+   <div class="who"><span>شركات التطوير العقاري</span><span>العيادات</span><span>العملاء من خارج مدينة السادات</span></div></div>
+  <a class="btn gold" href="https://wa.me/201093818303?text=SALAM" target="_blank" rel="noopener" id="offBtn">اطلب عرضك</a></div>
+</div></section>
+
+<section id="svc" style="padding-top:20px"><div class="in">
+ <p class="kick">خدماتنا</p><h2>كل اللي إعلانك محتاجه</h2><p class="lead">غير شبكة اللوحات، بنعمل كل حاجة في الدعاية والإعلان.</p>
+ <div class="svc">
+  <div class="sv"><b>تصنيع وتركيب اليفط</b><p>يفط أوت دور للمحلات والشركات من ورشتنا.</p></div>
+  <div class="sv"><b>كلادينج وواجهات</b><p>واجهات كاملة بتشطيب نضيف.</p></div>
+  <div class="sv"><b>مطبوعات</b><p>بانرات وبروشورات وكل المطبوعات الدعائية.</p></div>
+  <div class="sv"><b>سوشيال ميديا</b><p>تصميمات وإدارة صفحات وإعلانات ممولة.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in"><div class="cta">
+ <h2>جاهز تبدأ؟</h2><p>ابعتلنا المكان اللي عاجبك، وهنرد عليك بعرض السعر.</p>
+ <div class="hbtn"><a class="btn gold" href="https://wa.me/201093818303" target="_blank" rel="noopener">كلمنا على واتساب</a><a class="btn line" href="tel:+201093818303">اتصل بينا</a></div>
+</div></div></section>
+
+<footer><div class="in fin"><a class="brand" href="#top"><img src="img/mark.webp" alt="" style="height:30px"><img src="img/wordmark.webp" alt="Sign &amp; Sia" style="height:30px"></a><span>ساين & سيا للدعاية والإعلان · مدينة السادات</span><span style="display:flex;gap:8px"><a class="num" href="https://wa.me/201093818303">01093818303</a><a class="num" href="https://wa.me/201107272722">01107272722</a></span></div></footer>
+<a class="fab" href="https://wa.me/201093818303" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
+<script>
+{
+const PTS={"1":[[30.366909,30.494915],[30.36671,30.495038],[30.366525,30.495143],[30.366291,30.495245],[30.366038,30.495349],[30.365673,30.495482],[30.366038,30.494798],[30.365772,30.494943],[30.365386,30.495107],[30.364963,30.495233],[30.36457,30.495311],[30.364237,30.495337],[30.363752,30.495331]],"2":[[30.377131,30.50972],[30.377129,30.509905],[30.377159,30.510032],[30.377175,30.510158],[30.377191,30.510268],[30.377196,30.510608],[30.37716,30.51043],[30.37717,30.510768],[30.377208,30.510967],[30.377187,30.511126],[30.377227,30.511413],[30.377214,30.511256],[30.377286,30.511599],[30.377305,30.511784],[30.377401,30.511904],[30.37745,30.512084],[30.377564,30.512219],[30.37769,30.512411],[30.377914,30.512588],[30.378109,30.512875]],"3":[[30.384572,30.521067],[30.384822,30.521059],[30.384836,30.521353],[30.385139,30.521614],[30.385943,30.522009],[30.386578,30.521904],[30.386944,30.522116],[30.385084,30.521299],[30.385344,30.521508],[30.385386,30.521812],[30.385614,30.521668],[30.38567,30.521933],[30.385862,30.521772],[30.386098,30.521853],[30.386172,30.522075],[30.386347,30.521881],[30.386422,30.522099],[30.386657,30.522107],[30.386801,30.521916],[30.387075,30.521929]],"4":[[30.371249,30.501094],[30.371099,30.500945],[30.370993,30.500775],[30.370849,30.500639],[30.371482,30.501328],[30.37157,30.501504],[30.371738,30.501582],[30.371837,30.501758],[30.371983,30.501864],[30.372076,30.502044],[30.372231,30.502151],[30.372303,30.502348]],"5":[[30.38354,30.519285],[30.383625,30.519186],[30.383703,30.519086],[30.383779,30.519001],[30.383868,30.518899],[30.383945,30.518804],[30.384029,30.51871]],"6":[[30.398117,30.51416],[30.398018,30.514153],[30.39802,30.51405],[30.397918,30.514041],[30.397918,30.51394],[30.397823,30.513922],[30.397799,30.513802],[30.397688,30.513768],[30.397664,30.513665],[30.397552,30.513616],[30.397537,30.513496],[30.397433,30.513472],[30.397421,30.513365],[30.397306,30.51332],[30.393888,30.509415],[30.393831,30.509271],[30.393712,30.509212],[30.393674,30.509091],[30.393562,30.50904],[30.393519,30.508927],[30.394159,30.509711],[30.394249,30.509734],[30.39428,30.509859],[30.394398,30.509894],[30.394463,30.510067],[30.394574,30.510089],[30.394612,30.510248],[30.394767,30.51032]],"7":[[30.383741,30.497769],[30.383671,30.497719],[30.383636,30.497598],[30.383533,30.497564],[30.38348,30.497429],[30.383361,30.497381],[30.383349,30.497247],[30.38399,30.498042],[30.384061,30.498171],[30.38421,30.498261],[30.384314,30.498469],[30.384491,30.498574],[30.384568,30.498752],[30.384705,30.498829],[30.384772,30.498997],[30.384927,30.499081]],"8":[[30.357201,30.519456],[30.357253,30.519622],[30.357197,30.519542],[30.357193,30.519711],[30.357258,30.519849],[30.357179,30.519969],[30.357256,30.520103],[30.357165,30.520199],[30.357272,30.520325],[30.357177,30.520468],[30.357258,30.520686],[30.357176,30.520784],[30.357254,30.521016]],"9":[[30.35713,30.529233],[30.357304,30.529458],[30.357285,30.529098],[30.357235,30.528908],[30.357289,30.528734],[30.357257,30.528579],[30.357285,30.528479],[30.357258,30.528362],[30.35729,30.528244],[30.357264,30.528129],[30.357299,30.528019],[30.357263,30.527896],[30.357013,30.529492]],"10":[[30.342881,30.497677],[30.343166,30.497744],[30.34358,30.497835],[30.343861,30.497909],[30.344111,30.497971],[30.344377,30.498041],[30.344614,30.498099],[30.344834,30.49815],[30.345074,30.498216],[30.345294,30.49828],[30.345519,30.498343],[30.345745,30.498389],[30.345981,30.498453],[30.346245,30.498504],[30.346489,30.498568]],"11":[[30.360543,30.495684]],"12":[[30.360954,30.503355]],"13":[[30.368648,30.506563]],"14":[[30.37046,30.49491],[30.37073,30.4955]],"15":[[30.3717,30.49771],[30.37204,30.49823]],"16":[[30.37665,30.50393],[30.37738,30.5043],[30.37697,30.5057],[30.37729,30.50464],[30.37774,30.50471]],"17":[[30.36396,30.488213],[30.364081,30.487941],[30.364197,30.487677],[30.364325,30.487378],[30.36445,30.487105],[30.364568,30.486818],[30.364691,30.48654],[30.364815,30.486255],[30.364927,30.485999],[30.365057,30.485712],[30.365183,30.485404],[30.365294,30.485163],[30.365421,30.484866],[30.365546,30.484592],[30.365667,30.484318],[30.365798,30.484023],[30.365914,30.483757],[30.366059,30.483395],[30.366236,30.483042],[30.366515,30.482428],[30.366829,30.481769]]};
+const TYPES={gold:{ar:'يافطة دهبية',en:'Gold sign',img:'img/gold.webp',sizes:['140×90','210×120']},grid:{ar:'يافطة دهبية بشبكة',en:'Gold sign with grille',img:'img/grid.webp',sizes:['140×90','300×165']},mega:{ar:'ميجا',en:'Mega',img:'img/mega.webp',sizes:['400×200']}};
+const L=[
+{ar:'منطقة بلازا',arL:'',en:'Plaza Area',enL:'',size:'300×165',type:'grid',f:[["على مدخل مدينة السادات", "At the Sadat City entrance"], ["أمام ممشى بلازا إستريب السياحي", "Opposite the Plaza Strip tourist walkway"], ["بجوار المسطح وكمبوند بابل العمراني", "Next to the green area and Babel compound"]]},
+{ar:'المحور المركزي القديم',arL:'مول بيراميدز - كمبوند زهوة - مول دبي',en:'Old Central Axis',enL:'Pyramids Mall · Zahwa Compound · Dubai Mall',size:'140×90',type:'gold',f:[["من أهم شوارع المدينة الرئيسية", "One of the city's main streets"], ["في اتجاه جامعة مدينة السادات والمنطقة الـ7 والـ15", "Heading to Sadat City University and Districts 7 and 15"], ["أمام كمبوند زهوة ومول بوليفارد السادات", "Opposite Zahwa compound and Boulevard Sadat Mall"], ["أمام مجمع المعاهد", "Opposite the Institutes Complex"]]},
+{ar:'المحور المركزي القديم',arL:'مول الديب - أمام كمبوند جذور',en:'Old Central Axis',enL:'El Deeb Mall · opposite Gozour Compound',size:'140×90',type:'gold',f:[["من أهم شوارع المدينة الرئيسية", "One of the city's main streets"], ["في اتجاه جامعة مدينة السادات والمنطقة الـ15", "Heading to Sadat City University and District 15"], ["أمام كمبوند جذور السادات", "Opposite Gozour Sadat compound"], ["بعد مول الديب", "Just after El Deeb Mall"]]},
+{ar:'المحور المركزي القديم',arL:'أمام مول الزهور - القسم',en:'Old Central Axis',enL:'Opposite El Zohour Mall · Police station',size:'140×90',type:'gold',f:[["من أكثر النقط الحيوية في المدينة", "One of the busiest spots in the city"], ["أمام مول الزهور والقسم", "Opposite El Zohour Mall and the police station"], ["بجوار مول الداون تاون", "Next to Downtown Mall"], ["أمام إشارة مرور", "Facing a traffic light"]]},
+{ar:'طريق الكنيسة',arL:'أمام مول الديب - طريق المنطقة 14 - الكنيسة',en:'Church Road',enL:'Opposite El Deeb Mall · Zone 14 road · Church',size:'140×90',type:'grid',f:[["على طريق المنطقة الـ14", "On the District 14 road"], ["أمام مول الديب", "Opposite El Deeb Mall"], ["في اتجاه كنيسة السيدة مريم", "Heading to the Virgin Mary Church"]]},
+{ar:'المحور المركزي الجديد',arL:'سيتي كلوب - مدرسة فيوتشر',en:'New Central Axis',enL:'City Club · Future School',size:'140×90',type:'grid',f:[["على المحور المركزي الجديد", "On the New Central Axis"], ["أمام مخرج نادي سيتي كلوب", "Opposite the City Club exit"], ["أمام مدرسة فيوتشر مباشرة", "Directly opposite Future School"]]},
+{ar:'المحور المركزي الجديد',arL:'مدخل جامعة الريادة - أمام بنزينة بترومين',en:'New Central Axis',enL:'Al Ryada University entrance · opposite Petromin station',size:'140×90',type:'grid',f:[["على المحور المركزي الجديد", "On the New Central Axis"], ["أمام بنزينة بترومين ومدخل الريادة", "Opposite Petromin station and the Al Ryada entrance"], ["أمام ميدان نجم جروب", "Opposite Nagm Group square"]]},
+{ar:'طريق البراميتر',arL:'أمام جهاز مدينة السادات',en:'Perimeter Road',enL:'Opposite Sadat City Authority',size:'140×90',type:'gold',f:[["مكان حيوي على طريق البراميتر", "A lively spot on the Perimeter Road"], ["أمام جهاز مدينة السادات", "Opposite the Sadat City Authority"], ["أمام دورانين", "Facing two U-turns"]]},
+{ar:'مدخل مدينة السادات',arL:'أمام دوران بريما',en:'Sadat City Entrance',enL:'Opposite Prima roundabout',size:'140×90',type:'gold',f:[["على مدخل مدينة السادات من ناحية ميدان بريما", "At the Sadat City entrance, by Prima square"], ["في أول طريق البراميتر", "At the start of the Perimeter Road"]]},
+{ar:'المدخل السكني',arL:'بعد الكارتة مباشرة',en:'Residential Entrance',enL:'Right after the toll gate',size:'210×120',type:'gold',f:[["من أهم مداخل مدينة السادات", "One of the main entrances to Sadat City"], ["على المدخل السكني للمدينة", "On the city's residential entrance"], ["أمام المجموعة الفرنسية", "Opposite the French Group"]]},
+{ar:'المدخل السكني',arL:'أمام تمثال الرئيس السادات - مدخل الموقف',en:'Residential Entrance',enL:'Opposite the Sadat statue · bus station entrance',size:'400×200',type:'mega',f:[["في آخر المدخل السكني", "At the end of the residential entrance"], ["بجوار تمثال السادات", "Next to the Sadat statue"], ["أمام مدخل الموقف", "Opposite the bus station entrance"]]},
+{ar:'ميدان الساعة',arL:'مدخل الموقف - مدخل شارع أبو بكر الصديق',en:'Clock Square',enL:'Bus station entrance · Abu Bakr El Seddik St.',size:'400×200',type:'mega',f:[["في ميدان الساعة", "In Clock Square"], ["في آخر شارع أبو بكر الصديق", "At the end of Abu Bakr El Seddik St."], ["أمام الموقف", "Opposite the bus station"]]},
+{ar:'المنطقة الثالثة',arL:'بجوار المستشفى التخصصي - مدخل المحكمة',en:'Third District',enL:'Next to the Specialized Hospital · court entrance',size:'400×200',type:'mega',f:[["من أكثر الأماكن زحمة في المدينة", "One of the most crowded places in the city"], ["بجوار المستشفى التخصصي", "Next to the Specialized Hospital"], ["أمام سوق المنطقة الـ3", "Opposite the District 3 market"], ["بجوار المحكمة والبريد المصري", "Next to the court and Egypt Post"]]},
+{ar:'شارع طه حسين',arL:'أمام كلية الطب البيطري - مدخل الداون تاون',en:'Taha Hussein St.',enL:'Opposite Faculty of Veterinary Medicine · Downtown entrance',size:'400×200',type:'mega',f:[["على مدخل المدينة", "At the city entrance"], ["بجوار كلية الطب البيطري", "Next to the Faculty of Veterinary Medicine"], ["أمام مسطح الـ5", "Opposite the District 5 green area"], ["قبل مول الداون تاون بخطوات وفي اتجاهه", "A few steps before Downtown Mall, facing traffic heading to it"]]},
+{ar:'شارع طه حسين',arL:'أمام مول الداون تاون - حزب الجبهة الوطنية',en:'Taha Hussein St.',enL:'Opposite Downtown Mall · National Front Party',size:'400×200',type:'mega',f:[["أمام حزب الجبهة الوطنية", "Opposite the National Front Party"], ["بجوار مول الداون تاون", "Next to Downtown Mall"], ["في اتجاه كمبوند Nest", "Heading to Nest compound"]]},
+{ar:'شارع طه حسين',arL:'أمام المجمع الإسلامي - شركة الكهربا',en:'Taha Hussein St.',enL:'Opposite the Islamic Complex · Electricity Company',size:'400×200',type:'mega',f:[["في آخر شارع طه حسين", "At the end of Taha Hussein St."], ["أمام المجمع الإسلامي، من أقدم معالم السادات", "Opposite the Islamic Complex, one of Sadat City's oldest landmarks"], ["أمام مول مزايا ومول كايرو ومول حليم ومول ليدر", "Opposite Mazaya, Cairo, Halim and Leader malls"], ["بجوار شركة الكهرباء وحي المال والأعمال", "Next to the Electricity Company and the business district"]]},
+{ar:'شارع النخبة',arL:'أمام كمبوند رواسي - كمبوند اي فيلا',en:'El Nokhba St.',enL:'Opposite Rawasy Compound · iVilla Compound',size:'210×120',type:'gold',f:[["على شارع النخبة", "On El Nokhba St."], ["أمام كمبوند رواسي وكمبوند اي فيلا", "Opposite Rawasy and iVilla compounds"]]}
+];
+const WA='201093818303';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const center=i=>{const p=PTS[i+1];return [p.reduce((a,x)=>a+x[0],0)/p.length,p.reduce((a,x)=>a+x[1],0)/p.length].map(v=>v.toFixed(6))};
+const gm=i=>{const c=center(i);return `https://www.google.com/maps/search/?api=1&query=${c[0]},${c[1]}`};
+const sz=s=>`<span class="num">${s.replace('×',' × ')}</span> سم`;
+const TAGS=[['all','الكل',null],['ent','داخلين المدينة',/مدخل|البراميتر/],['edu','طلاب وجامعات',/جامعة|مدرسة|كلية|المعاهد|الريادة/],['med','مستشفيات وعيادات',/مستشفى|المستشفى/],['mall','مولات وكمبوندات',/مول|كمبوند/],['busy','أزحم الأماكن',/حيوي|زحمة|الحيوية|أهم شوارع|إشارة|الموقف/]];
+const txt=l=>[l.ar,l.arL,...l.f.map(x=>x[0])].join(' ');
+let cur='all';
+const msg=l=>encodeURIComponent(`السلام عليكم، عايز عرض سعر للوحة إعلانية في:\n${l.ar}${l.arL?' – '+l.arL:''}\nالمقاس: ${l.size.replace('×',' × ')} سم`);
+function draw(){
+ $('chips').innerHTML=TAGS.map(([k,n])=>`<button class="chip ${k===cur?'on':''}" data-k="${k}">${n}</button>`).join('');
+ const re=(TAGS.find(t=>t[0]===cur)||[])[2];
+ $('grid').innerHTML=L.map((l,i)=>({l,i})).filter(({l})=>!re||re.test(txt(l))).map(({l,i})=>`<article class="lc">
+  <div class="mp"><span class="clip"><img src="img/maps/${i+1}.webp" alt="خريطة ${esc(l.ar)}" loading="lazy"></span><span class="tag">${esc(TYPES[l.type].ar)}</span><span class="ty"><img src="${TYPES[l.type].img}" alt=""></span></div>
+  <div class="bd"><h3>${esc(l.ar)}</h3>${l.arL?`<p class="sub">${esc(l.arL)}</p>`:''}<span class="sz">${sz(l.size)}</span>
+  <ul class="ft">${l.f.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul>
+  <div class="acts"><a class="btn pri sm" href="https://wa.me/${WA}?text=${msg(l)}" target="_blank" rel="noopener">اطلب عرض سعر</a><a class="btn ghost sm" href="${gm(i)}" target="_blank" rel="noopener">الخريطة ↗</a></div></div></article>`).join('');
+}
+$('chips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=b.dataset.k;draw()}};
+$('offBtn').href=`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، عايز عرض سعر وأستفيد من خصم الـ 10%')}`;
+draw();
+}
+</script>
+</body></html>
