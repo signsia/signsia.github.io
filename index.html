@@ -325,6 +325,7 @@ header .brand i img,header .brand img.wm{height:32px}
 @media(max-width:700px){header .brand{gap:6px}header .brand i img,header .brand img.wm{height:30px}}
 
 .fin .anl{flex-basis:100%;order:9;text-align:center;font-size:12px;color:rgba(255,255,255,.45)}
+.devs{display:flex;flex-wrap:wrap;gap:6px 22px}.dev{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:600;cursor:pointer}.dev input{width:20px;height:20px;accent-color:#c8a96a}
 </style>
 </head>
 <body>
@@ -377,7 +378,7 @@ ar:{brand:'ساين & سيا',nLocs:'الأماكن',sTypes:'أنواع يفط',
  gmaps:'افتح المكان على خرائط جوجل ↗',pins:n=>`مكان كل لوحة على الخريطة (${n})`,
  fQty:'عدد اللوحات',fDur:'مدة الحجز',of:n=>`من ${n} لوحة`,
  months:n=>n==12?'12 شهر':`${n} شهور`,remove:'حذف',more:'+ أضف مكان تاني',
- rName:'الاسم',rPhone:'رقم الموبايل',rCo:'الشركة (اختياري)',wa:'ابعت على واتساب',priv:'بياناتك بتتحفظ على جهازك بس.',eName:'اكتب اسمك.',ePhone:'اكتب رقم موبايل صحيح، 11 رقم يبدأ بـ 01.',
+ rName:'الاسم',rPhone:'رقم الموبايل',rCo:'الشركة (اختياري)',dq:'خصم 10% لو انت:',d_dev:'شركة تطوير عقاري',d_clinic:'عيادة',d_out:'من خارج مدينة السادات',mDev:'خصم 10%',disc:'خصم 10%',wa:'ابعت على واتساب',priv:'بياناتك بتتحفظ على جهازك بس.',eName:'اكتب اسمك.',ePhone:'اكتب رقم موبايل صحيح، 11 رقم يبدأ بـ 01.',
  next:'التالي',back:'رجوع',size:'المقاس',
  foot:'ساين & سيا للدعاية والإعلان · مدينة السادات',anl:'بنستخدم Google Analytics عشان نعرف عدد الزوار ونحسّن الموقع.',mH:'طلب حجز لوحات - ساين & سيا',mN:'الاسم',mP:'الموبايل',mC:'الشركة',mL:'الطلبات',mQ:'محتاج عرض السعر لو سمحت.'},
 en:{brand:'Sign & Sia',nLocs:'Locations',sTypes:'sign types',lT:'Billboard locations',lP:'17 locations on Sadat City’s main streets and entrances. Pick one to see its map and book it.',lBtn:'Book →',cT:'Not sure which spot fits your ad?',cP:'Message us on WhatsApp or call, and we will help you pick the place and size.',cWa:'WhatsApp us',nTypes:'Sign types',nBook:'Book',heroP2:'Billboards in a range of sizes on Sadat City’s main streets and entrances. Pick a spot, see it on the map, and book in minutes.',cta:'Book now',cta2:'See locations',sLoc:'locations in the city',sPan:'billboards',sFrom:'steps to book',tT:'Sign types',tP:'Three types in several sizes, all reflective banner with an anti-break protective layer.',tBtn:'Book this type',bT:'Book in 4 steps',prP:'Price per panel per month, by size and booking length.',heroT:'Book your billboard in Sadat City',heroP:'4 simple steps. Your request reaches us on WhatsApp and we send you a quote.',steps:['Sign type','Location','Quantity','Your details'],cnt:(a,b)=>`Step ${a} of ${b}`,
@@ -386,7 +387,7 @@ en:{brand:'Sign & Sia',nLocs:'Locations',sTypes:'sign types',lT:'Billboard locat
  gmaps:'Open on Google Maps ↗',pins:n=>`Each panel on the map (${n})`,
  fQty:'Number of panels',fDur:'Booking duration',of:n=>`of ${n} panels`,
  months:n=>`${n} months`,remove:'Remove',more:'+ Add another location',
- rName:'Name',rPhone:'Mobile number',rCo:'Company (optional)',wa:'Send on WhatsApp',priv:'Your details stay on this device only.',eName:'Please enter your name.',ePhone:'Enter a valid mobile number: 11 digits starting with 01.',
+ rName:'Name',rPhone:'Mobile number',rCo:'Company (optional)',dq:'10% off if you are:',d_dev:'A real estate developer',d_clinic:'A clinic',d_out:'From outside Sadat City',mDev:'10% discount',disc:'10% discount',wa:'Send on WhatsApp',priv:'Your details stay on this device only.',eName:'Please enter your name.',ePhone:'Enter a valid mobile number: 11 digits starting with 01.',
  next:'Next',back:'Back',size:'Size',
  foot:'Sign & Sia Advertising · Sadat City',anl:'We use Google Analytics to count visits and improve the site.',mH:'Billboard booking request - Sign & Sia',mN:'Name',mP:'Mobile',mC:'Company',mL:'Items',mQ:'Please send me a quote.'}
 };
@@ -465,9 +466,11 @@ function render(){
       <ul class="rev">${cart.map((c,i)=>{const l=L[c.loc];return `<li><span class="mt s"><img src="img/maps/${c.loc+1}.webp" alt=""></span><span class="im"><img src="${TYPES[l.type].img}" alt=""></span><span class="tx"><b>${esc(full(l))}</b><br><small><span class="num">${c.n}</span> × ${szT(l.size)} · ${esc(c.lab)}</small></span><span style="text-align:end"><button class="x" data-rm="${i}">${t('remove')}</button></span></li>`}).join('')}</ul>
       <button class="add" id="more">${t('more')}</button>
       <div class="form"><div><label for="fn">${t('rName')}</label><input id="fn" autocomplete="name"></div><div><label for="fp">${t('rPhone')}</label><input id="fp" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div><div><label for="fc">${t('rCo')}</label><input id="fc" autocomplete="organization"></div></div>
+      <p class="lbl">${t('dq')}</p><div class="devs">${['dev','clinic','out'].map(k=>`<label class="dev"><input type="checkbox" name="disc" value="${k}" ${acc.dev===k?'checked':''}> <span>${t('d_'+k)}</span></label>`).join('')}</div>
       <div class="err" id="err"></div><p class="priv">${t('priv')}</p>`;
     $('fn').value=acc.name||'';$('fp').value=acc.phone||'';$('fc').value=acc.co||'';
     ['fn','fp','fc'].forEach(id=>$(id).oninput=()=>{$('err').textContent='';updWa()});
+    document.querySelectorAll('[name=disc]').forEach(x=>x.onchange=()=>{document.querySelectorAll('[name=disc]').forEach(y=>{if(y!==x)y.checked=false});acc.dev=x.checked?x.value:'';ls.set('ss-acc',acc);updWa()});
     $('more').onclick=()=>{type=null;loc=null;go(0)};
     updWa();
   }
@@ -487,9 +490,9 @@ function detail(){
   </div></div>`;
 }
 const pick=l=>`<div class="pick"><span class="mt s"><img src="img/maps/${loc+1}.webp" alt=""></span><span class="im"><img src="${TYPES[l.type].img}" alt=""></span><span><b>${esc(full(l))}</b><small>${esc(TYPES[l.type][lang])} · ${szT(l.size)}</small></span></div>`;
-function form(){const name=$('fn').value.trim(),phone=$('fp').value.replace(/[\s-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return{name,phone,co:$('fc').value.trim(),ok:!!name&&/^(\+?20)?01[0125]\d{8}$/.test(phone)}}
+function form(){const name=$('fn').value.trim(),phone=$('fp').value.replace(/[\s-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return{name,phone,co:$('fc').value.trim(),dev:(document.querySelector('[name=disc]:checked')||{}).value||'',ok:!!name&&/^(\+?20)?01[0125]\d{8}$/.test(phone)}}
 function msg(a){
-  return `${t('mH')}\n\n${t('mN')}: ${a.name}\n${t('mP')}: ${a.phone}${a.co?`\n${t('mC')}: ${a.co}`:''}\n\n${t('mL')}:\n`+cart.map((c,i)=>`${i+1}) ${full(L[c.loc])}\n   ${c.n} × ${szP(L[c.loc].size)} · ${c.lab}`).join('\n')+`\n\n${t('mQ')}`}
+  return `${t('mH')}\n\n${t('mN')}: ${a.name}\n${t('mP')}: ${a.phone}${a.co?`\n${t('mC')}: ${a.co}`:''}${a.dev?`\n${t('mDev')}: ${t('d_'+a.dev)}`:''}\n\n${t('mL')}:\n`+cart.map((c,i)=>`${i+1}) ${full(L[c.loc])}\n   ${c.n} × ${szP(L[c.loc].size)} · ${c.lab}`).join('\n')+`\n\n${t('mQ')}`}
 function updWa(){const f=form();$('wa').href=f.ok&&cart.length?'https://wa.me/201093818303?text='+encodeURIComponent(msg(f)):'#'}
 function go(s){step=s;render();track('booking_step',{step_number:s+1,step_name:['type','location','quantity_duration','details'][s]});const r=$('card').getBoundingClientRect();if(r.top<0)$('card').scrollIntoView({behavior:'smooth'})}
 
@@ -504,7 +507,7 @@ $('next').onclick=()=>{if(step===2){const c=item();const i=cart.findIndex(x=>x.l
 $('wa').onclick=e=>{if(!cart.length){e.preventDefault();return}const f=form();
   if(!f.name){e.preventDefault();$('err').textContent=t('eName');return $('fn').focus()}
   if(!f.ok){e.preventDefault();$('err').textContent=t('ePhone');return $('fp').focus()}
-  acc={name:f.name,phone:f.phone,co:f.co};track('generate_lead',{locations:cart.length,boards:cart.reduce((a,c)=>a+c.n,0)});ls.set('ss-acc',acc);$('wa').href='https://wa.me/201093818303?text='+encodeURIComponent(msg(f))};
+  acc={name:f.name,phone:f.phone,co:f.co,dev:f.dev};track('generate_lead',{locations:cart.length,boards:cart.reduce((a,c)=>a+c.n,0)});ls.set('ss-acc',acc);$('wa').href='https://wa.me/201093818303?text='+encodeURIComponent(msg(f))};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(a&&a.id!=='wa')track('contact_whatsapp',{place:a.closest('header')?'header':a.closest('footer')?'footer':'hero'});const tel=e.target.closest('a[href^="tel:"]');if(tel)track('contact_call')},true);
 /* ---- admin: booking dates saved in the artifact database (owner-only writes) ---- */
 const DEF=L.map(l=>l.g.map(g=>g.slice()));let DB=null,admOpen=false;
