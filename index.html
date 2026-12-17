@@ -27,7 +27,7 @@ function track(n,p){try{gtag('event',n,p||{})}catch(e){}}
 <title>ساين & سيا | Sign & Sia</title>
 <meta name="claude:search" content="صفحة حجز يفط إعلانية لشركة دعاية وإعلان في مدينة السادات، بالعربي والإنجليزي. واجهة بتدرج بنفسجي غامق فيها رسمة شارع بالليل واليفط الحقيقية واقفة على الرصيف بمسافات متساوية، وتحتها شريط أرقام بولد، وحجز في 4 خطوات بالخرايط، والطلب بيوصل على واتساب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Marhey:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet and tidy, one question per screen, short plain words
    IDEA: a calm counter form: four questions, answered one at a time
@@ -326,6 +326,20 @@ header .brand i img,header .brand img.wm{height:32px}
 
 .fin .anl{flex-basis:100%;order:9;text-align:center;font-size:12px;color:rgba(255,255,255,.45)}
 .devs{display:flex;flex-wrap:wrap;gap:6px 22px}.dev{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:600;cursor:pointer}.dev input{width:20px;height:20px;accent-color:#c8a96a}
+/* "شوف دي" showcase: each sign type pops in with a handwritten word, then all three stay clickable */
+.ths{padding:64px max(5vw,16px) 8px}
+.ths .stg{position:relative;max-width:900px;height:500px;margin:0 auto;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#fbfafc 0%,#f2eff5 65%,#e7e3ec 100%)}
+.ths .sg{position:absolute;bottom:70px;left:50%;opacity:0;transform-origin:50% 100%;will-change:transform;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ths .sg img{display:block;height:100%;width:auto;filter:drop-shadow(0 14px 18px rgba(34,7,63,.18))}
+.ths .sg .nm{position:absolute;top:100%;margin-top:14px;white-space:nowrap;font-weight:700;font-size:15px;color:var(--ink);opacity:0}
+.ths .sg .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.ths .shd{position:absolute;bottom:52px;left:50%;width:300px;height:40px;margin-left:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,7,63,.22),rgba(34,7,63,0));opacity:0}
+.ths .hw{position:absolute;font-family:Marhey,Almarai,sans-serif;font-weight:700;line-height:1;white-space:nowrap;opacity:0;pointer-events:none}
+.ths .rp{position:absolute;bottom:12px;inset-inline-start:14px;border:0;background:rgba(255,255,255,.8);color:var(--mut);border-radius:20px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;opacity:0;transition:opacity .3s}
+.ths .fin .rp{opacity:1}
+.ths .fin .sg .nm{opacity:1;transition:opacity .4s}
+.ths .fin .sg:hover img{transform:translateY(-6px);transition:transform .25s}
+@media(max-width:860px){.ths{padding-top:40px}.ths .stg{height:440px}}
 </style>
 </head>
 <body>
@@ -353,6 +367,14 @@ header .brand i img,header .brand img.wm{height:32px}
   </svg>
 </section>
 <div class="figs"><div><div class="fig"><b class="num" id="sLoc"></b><span data-t="sLoc"></span></div><div class="fig"><b class="num" id="sPan"></b><span data-t="sPan"></span></div><div class="fig"><b class="num">3</b><span data-t="sTypes"></span></div><div class="fig"><b class="num">4</b><span data-t="sFrom"></span></div></div></div>
+<section class="ths" id="this" aria-label="أنواع اليفط"><div class="stg" id="thStage">
+  <div class="shd" id="thShd"></div>
+  <button class="sg" data-bt="gold" style="height:300px"><img src="img/gold.webp" alt=""><span class="nm"></span></button>
+  <button class="sg" data-bt="grid" style="height:300px"><img src="img/grid.webp" alt=""><span class="nm"></span></button>
+  <button class="sg" data-bt="mega" style="height:340px"><img src="img/mega.webp" alt=""><span class="nm"></span></button>
+  <div class="hw" id="thW0" style="color:#1d1428"></div><div class="hw" id="thW1" style="color:#b8862b"></div><div class="hw" id="thW2" style="color:#7a5520"></div><div class="hw" id="thW3" style="color:#7917d7"></div><div class="hw" id="thW4" style="color:#7917d7"></div><div class="hw" id="thW5" style="color:#1e7fd6"></div>
+  <button class="rp" id="thRp"></button>
+</div></section>
 
 
 
@@ -372,7 +394,7 @@ header .brand i img,header .brand img.wm{height:32px}
 {
 const PTS={"1":[[30.366909,30.494915],[30.36671,30.495038],[30.366525,30.495143],[30.366291,30.495245],[30.366038,30.495349],[30.365673,30.495482],[30.366038,30.494798],[30.365772,30.494943],[30.365386,30.495107],[30.364963,30.495233],[30.36457,30.495311],[30.364237,30.495337],[30.363752,30.495331]],"2":[[30.377131,30.50972],[30.377129,30.509905],[30.377159,30.510032],[30.377175,30.510158],[30.377191,30.510268],[30.377196,30.510608],[30.37716,30.51043],[30.37717,30.510768],[30.377208,30.510967],[30.377187,30.511126],[30.377227,30.511413],[30.377214,30.511256],[30.377286,30.511599],[30.377305,30.511784],[30.377401,30.511904],[30.37745,30.512084],[30.377564,30.512219],[30.37769,30.512411],[30.377914,30.512588],[30.378109,30.512875]],"3":[[30.384572,30.521067],[30.384822,30.521059],[30.384836,30.521353],[30.385139,30.521614],[30.385943,30.522009],[30.386578,30.521904],[30.386944,30.522116],[30.385084,30.521299],[30.385344,30.521508],[30.385386,30.521812],[30.385614,30.521668],[30.38567,30.521933],[30.385862,30.521772],[30.386098,30.521853],[30.386172,30.522075],[30.386347,30.521881],[30.386422,30.522099],[30.386657,30.522107],[30.386801,30.521916],[30.387075,30.521929]],"4":[[30.371249,30.501094],[30.371099,30.500945],[30.370993,30.500775],[30.370849,30.500639],[30.371482,30.501328],[30.37157,30.501504],[30.371738,30.501582],[30.371837,30.501758],[30.371983,30.501864],[30.372076,30.502044],[30.372231,30.502151],[30.372303,30.502348]],"5":[[30.38354,30.519285],[30.383625,30.519186],[30.383703,30.519086],[30.383779,30.519001],[30.383868,30.518899],[30.383945,30.518804],[30.384029,30.51871]],"6":[[30.398117,30.51416],[30.398018,30.514153],[30.39802,30.51405],[30.397918,30.514041],[30.397918,30.51394],[30.397823,30.513922],[30.397799,30.513802],[30.397688,30.513768],[30.397664,30.513665],[30.397552,30.513616],[30.397537,30.513496],[30.397433,30.513472],[30.397421,30.513365],[30.397306,30.51332],[30.393888,30.509415],[30.393831,30.509271],[30.393712,30.509212],[30.393674,30.509091],[30.393562,30.50904],[30.393519,30.508927],[30.394159,30.509711],[30.394249,30.509734],[30.39428,30.509859],[30.394398,30.509894],[30.394463,30.510067],[30.394574,30.510089],[30.394612,30.510248],[30.394767,30.51032]],"7":[[30.383741,30.497769],[30.383671,30.497719],[30.383636,30.497598],[30.383533,30.497564],[30.38348,30.497429],[30.383361,30.497381],[30.383349,30.497247],[30.38399,30.498042],[30.384061,30.498171],[30.38421,30.498261],[30.384314,30.498469],[30.384491,30.498574],[30.384568,30.498752],[30.384705,30.498829],[30.384772,30.498997],[30.384927,30.499081]],"8":[[30.357201,30.519456],[30.357253,30.519622],[30.357197,30.519542],[30.357193,30.519711],[30.357258,30.519849],[30.357179,30.519969],[30.357256,30.520103],[30.357165,30.520199],[30.357272,30.520325],[30.357177,30.520468],[30.357258,30.520686],[30.357176,30.520784],[30.357254,30.521016]],"9":[[30.35713,30.529233],[30.357304,30.529458],[30.357285,30.529098],[30.357235,30.528908],[30.357289,30.528734],[30.357257,30.528579],[30.357285,30.528479],[30.357258,30.528362],[30.35729,30.528244],[30.357264,30.528129],[30.357299,30.528019],[30.357263,30.527896],[30.357013,30.529492]],"10":[[30.342881,30.497677],[30.343166,30.497744],[30.34358,30.497835],[30.343861,30.497909],[30.344111,30.497971],[30.344377,30.498041],[30.344614,30.498099],[30.344834,30.49815],[30.345074,30.498216],[30.345294,30.49828],[30.345519,30.498343],[30.345745,30.498389],[30.345981,30.498453],[30.346245,30.498504],[30.346489,30.498568]],"11":[[30.360543,30.495684]],"12":[[30.360954,30.503355]],"13":[[30.368648,30.506563]],"14":[[30.37046,30.49491],[30.37073,30.4955]],"15":[[30.3717,30.49771],[30.37204,30.49823]],"16":[[30.37665,30.50393],[30.37738,30.5043],[30.37697,30.5057],[30.37729,30.50464],[30.37774,30.50471]],"17":[[30.36396,30.488213],[30.364081,30.487941],[30.364197,30.487677],[30.364325,30.487378],[30.36445,30.487105],[30.364568,30.486818],[30.364691,30.48654],[30.364815,30.486255],[30.364927,30.485999],[30.365057,30.485712],[30.365183,30.485404],[30.365294,30.485163],[30.365421,30.484866],[30.365546,30.484592],[30.365667,30.484318],[30.365798,30.484023],[30.365914,30.483757],[30.366059,30.483395],[30.366236,30.483042],[30.366515,30.482428],[30.366829,30.481769]]};
 const T={
-ar:{brand:'ساين & سيا',nLocs:'الأماكن',sTypes:'أنواع يفط',lT:'أماكن اللوحات',lP:'17 مكان في أهم شوارع ومداخل مدينة السادات. اختار مكان عشان تشوف خريطته وتحجزه.',lBtn:'احجز ←',cT:'عاوز تعرف أنسب مكان لإعلانك؟',cP:'كلمنا على واتساب أو اتصل بينا، وهنساعدك تختار المكان والمقاس.',cWa:'كلمنا على واتساب',nTypes:'أنواع اليفط',nBook:'احجز',heroP2:'لوحات إعلانية بمقاسات متنوعة في أهم شوارع ومداخل مدينة السادات. اختار المكان، شوفه على الخريطة، واحجز في دقايق.',cta:'احجز دلوقتي',cta2:'شوف الأماكن',sLoc:'مكان في المدينة',sPan:'لوحة إعلانية',sFrom:'خطوات وتحجز لوحتك',tT:'أنواع اليفط',tP:'3 أنواع بمقاسات مختلفة، كلها بانر عاكس وعليها طبقة حماية ضد الكسر.',tBtn:'احجز النوع ده',bT:'احجز في 4 خطوات',prP:'سعر اللوحة الواحدة في الشهر حسب المقاس ومدة الحجز.',heroT:'احجز لوحتك الإعلانية في مدينة السادات',heroP:'4 خطوات بسيطة، وطلبك يوصلنا على واتساب ونبعتلك عرض السعر.',steps:['نوع اليفطة','المكان','العدد والمدة','بياناتك'],cnt:(a,b)=>`خطوة ${a} من ${b}`,
+ar:{brand:'ساين & سيا',thL:'بُص على',th1:'دي',th2:'ودي',th3:'ودي',thE:'17 مكان في السادات!',thR:'↻ تاني',nLocs:'الأماكن',sTypes:'أنواع يفط',lT:'أماكن اللوحات',lP:'17 مكان في أهم شوارع ومداخل مدينة السادات. اختار مكان عشان تشوف خريطته وتحجزه.',lBtn:'احجز ←',cT:'عاوز تعرف أنسب مكان لإعلانك؟',cP:'كلمنا على واتساب أو اتصل بينا، وهنساعدك تختار المكان والمقاس.',cWa:'كلمنا على واتساب',nTypes:'أنواع اليفط',nBook:'احجز',heroP2:'لوحات إعلانية بمقاسات متنوعة في أهم شوارع ومداخل مدينة السادات. اختار المكان، شوفه على الخريطة، واحجز في دقايق.',cta:'احجز دلوقتي',cta2:'شوف الأماكن',sLoc:'مكان في المدينة',sPan:'لوحة إعلانية',sFrom:'خطوات وتحجز لوحتك',tT:'أنواع اليفط',tP:'3 أنواع بمقاسات مختلفة، كلها بانر عاكس وعليها طبقة حماية ضد الكسر.',tBtn:'احجز النوع ده',bT:'احجز في 4 خطوات',prP:'سعر اللوحة الواحدة في الشهر حسب المقاس ومدة الحجز.',heroT:'احجز لوحتك الإعلانية في مدينة السادات',heroP:'4 خطوات بسيطة، وطلبك يوصلنا على واتساب ونبعتلك عرض السعر.',steps:['نوع اليفطة','المكان','العدد والمدة','بياناتك'],cnt:(a,b)=>`خطوة ${a} من ${b}`,
  q1:'اختار نوع اليفطة',h1:'كل نوع بصورته ومقاساته.',q2:'اختار المكان',h2:'دوس على المكان علشان تشوف خريطته ومميزاته.',q3:'العدد والمدة',h3:'اختار العدد والمدة، وهنبعتلك عرض السعر على واتساب.',q4:'بياناتك',h4:'راجع طلبك واكتب اسمك ورقمك، وهنتواصل معاك بالسعر.',
  cm:'سم',panels:n=>`${n} لوحة`,locs:n=>`${n} مكان`,
  gmaps:'افتح المكان على خرائط جوجل ↗',pins:n=>`مكان كل لوحة على الخريطة (${n})`,
@@ -381,7 +403,7 @@ ar:{brand:'ساين & سيا',nLocs:'الأماكن',sTypes:'أنواع يفط',
  rName:'الاسم',rPhone:'رقم الموبايل',rCo:'الشركة (اختياري)',dq:'خصم 10% لو انت:',d_dev:'شركة تطوير عقاري',d_clinic:'عيادة',d_out:'من خارج مدينة السادات',mDev:'خصم 10%',disc:'خصم 10%',wa:'ابعت على واتساب',priv:'بياناتك بتتحفظ على جهازك بس.',eName:'اكتب اسمك.',ePhone:'اكتب رقم موبايل صحيح، 11 رقم يبدأ بـ 01.',
  next:'التالي',back:'رجوع',size:'المقاس',
  foot:'ساين & سيا للدعاية والإعلان · مدينة السادات',anl:'بنستخدم Google Analytics عشان نعرف عدد الزوار ونحسّن الموقع.',mH:'طلب حجز لوحات - ساين & سيا',mN:'الاسم',mP:'الموبايل',mC:'الشركة',mL:'الطلبات',mQ:'محتاج عرض السعر لو سمحت.'},
-en:{brand:'Sign & Sia',nLocs:'Locations',sTypes:'sign types',lT:'Billboard locations',lP:'17 locations on Sadat City’s main streets and entrances. Pick one to see its map and book it.',lBtn:'Book →',cT:'Not sure which spot fits your ad?',cP:'Message us on WhatsApp or call, and we will help you pick the place and size.',cWa:'WhatsApp us',nTypes:'Sign types',nBook:'Book',heroP2:'Billboards in a range of sizes on Sadat City’s main streets and entrances. Pick a spot, see it on the map, and book in minutes.',cta:'Book now',cta2:'See locations',sLoc:'locations in the city',sPan:'billboards',sFrom:'steps to book',tT:'Sign types',tP:'Three types in several sizes, all reflective banner with an anti-break protective layer.',tBtn:'Book this type',bT:'Book in 4 steps',prP:'Price per panel per month, by size and booking length.',heroT:'Book your billboard in Sadat City',heroP:'4 simple steps. Your request reaches us on WhatsApp and we send you a quote.',steps:['Sign type','Location','Quantity','Your details'],cnt:(a,b)=>`Step ${a} of ${b}`,
+en:{brand:'Sign & Sia',thL:'Look at',th1:'this',th2:'and this',th3:'and this',thE:'17 spots in Sadat City!',thR:'↻ Replay',nLocs:'Locations',sTypes:'sign types',lT:'Billboard locations',lP:'17 locations on Sadat City’s main streets and entrances. Pick one to see its map and book it.',lBtn:'Book →',cT:'Not sure which spot fits your ad?',cP:'Message us on WhatsApp or call, and we will help you pick the place and size.',cWa:'WhatsApp us',nTypes:'Sign types',nBook:'Book',heroP2:'Billboards in a range of sizes on Sadat City’s main streets and entrances. Pick a spot, see it on the map, and book in minutes.',cta:'Book now',cta2:'See locations',sLoc:'locations in the city',sPan:'billboards',sFrom:'steps to book',tT:'Sign types',tP:'Three types in several sizes, all reflective banner with an anti-break protective layer.',tBtn:'Book this type',bT:'Book in 4 steps',prP:'Price per panel per month, by size and booking length.',heroT:'Book your billboard in Sadat City',heroP:'4 simple steps. Your request reaches us on WhatsApp and we send you a quote.',steps:['Sign type','Location','Quantity','Your details'],cnt:(a,b)=>`Step ${a} of ${b}`,
  q1:'Choose the sign type',h1:'Each type with its photo and sizes.',q2:'Choose the location',h2:'Tap a location to see its map and highlights.',q3:'Quantity and duration',h3:'Pick the quantity and duration, and we will send you a quote on WhatsApp.',q4:'Your details',h4:'Check your request and add your name and number, and we will reach you with the price.',
  cm:'cm',panels:n=>`${n} panels`,locs:n=>`${n} locations`,
  gmaps:'Open on Google Maps ↗',pins:n=>`Each panel on the map (${n})`,
@@ -547,8 +569,52 @@ if(typeof claude==='undefined')$('admBtn').remove();
 
 if(location.hash==='#admin')admShow(true);
 const st=$('street'),mq=matchMedia('(max-width:700px)');const fit=()=>st.setAttribute('viewBox',mq.matches?'210 20 780 420':'0 0 1200 440');fit();mq.addEventListener('change',fit);
+/* "شوف دي" showcase timeline */
+(function(){
+  const stg=$('thStage'); if(!stg) return;
+  stg.addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(!b)return;type=b.dataset.bt;loc=null;step=1;render();$('book').scrollIntoView({behavior:'smooth'});track('showcase_pick',{sign_type:type})});
+  const sg=[...stg.querySelectorAll('.sg')], W=[0,1,2,3,4,5].map(i=>$('thW'+i)), shd=$('thShd');
+  const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>cl((t-a)/(b-a));
+  const eO=p=>1-Math.pow(1-p,3), eOB=p=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+  const B=0.8, END=4.4, FIN=END+0.6; let t0=null, done=false, raf=0;
+  // word: [element, start, end, x%, y%, size(px)]
+  const words=[[0,0,2*B,50,40,64],[1,2*B,3*B,70,3,60],[2,3*B,4*B,30,3,60],[3,4*B,END-0.9,70,3,60],[4,END-0.9,END,50,3,52],[5,END,1e9,50,6,44]];
+  function txt(i,t){const tt=T[lang];
+    if(i===0)return tt.thL; if(i<=3)return tt['th'+i]; if(i===5)return tt.thE;
+    const n=Math.floor(cl((t-(END-0.9))/0.8)*9);
+    return lang==='ar'?'وكمـ'+'ا'.repeat(2+n)+'ن':'and mo'+'o'.repeat(n)+'re';}
+  function frame(t){
+    const sm=stg.clientWidth<560, fin=t>=END;
+    stg.classList.toggle('fin',t>=FIN);
+    sg.forEach((el,i)=>{const a=(2+i)*B, nm=el.querySelector('.nm'), ty=TYPES[el.dataset.bt];
+      nm.innerHTML=esc(ty[lang])+'<small>'+esc(ty.sizes.join(' · '))+' '+esc(T[lang].cm)+'</small>';
+      const w=el.offsetWidth;
+      if(!fin){ if(t>=a&&t<a+B){const p=seg(t,a,a+0.22),x=(1-eOB(p))*600*(lang==='ar'?-1:1),r=(1-eO(seg(t,a,a+0.3)))*8,bob=Math.sin((t-a)*5)*4;
+          el.style.opacity=1;el.style.transform=`translateX(${-w/2+x}px) translateY(${bob}px) rotate(${r}deg)`;shd.style.opacity=cl(1-Math.abs(x)/400);}
+        else el.style.opacity=0; }
+      else { const p=eOB(seg(t,END+i*0.12,END+i*0.12+0.35)), gap=sm?110:230, x=(i-1)*gap*(lang==='ar'?-1:1), sc=sm?0.62:0.8;
+        el.style.opacity=cl(p*2);el.style.transform=`translateX(${-w/2+x}px) translateY(${(1-p)*40-(sm?40:20)}px) scale(${sc})`; }
+    });
+    if(fin||t<2*B) shd.style.opacity=0;
+    W.forEach((el,i)=>{const [,a,b,x,y,fs]=words[i];
+      if(t>=a&&t<b){el.textContent=txt(i,t);el.style.fontSize=(sm?fs*0.75:fs)+'px';
+        el.style.left=x+'%';el.style.top=y+'%';const p=seg(t,a+0.06,a+(i===0?0.4:0.2));
+        el.style.opacity=p>0?1:0;el.style.clipPath=lang==='ar'?`inset(-30px 0 -30px ${(1-p)*100}%)`:`inset(-30px ${(1-p)*100}% -30px 0)`;
+        el.style.transform=`translateX(-50%) scale(${0.9+0.1*eO(p)}) rotate(${i%2?-3:3}deg)`;}
+      else el.style.opacity=0;});
+    $('thRp').textContent=T[lang].thR;
+  }
+  function loop(now){if(t0===null)t0=now;const t=(now-t0)/1000;frame(t);if(t<FIN+0.5)raf=requestAnimationFrame(loop);else done=true;}
+  function play(){cancelAnimationFrame(raf);t0=null;done=false;raf=requestAnimationFrame(loop);}
+  window.thFrame=frame;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){frame(FIN+1);}
+  else {frame(0);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();play();}},{threshold:.45});io.observe(stg);}
+  $('thRp').onclick=e=>{e.stopPropagation();play();};
+  $('lang')&&$('lang').addEventListener('click',()=>{if(done)frame(FIN+1)});
+})();
 chrome();
 }
+
 </script>
 </body>
 </html>
