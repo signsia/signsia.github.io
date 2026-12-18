@@ -1,0 +1,184 @@
+/* Sign & Sia customer chat: answers common questions from the page's own data
+   (L, TYPES, free, booked, fd and, on the prices page, PRICES and CASH), and hands
+   anything else to WhatsApp with the customer's question already typed. No server. */
+(function(){
+const WA='201093818303',TEL='01093818303';
+const S=window.SS;if(!S)return;
+const {L,TYPES,free,booked,fd}=S,PRICES=S.PRICES,CASH=S.CASH;
+const ar=()=>S.lang!=='en';
+const tx=(a,e)=>ar()?a:e;
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=x=>Number(x).toLocaleString('en-US');
+const sz=s=>`<span dir="ltr" style="unicode-bidi:isolate">${s.replace('×',' × ')}</span> ${tx('سم','cm')}`;
+const waLink=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+const waBtn=(m,lab)=>`<a class="ssc-wa" href="${waLink(m)}" target="_blank" rel="noopener">${lab||tx('كلمنا على واتساب','Chat on WhatsApp')}</a>`;
+const PR=!!PRICES;
+const pl=(n,one,few)=>n>=3&&n<=10?`${n} ${few}`:`${n} ${one}`;
+const locName=l=>ar()?l.ar+(l.arL?' – '+l.arL:''):l.en+(l.enL?' – '+l.enL:'');
+const tName=k=>ar()?TYPES[k].ar:TYPES[k].en;
+const track_=(n,p)=>{try{track(n,p)}catch(e){}};
+
+/* ---------- answers ---------- */
+function availLine(l){
+  const f=free(l),b=booked(l),tot=l.g.reduce((a,g)=>a+g[0],0);
+  if(f>0)return tx(`<b class="ok">${pl(f,'لوحة','لوحات')} متاحة دلوقتي</b> من ${tot}`,`<b class="ok">${f} free now</b> of ${tot}`);
+  return tx(`محجوزة، أول لوحة تفضى ${fd(b[0][1])}`,`Booked; first one frees up ${fd(b[0][1])}`);
+}
+function locCard(i){
+  const l=L[i];
+  return `<div class="ssc-loc"><b>${E(locName(l))}</b><small>${E(tName(l.type))} · ${sz(l.size)}</small><small>${availLine(l)}</small>${
+    l.f?`<ul>${l.f.map(x=>`<li>${E(ar()?x[0]:x[1])}</li>`).join('')}</ul>`:''}${
+    PR?`<small>${tx('يبدأ من','From')} <b>${N(Math.min(...PRICES[l.size].map(p=>p[1])))}</b> ${tx('جنيه للوحة في الشهر','EGP per panel a month')}</small>`:''}</div>`;
+}
+const A={
+  hi:()=>tx('أهلًا بيك في ساين & سيا 👋<br>أنا هنا أرد على أسئلتك عن اللوحات الإعلانية في مدينة السادات. اختار سؤال أو اكتب سؤالك.',
+            'Welcome to Sign & Sia 👋<br>Ask me about billboards in Sadat City. Pick a question or type yours.'),
+  avail:()=>{
+    const rows=L.map((l,i)=>({l,i,f:free(l)})).filter(x=>x.f>0);
+    if(!rows.length)return tx('كل اللوحات محجوزة دلوقتي. ابعتلنا ونقولك أقرب ميعاد تفضى فيه.','All panels are booked right now. Message us for the next free date.')+waBtn(tx('عاوز أعرف أقرب لوحة هتفضى','When is the next free panel?'));
+    return tx(`المتاح دلوقتي في <b>${pl(rows.length,'مكان','أماكن')}</b>:`,`Free now in <b>${rows.length}</b> locations:`)+
+      `<ul class="ssc-list">${rows.map(x=>`<li><button data-loc="${x.i}">${E(locName(x.l))}</button><span>${ar()?pl(x.f,'لوحة','لوحات'):x.f+' free'} · ${sz(x.l.size)}</span></li>`).join('')}</ul>`+
+      tx('دوس على أي مكان عشان تعرف تفاصيله.','Tap a location for details.');
+  },
+  locs:()=>tx(`عندنا <b>${L.length}</b> مكان في أهم شوارع ومداخل مدينة السادات:`,`We have <b>${L.length}</b> locations on Sadat City's main streets and entrances:`)+
+      `<ul class="ssc-list">${L.map((l,i)=>`<li><button data-loc="${i}">${E(locName(l))}</button><span>${sz(l.size)}</span></li>`).join('')}</ul>`,
+  types:()=>tx('عندنا 3 أنواع، كلها بانر عاكس وعليها طبقة حماية ضد الكسر:','Three types, all reflective banner with an anti-break layer:')+
+      `<ul class="ssc-list">${Object.keys(TYPES).map(k=>`<li><b>${E(tName(k))}</b><span>${TYPES[k].sizes.map(sz).join(' · ')}</span></li>`).join('')}</ul>`,
+  price:()=>{
+    if(!PR)return tx('السعر بيختلف حسب المقاس والمكان ومدة الحجز (3 أو 6 أو 12 شهر). ابعتلنا المكان والمقاس اللي يناسبك ونبعتلك عرض السعر على واتساب على طول.',
+                     'Prices depend on size, location and booking length (3, 6 or 12 months). Send us what you need and we will send a quote on WhatsApp.')+waBtn(tx('محتاج عرض سعر للوحات الإعلانية','I need a billboard quote'));
+    const head=`<tr><th>${tx('المقاس','Size')}</th><th>${tx('3 شهور','3 mo')}</th><th>${tx('6 شهور','6 mo')}</th><th>${tx('12 شهر','12 mo')}</th></tr>`;
+    return tx('سعر اللوحة الواحدة في الشهر (جنيه):','Price per panel per month (EGP):')+
+      `<table class="ssc-t">${head}${Object.entries(PRICES).map(([s,p])=>`<tr><td>${sz(s)}</td>${p.map(x=>`<td>${N(x[1])}</td>`).join('')}</tr>`).join('')}</table>`+
+      (CASH&&CASH['140×90']?tx(`<small>عرض كاش لمقاس 140 × 90: <b>${N(CASH['140×90'])}</b> جنيه في الشهر لمدة 12 شهر، مقدم 50% والباقي بعد التسليم.</small>`,
+        `<small>Cash offer for 140 × 90: <b>${N(CASH['140×90'])}</b> EGP a month for 12 months, 50% down, rest on delivery.</small>`):'');
+  },
+  pay:()=>PR?tx('مقدم 3 شهور 35%، و6 و12 شهر 25%، ومتاح تقسيط 25% كل 3 شهور.','3 months: 35% down; 6 and 12 months: 25% down; installments of 25% every 3 months.')
+           :tx('نظام الدفع بيتحدد مع عرض السعر، ومتاح تقسيط. ابعتلنا ونوضحلك كل التفاصيل.','Payment terms come with the quote, and installments are available. Message us for details.')+waBtn(tx('عاوز أعرف نظام الدفع والتقسيط','Payment and installment terms?')),
+  disc:()=>tx('فيه <b>خصم 10%</b> لو انت:<ul class="ssc-dots"><li>شركة تطوير عقاري</li><li>عيادة</li><li>من خارج مدينة السادات</li></ul>اختار الخصم في آخر خطوة وانت بتحجز.',
+              '<b>10% off</b> if you are:<ul class="ssc-dots"><li>A real estate developer</li><li>A clinic</li><li>From outside Sadat City</li></ul>Pick it in the last booking step.'),
+  book:()=>tx('الحجز من الموقع في 4 خطوات:<ol class="ssc-dots"><li>اختار نوع اليفطة</li><li>اختار المكان</li><li>اختار العدد والمدة</li><li>اكتب اسمك ورقمك وابعت الطلب على واتساب</li></ol>',
+              'Book on the site in 4 steps:<ol class="ssc-dots"><li>Pick the sign type</li><li>Pick the location</li><li>Pick quantity and duration</li><li>Add your name and number and send on WhatsApp</li></ol>')+
+      `<a class="ssc-wa ssc-go" href="#booking">${tx('ابدأ الحجز','Start booking')}</a>`,
+  design:()=>(PR?tx('كل الباقات بتشمل تصميم وتغيير البانر لأول مرة. ','Every package includes designing and changing the banner the first time. '):'')+
+      tx('ولو محتاج تصميم أو طباعة أو تصنيع يافطة لمحلك، ابعتلنا التفاصيل على واتساب.','Need design, printing or a sign for your shop? Send us the details on WhatsApp.')+waBtn(tx('محتاج تصميم / طباعة / يافطة','I need design / printing / a sign')),
+  human:()=>tx(`تقدر تكلمنا على واتساب أو تتصل بينا على <a href="tel:${TEL}" dir="ltr" style="unicode-bidi:isolate">01 093 818 303</a>`,
+               `Message us on WhatsApp or call <a href="tel:${TEL}" dir="ltr" style="unicode-bidi:isolate">01 093 818 303</a>`)+waBtn(tx('السلام عليكم، عندي استفسار','Hello, I have a question')),
+  where:()=>tx('إحنا في مدينة السادات، وكل لوحاتنا في شوارع ومداخل المدينة.','We are in Sadat City, and all our billboards are on its streets and entrances.')+waBtn(tx('عاوز عنوان المكتب','Office address please'),tx('اسألنا عن العنوان','Ask for the address')),
+};
+const CHIPS=()=>[['avail',tx('إيه المتاح دلوقتي؟','What is free now?')],['price',tx('الأسعار','Prices')],['types',tx('الأنواع والمقاسات','Types & sizes')],
+  ['locs',tx('كل الأماكن','All locations')],['book',tx('إزاي أحجز؟','How to book?')],['disc',tx('الخصومات','Discounts')],['pay',tx('الدفع والتقسيط','Payment')],
+  ['design',tx('تصميم وطباعة','Design & print')],['human',tx('كلم حد من الفريق','Talk to us')]];
+
+/* ---------- understanding free text ---------- */
+const norm=s=>String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْـ]/g,'').replace(/\s+/g,' ').trim();
+const KW=[
+  ['price',['سعر','اسعار','بكام','كام','تكلف','تكلفه','فلوس','جنيه','price','cost','how much']],
+  ['pay',['تقسيط','قسط','مقدم','دفع','كاش','installment','payment','pay']],
+  ['disc',['خصم','عرض','تخفيض','discount','offer']],
+  ['avail',['متاح','فاضي','فاضيه','موجود','available','free']],
+  ['types',['مقاس','مقاسات','نوع','انواع','حجم','ميجا','دهبي','شبكه','خامه','بانر','size','type','mega']],
+  ['book',['احجز','حجز','ازاي','خطوات','book','reserve']],
+  ['design',['لوجو','لوغو','logo','تصميم','طباعه','يافطه لمحل','تصنيع','كلادينج','سوشيال','design','print']],
+  ['where',['عنوان','مكانكم','فين مكتب','مقركم','address','office']],
+  ['locs',['اماكن','الاماكن','مكان','شوارع','locations','where']],
+  ['human',['موظف','حد','اتصل','رقم','تليفون','كلم','call','phone','human','agent']],
+];
+function findLocs(q){
+  const n=norm(q),hits=[];
+  L.forEach((l,i)=>{
+    const parts=[l.ar,...(l.arL||'').split(/[-–·]/),l.en,...(l.enL||'').split(/[-–·]/)].map(norm).filter(p=>p.length>2);
+    const words=parts.flatMap(p=>[p,...p.split(' ').filter(w=>w.length>3&&!['امام','بجوار','مدخل','المحور','المركزي','شارع','طريق','مدينه','السادات','opposite','entrance','central','axis'].includes(w))]);
+    if(words.some(w=>n.includes(w)))hits.push(i);
+  });
+  return hits;
+}
+function answer(q){
+  const n=norm(q);
+  if(/^(اهلا|السلام|سلام|hi|hello|هاي|صباح|مساء)/.test(n))return A.hi();
+  const locs=findLocs(q);
+  const ints=KW.filter(([,ws])=>ws.some(w=>n.includes(norm(w)))).map(([k])=>k);
+  if(locs.length&&locs.length<=4){
+    let h=locs.map(locCard).join('');
+    if(ints.includes('price')&&!PR)h+=A.price();
+    return h+`<a class="ssc-wa ssc-go" href="#booking">${tx('احجز','Book')}</a>`;
+  }
+  const best=ints.find(k=>k!=='locs')||ints[0];
+  if(best)return A[best]();
+  return null;
+}
+
+/* ---------- UI ---------- */
+const css=`
+#ssc-btn{position:fixed;bottom:20px;left:20px;z-index:9998;display:flex;align-items:center;gap:8px;background:#3b0f6b;color:#fff;border:0;border-radius:999px;padding:13px 18px 13px 16px;font-size:15px;font-weight:600;line-height:1;font-family:inherit;box-shadow:0 6px 20px rgba(59,15,107,.35);cursor:pointer}
+#ssc-btn svg{width:22px;height:22px}
+#ssc{position:fixed;bottom:20px;left:20px;z-index:9999;width:370px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 40px);background:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(29,20,40,.28);display:none;flex-direction:column;overflow:hidden;font-family:inherit;direction:rtl}
+#ssc.en{direction:ltr}#ssc.open{display:flex}
+#ssc header{background:#3b0f6b;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+#ssc header .av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+#ssc header .av img{width:20px}
+#ssc header b{display:block;font-size:15px}#ssc header small{opacity:.75;font-size:12px}
+#ssc header button{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1;padding:4px}
+#ssc .log{flex:1;overflow-y:auto;padding:14px;background:#f6f3fa;display:flex;flex-direction:column;gap:10px}
+#ssc .m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.65;color:#1d1428;background:#fff;border:1px solid #e7e1ee;align-self:flex-start;border-start-start-radius:4px}
+#ssc .m.u{align-self:flex-end;background:#3b0f6b;color:#fff;border-color:#3b0f6b;border-start-start-radius:16px;border-start-end-radius:4px}
+#ssc .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding:10px 12px;border-top:1px solid #e7e1ee;background:#fff}
+#ssc .chips button{flex:none;white-space:nowrap;border:1px solid #d9cde8;background:#fff;color:#3b0f6b;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer}
+#ssc .chips button:hover{background:#ece6f4}
+#ssc form{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+#ssc input{flex:1;border:1px solid #e7e1ee;border-radius:999px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none}
+#ssc input:focus{border-color:#3b0f6b}
+#ssc form button{background:#3b0f6b;color:#fff;border:0;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:17px}
+#ssc .ssc-wa{display:inline-block;margin-top:8px;background:#1f9d55;color:#fff!important;text-decoration:none;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px}
+#ssc .ssc-go{background:#3b0f6b}
+#ssc .ssc-list{list-style:none;margin:6px 0;padding:0}
+#ssc .ssc-list li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #e7e1ee;font-size:13px}
+#ssc .ssc-list li:last-child{border:0}
+#ssc .ssc-list span{color:#6c6377;white-space:nowrap}
+#ssc .ssc-list button{background:none;border:0;padding:0;color:#3b0f6b;font-size:13px;font-weight:600;font-family:inherit;text-align:start;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#ssc .ssc-dots{margin:6px 0;padding-inline-start:20px}
+#ssc .ssc-loc{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px dashed #e7e1ee}
+#ssc .ssc-loc small{color:#6c6377;font-size:12.5px}#ssc .ssc-loc ul{margin:4px 0 0;padding-inline-start:18px;font-size:12.5px}
+#ssc .ok{color:#1f9d55}
+#ssc .ssc-t{border-collapse:collapse;margin:6px 0;font-size:12.5px;width:100%}
+#ssc .ssc-t td,#ssc .ssc-t th{border:1px solid #e7e1ee;padding:4px 6px;text-align:center}#ssc .ssc-t th{background:#f6f3fa}
+@media(max-width:480px){#ssc{left:12px;right:12px;bottom:12px;width:auto;height:calc(100vh - 24px);max-height:none}#ssc-btn{bottom:14px;left:14px}}
+`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+const btn=document.createElement('button');btn.id='ssc-btn';btn.type='button';
+const box=document.createElement('div');box.id='ssc';box.setAttribute('role','dialog');
+document.body.append(btn,box);
+let started=false;
+function paint(){
+  btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>${tx('اسألنا','Ask us')}`;
+  box.className=(box.classList.contains('open')?'open ':'')+(ar()?'':'en');
+  box.setAttribute('aria-label',tx('شات ساين & سيا','Sign & Sia chat'));
+  const log=box.querySelector('.log');const keep=log?log.innerHTML:'';
+  box.innerHTML=`<header><span class="av"><img src="img/mark.webp" alt=""></span><span><b>${tx('ساين & سيا','Sign & Sia')}</b><small>${tx('بيرد في ثواني','Replies instantly')}</small></span><button type="button" aria-label="${tx('قفل','Close')}">×</button></header>
+  <div class="log" aria-live="polite">${keep}</div>
+  <div class="chips">${CHIPS().map(([k,l])=>`<button type="button" data-q="${k}">${l}</button>`).join('')}</div>
+  <form><input placeholder="${tx('اكتب سؤالك هنا…','Type your question…')}" aria-label="${tx('سؤالك','Your question')}"><button aria-label="${tx('إرسال','Send')}">➤</button></form>`;
+  box.querySelector('header button').onclick=close;
+  box.querySelector('form').onsubmit=e=>{e.preventDefault();const i=box.querySelector('input'),q=i.value.trim();if(!q)return;i.value='';ask(q)};
+}
+function add(h,u){const log=box.querySelector('.log');const d=document.createElement('div');d.className='m'+(u?' u':'');d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function ask(q){
+  add(E(q),true);
+  const a=answer(q);
+  track_('chat_question',{answered:a?1:0});
+  setTimeout(()=>add(a||tx('السؤال ده محتاج حد من الفريق يرد عليك بالظبط. ابعتهولنا على واتساب وهنرد عليك في أسرع وقت.',
+                           'Someone from our team should answer this one. Send it on WhatsApp and we will get back to you soon.')+(a?'':waBtn(q))),250);
+}
+function open(){box.classList.add('open');btn.style.display='none';if(!started){started=true;add(A.hi())}box.querySelector('input').focus({preventScroll:true});track_('chat_open')}
+function close(){box.classList.remove('open');btn.style.display=''}
+btn.onclick=open;
+box.addEventListener('click',e=>{
+  const c=e.target.closest('[data-q]');if(c){add(E(c.textContent),true);track_('chat_chip',{topic:c.dataset.q});setTimeout(()=>add(A[c.dataset.q]()),200);return}
+  const lb=e.target.closest('[data-loc]');if(lb){add(E(lb.textContent),true);setTimeout(()=>add(locCard(+lb.dataset.loc)+`<a class="ssc-wa ssc-go" href="#booking">${tx('احجز','Book')}</a>`),200);return}
+  const g=e.target.closest('.ssc-go');if(g){e.preventDefault();close();const t=document.getElementById('card')||document.getElementById('book');if(t)t.scrollIntoView({behavior:'smooth'})}
+});
+paint();
+/* follow the site's language switch */
+let lastLang=S.lang;
+document.addEventListener('click',()=>setTimeout(()=>{if(S.lang!==lastLang){lastLang=S.lang;paint()}},50));
+})();
