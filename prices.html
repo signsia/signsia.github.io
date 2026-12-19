@@ -215,8 +215,8 @@ footer a,footer .admlink{color:var(--gold)}
 .band#book{padding-top:72px}
 .band.cl{padding-top:56px;padding-bottom:56px}
 .clt{font-size:clamp(18px,2.2vw,22px);font-weight:700;color:var(--mut);text-align:center;margin:0 0 26px}
-.clg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 0;max-width:806px;margin-inline:auto}
-.clg img{width:134px;height:72px;object-fit:contain;opacity:.72;transition:opacity .2s}
+.clg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 0;max-width:940px;margin-inline:auto}
+.clg img{width:134px;height:72px;object-fit:contain;opacity:.9;transition:opacity .2s}
 .clg img.f{width:180px;height:96px}
 .clg .br{flex-basis:100%;height:0}.clg img:hover{opacity:1}
 @media(max-width:600px){.clg{gap:14px 6px}.clg img{width:30%;max-width:110px;height:auto;aspect-ratio:15/8}
@@ -423,7 +423,7 @@ en:{brand:'Sign & Sia',nLocs:'Locations',sTypes:'sign types',lT:'Billboard locat
 /* where the pins sit in each map picture (% from the top), so the cropped card shows them */
 const MAPY=[42,56,50,50,53,68,54,51,66,62,58,18,35,61,58,66,53];
 const SVI={fab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/></svg>',clad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/></svg>',print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>',soc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M10 9l2 2 3-4"/></svg>'};
-const CLIENTS=[["othaim", "العثيم", "Othaim"], ["rehab", "الرحاب للتطوير", "Al Rehab Developments"], ["gedix", "جيديكس للتطوير العقاري", "GEDIX Developments"], ["abm", "ABM للتطوير", "ABM Developments"], ["wedyan", "وديان للاستثمار والتنمية العمرانية", "Wedyan Investment & Urban Development"], ["athar", "أثر للتطوير العقاري", "Athar Developments"], ["rawasi", "رواسي ريزيدنس", "Rawasi Residence"], ["bonian", "بنيان للتعمير والاستثمار", "Bonian"], ["osool", "أصول للتطوير", "Osool Development"], ["ishbilia", "إشبيلية", "Ishbilia"], ["negm", "نجم جروب للتطوير العقاري", "Omar Negm Group"], ["jzoor", "جذور", "Jzoor"], ["golden", "جولدن لايف كمبوند", "Golden Life Compound"]];
+const CLIENTS=[["othaim", "العثيم", "Othaim"], ["rehab", "الرحاب للتطوير", "Al Rehab Developments"], ["gedix", "جيديكس للتطوير العقاري", "GEDIX Developments"], ["abm", "ABM للتطوير", "ABM Developments"], ["wedyan", "وديان للاستثمار والتنمية العمرانية", "Wedyan Investment & Urban Development"], ["athar", "أثر للتطوير العقاري", "Athar Developments"], ["rawasi", "رواسي ريزيدنس", "Rawasi Residence"], ["bonian", "بنيان للتعمير والاستثمار", "Bonian"], ["osool", "أصول للتطوير", "Osool Development"], ["ishbilia", "إشبيلية", "Ishbilia"], ["negm", "نجم جروب للتطوير العقاري", "Omar Negm Group"], ["jzoor", "جذور", "Jzoor"], ["golden", "جولدن لايف كمبوند", "Golden Life Compound"], ["dai", "ضي ريزيدنس", "Dai Residence"]];
 let lf='all',lAllOpen=false;
 function paintLocs(){if(!$('lgrid'))return;
   $('lfil').innerHTML=[['all',t('lAll'),L.length],...Object.entries(TYPES).map(([k,p])=>[k,p[lang],L.filter(l=>l.type===k).length])].map(([k,n,c])=>`<button role="tab" data-lf="${k}" aria-selected="${lf===k}">${esc(n)}<b>${c}</b></button>`).join('');
