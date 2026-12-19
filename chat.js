@@ -19,26 +19,22 @@ const tName=k=>ar()?TYPES[k].ar:TYPES[k].en;
 const track_=(n,p)=>{try{track(n,p)}catch(e){}};
 
 /* ---------- answers ---------- */
-function availLine(l){
-  const f=free(l),b=booked(l),tot=l.g.reduce((a,g)=>a+g[0],0);
-  if(f>0)return tx(`<b class="ok">${pl(f,'لوحة','لوحات')} متاحة دلوقتي</b> من ${tot}`,`<b class="ok">${f} free now</b> of ${tot}`);
-  return tx(`محجوزة، أول لوحة تفضى ${fd(b[0][1])}`,`Booked; first one frees up ${fd(b[0][1])}`);
-}
 function locCard(i){
   const l=L[i];
-  return `<div class="ssc-loc"><b>${E(locName(l))}</b><small>${E(tName(l.type))} · ${sz(l.size)}</small><small>${availLine(l)}</small>${
+  return `<div class="ssc-loc"><b>${E(locName(l))}</b><small>${E(tName(l.type))} · ${sz(l.size)}</small>${
     l.f?`<ul>${l.f.map(x=>`<li>${E(ar()?x[0]:x[1])}</li>`).join('')}</ul>`:''}${
     PR?`<small>${tx('يبدأ من','From')} <b>${N(Math.min(...PRICES[l.size].map(p=>p[1])))}</b> ${tx('جنيه للوحة في الشهر','EGP per panel a month')}</small>`:''}</div>`;
 }
 const A={
   hi:()=>tx('أهلًا بيك في ساين & سيا 👋<br>أنا هنا أرد على أسئلتك عن اللوحات الإعلانية في مدينة السادات. اختار سؤال أو اكتب سؤالك.',
             'Welcome to Sign & Sia 👋<br>Ask me about billboards in Sadat City. Pick a question or type yours.'),
-  avail:()=>{
-    const rows=L.map((l,i)=>({l,i,f:free(l)})).filter(x=>x.f>0);
-    if(!rows.length)return tx('كل اللوحات محجوزة دلوقتي. ابعتلنا ونقولك أقرب ميعاد تفضى فيه.','All panels are booked right now. Message us for the next free date.')+waBtn(tx('عاوز أعرف أقرب لوحة هتفضى','When is the next free panel?'));
-    return tx(`المتاح دلوقتي في <b>${pl(rows.length,'مكان','أماكن')}</b>:`,`Free now in <b>${rows.length}</b> locations:`)+
-      `<ul class="ssc-list">${rows.map(x=>`<li><button data-loc="${x.i}">${E(locName(x.l))}</button><span>${ar()?pl(x.f,'لوحة','لوحات'):x.f+' free'} · ${sz(x.l.size)}</span></li>`).join('')}</ul>`+
-      tx('دوس على أي مكان عشان تعرف تفاصيله.','Tap a location for details.');
+  /* availability changes daily, so the team answers it on WhatsApp */
+  avail:(ls)=>{
+    const where=ls&&ls.length?ls.map(i=>locName(L[i])).join(' / '):'';
+    return tx('عشان تعرف الأماكن المتاحة دلوقتي ومواعيد الحجز بالظبط، كلمنا على واتساب وهنرد عليك بالمتاح على طول.',
+              'For the locations free right now and exact booking dates, message us on WhatsApp and we will reply with what is available.')+
+      waBtn(where?tx(`السلام عليكم، عاوز أعرف المتاح في: ${where}`,`Hello, what is available at: ${where}?`)
+                 :tx('السلام عليكم، عاوز أعرف الأماكن المتاحة دلوقتي','Hello, which locations are free now?'));
   },
   locs:()=>tx(`عندنا <b>${L.length}</b> مكان في أهم شوارع ومداخل مدينة السادات:`,`We have <b>${L.length}</b> locations on Sadat City's main streets and entrances:`)+
       `<ul class="ssc-list">${L.map((l,i)=>`<li><button data-loc="${i}">${E(locName(l))}</button><span>${sz(l.size)}</span></li>`).join('')}</ul>`,
@@ -98,6 +94,7 @@ function answer(q){
   if(/^(اهلا|السلام|سلام|hi|hello|هاي|صباح|مساء)/.test(n))return A.hi();
   const locs=findLocs(q);
   const ints=KW.filter(([,ws])=>ws.some(w=>n.includes(norm(w)))).map(([k])=>k);
+  if(ints.includes('avail'))return A.avail(locs.length<=4?locs:[]);
   if(locs.length&&locs.length<=4){
     let h=locs.map(locCard).join('');
     if(ints.includes('price')&&!PR)h+=A.price();
