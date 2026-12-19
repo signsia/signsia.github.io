@@ -187,8 +187,9 @@ const css=`
 #ssc-nudge .go{background:none;border:0;padding:0;color:#1d1428;font-size:14px;font-weight:600;line-height:1.5;text-align:start;font-family:inherit;cursor:pointer}
 #ssc-nudge .x{background:none;border:0;color:#6c6377;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
 @keyframes sscin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#ssc-nudge.out{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 @media(prefers-reduced-motion:reduce){#ssc-nudge{animation:none}}
-@media(max-width:480px){#ssc-nudge{left:14px;bottom:70px}#ssc{left:12px;right:12px;bottom:12px;width:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none}#ssc-btn{bottom:14px;left:14px}}
+@media(max-width:480px){#ssc-nudge{left:14px;bottom:70px}#ssc{left:12px;right:12px;bottom:12px;width:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none}#ssc-btn{bottom:14px;left:14px;width:54px;height:54px;padding:0;justify-content:center;font-size:0;gap:0}#ssc-btn svg{width:26px;height:26px}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const btn=document.createElement('button');btn.id='ssc-btn';btn.type='button';
@@ -196,7 +197,7 @@ const box=document.createElement('div');box.id='ssc';box.setAttribute('role','di
 document.body.append(btn,box);
 let started=false;
 function paint(){
-  btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>${tx('اسألنا','Ask us')}`;
+  btn.setAttribute('aria-label',tx('اسألنا','Ask us'));btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>${tx('اسألنا','Ask us')}`;
   box.className=(box.classList.contains('open')?'open ':'')+(box.classList.contains('asked')?'asked ':'')+(ar()?'':'en');
   box.setAttribute('aria-label',tx('شات ساين & سيا','Sign & Sia chat'));
   const log=box.querySelector('.log');const keep=log?log.innerHTML:'';
@@ -233,13 +234,14 @@ box.addEventListener('click',e=>{
   const g=e.target.closest('.ssc-go');if(g){e.preventDefault();close();const t=document.getElementById('card')||document.getElementById('book');if(t)t.scrollIntoView({behavior:'smooth'})}
 });
 paint();
-/* a gentle nudge after 20 seconds, once per visit, only if the chat was never opened */
+/* a gentle nudge after 20 seconds, shown for 10 seconds, once per visit, only if the chat was never opened */
 const nudge=document.createElement('div');nudge.id='ssc-nudge';
 const seen=()=>{try{return sessionStorage.getItem('ssc-nudge')}catch(e){return 1}};
 setTimeout(()=>{
   if(started||seen())return;try{sessionStorage.setItem('ssc-nudge','1')}catch(e){}
   nudge.innerHTML=`<button type="button" class="go">${tx('محتاج مساعدة تختار مكان لإعلانك؟','Need help picking a spot for your ad?')}</button><button type="button" class="x" aria-label="${tx('قفل','Close')}">×</button>`;
   nudge.className=ar()?'':'en';document.body.appendChild(nudge);track_('chat_nudge');
+  setTimeout(()=>{if(!nudge.isConnected)return;nudge.classList.add('out');setTimeout(()=>nudge.remove(),300)},10000);
   nudge.querySelector('.x').onclick=()=>nudge.remove();
   nudge.querySelector('.go').onclick=()=>{nudge.remove();open();add(E(tx('ساعدني أختار مكان','Help me pick a spot')),true);setTimeout(()=>add(A.guide()),200)};
 },20000);
