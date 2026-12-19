@@ -19,9 +19,12 @@ const tName=k=>ar()?TYPES[k].ar:TYPES[k].en;
 const track_=(n,p)=>{try{track(n,p)}catch(e){}};
 
 /* ---------- answers ---------- */
+/* where the pins sit in each map picture (% from the top), so the crop shows them */
+const MAPY=[42,56,50,50,53,68,54,51,66,62,58,18,35,61,58,66,53];
 function locCard(i){
   const l=L[i];
-  return `<div class="ssc-loc"><b>${E(locName(l))}</b><small>${E(tName(l.type))} · ${sz(l.size)}</small>${
+  return `<div class="ssc-loc"><b>${E(locName(l))}</b><small>${E(tName(l.type))} · ${sz(l.size)}</small>
+    <a class="ssc-map" href="${E(S.mapUrl?S.mapUrl(i):'#')}" target="_blank" rel="noopener"><img src="img/maps/${i+1}.webp" alt="" loading="lazy" style="object-position:50% ${MAPY[i]??50}%"><span>${tx('افتح على خرائط جوجل ↗','Open in Google Maps ↗')}</span></a>${
     l.f?`<ul>${l.f.map(x=>`<li>${E(ar()?x[0]:x[1])}</li>`).join('')}</ul>`:''}${
     PR?`<small>${tx('يبدأ من','From')} <b>${N(Math.min(...PRICES[l.size].map(p=>p[1])))}</b> ${tx('جنيه للوحة في الشهر','EGP per panel a month')}</small>`:''}</div>`;
 }
@@ -62,7 +65,38 @@ const A={
                `Message us on WhatsApp or call <a href="tel:${TEL}" dir="ltr" style="unicode-bidi:isolate">01 093 818 303</a>`)+waBtn(tx('السلام عليكم، عندي استفسار','Hello, I have a question')),
   where:()=>tx('إحنا في مدينة السادات، وكل لوحاتنا في شوارع ومداخل المدينة.','We are in Sadat City, and all our billboards are on its streets and entrances.')+waBtn(tx('عاوز عنوان المكتب','Office address please'),tx('اسألنا عن العنوان','Ask for the address')),
 };
-const CHIPS=()=>[['avail',tx('إيه المتاح دلوقتي؟','What is free now?')],['price',tx('الأسعار','Prices')],['types',tx('الأنواع والمقاسات','Types & sizes')],
+/* "help me pick": two questions, then the locations whose own highlights match */
+const AUD=[
+  ['ent',()=>tx('الداخلين على المدينة','People entering the city'),['مدخل']],
+  ['mall',()=>tx('رواد المولات والمحلات','Mall and shop visitors'),['مول']],
+  ['home',()=>tx('سكان الكمبوندات','Compound residents'),['كمبوند']],
+  ['edu',()=>tx('الطلبة والجامعات','Students and universities'),['جامعه','كليه','مدرسه']],
+  ['busy',()=>tx('أي حد، أكتر مكان زحمة','Everyone: the busiest spots'),['حيوي','زحمه','ميدان','اشاره','الرئيسيه','دوران']],
+];
+const SZ=[
+  ['s',()=>tx('صغيرة ومتكررة على الطريق (140 × 90)','Small, repeated along the road (140 × 90)'),['140×90']],
+  ['m',()=>tx('متوسطة (210 × 120 أو 300 × 165)','Medium (210 × 120 or 300 × 165)'),['210×120','300×165']],
+  ['l',()=>tx('كبيرة ميجا (400 × 200)','Large Mega (400 × 200)'),['400×200']],
+  ['any',()=>tx('مش فارقة','No preference'),null],
+];
+const text=l=>norm([l.ar,l.arL,...(l.f||[]).map(x=>x[0])].join(' '));
+let pickAud=null;
+const opts=(arr,attr)=>`<div class="ssc-sugg one">${arr.map(([k,lab])=>`<button type="button" ${attr}="${k}">${lab()}</button>`).join('')}</div>`;
+A.guide=()=>{pickAud=null;return tx('هساعدك تختار في سؤالين 👇<br><b>إعلانك عاوزه يوصل لمين أكتر؟</b>','Two quick questions 👇<br><b>Who should your ad reach most?</b>')+opts(AUD,'data-aud')};
+function guideSize(k){pickAud=k;return tx('<b>تحب اليافطة تكون مقاسها إيه؟</b>','<b>What sign size do you prefer?</b>')+opts(SZ,'data-gsz')}
+function guideResult(k){
+  const kw=AUD.find(a=>a[0]===pickAud)[2],sizes=(SZ.find(a=>a[0]===k)||[])[2];
+  const byAud=L.map((l,i)=>i).filter(i=>kw.some(w=>text(L[i]).includes(w)));
+  let hits=byAud.filter(i=>!sizes||sizes.includes(L[i].size)),note='';
+  if(!hits.length){hits=byAud;note=tx('مفيش مكان بالمقاس ده للجمهور ده، فدي أقرب الأماكن ليه:','No spot has that size for this audience, so here are the closest:')}
+  else note=hits.length===1?tx('ده أنسب مكان ليك:','This spot fits you best:'):tx('دي أنسب الأماكن ليك:','These spots fit you best:');
+  hits=hits.slice(0,4);
+  const names=hits.map(i=>locName(L[i])).join(' / ');
+  return note+hits.map(locCard).join('')+
+    tx('<small>عشان تعرف المتاح منهم دلوقتي، ابعتلنا على واتساب.</small><br>','<small>Ask us on WhatsApp which of these are free now.</small><br>')+
+    waBtn(tx(`السلام عليكم، مهتم بالأماكن دي: ${names}. إيه المتاح منها؟`,`Hello, I'm interested in: ${names}. Which are free?`));
+}
+const CHIPS=()=>[['guide',tx('ساعدني أختار مكان','Help me pick a spot')],['avail',tx('إيه المتاح دلوقتي؟','What is free now?')],['price',tx('الأسعار','Prices')],['types',tx('الأنواع والمقاسات','Types & sizes')],
   ['locs',tx('كل الأماكن','All locations')],['book',tx('إزاي أحجز؟','How to book?')],['disc',tx('الخصومات','Discounts')],['pay',tx('الدفع والتقسيط','Payment')],
   ['design',tx('تصميم وطباعة','Design & print')],['human',tx('كلم حد من الفريق','Talk to us')]];
 
@@ -72,6 +106,7 @@ const KW=[
   ['price',['سعر','اسعار','بكام','كام','تكلف','تكلفه','فلوس','جنيه','price','cost','how much']],
   ['pay',['تقسيط','قسط','مقدم','دفع','كاش','installment','payment','pay']],
   ['disc',['خصم','عرض','تخفيض','discount','offer']],
+  ['guide',['اختار','انسب','ساعدني','تنصحني','انهي مكان','افضل مكان','recommend','suggest','best']],
   ['avail',['متاح','فاضي','فاضيه','موجود','available','free']],
   ['types',['مقاس','مقاسات','نوع','انواع','حجم','ميجا','دهبي','شبكه','خامه','بانر','size','type','mega']],
   ['book',['احجز','حجز','ازاي','خطوات','book','reserve']],
@@ -143,7 +178,17 @@ const css=`
 #ssc:not(.asked) .chips{display:none}
 #ssc .ssc-sugg button{border:1px solid #d9cde8;background:#f6f3fa;color:#3b0f6b;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.35;font-weight:600;font-family:inherit;text-align:start;cursor:pointer}
 #ssc .ssc-sugg button:hover{background:#ece6f4}
-@media(max-width:480px){#ssc{left:12px;right:12px;bottom:12px;width:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none}#ssc-btn{bottom:14px;left:14px}}
+#ssc .ssc-sugg.one{grid-template-columns:1fr}
+#ssc .ssc-map{display:block;position:relative;margin:6px 0 4px;border-radius:12px;overflow:hidden;border:1px solid #e7e1ee;text-decoration:none}
+#ssc .ssc-map img{display:block;width:100%;height:180px;object-fit:cover}
+#ssc .ssc-map span{position:absolute;bottom:6px;inset-inline-start:6px;background:#fff;color:#3b0f6b;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#ssc-nudge{position:fixed;bottom:78px;left:20px;z-index:9998;display:flex;align-items:flex-start;gap:4px;max-width:260px;background:#fff;border:1px solid #e7e1ee;border-radius:16px;border-end-start-radius:4px;box-shadow:0 10px 30px rgba(29,20,40,.2);padding:10px 8px 10px 12px;direction:rtl;animation:sscin .3s ease}
+#ssc-nudge.en{direction:ltr}
+#ssc-nudge .go{background:none;border:0;padding:0;color:#1d1428;font-size:14px;font-weight:600;line-height:1.5;text-align:start;font-family:inherit;cursor:pointer}
+#ssc-nudge .x{background:none;border:0;color:#6c6377;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
+@keyframes sscin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#ssc-nudge{animation:none}}
+@media(max-width:480px){#ssc-nudge{left:14px;bottom:70px}#ssc{left:12px;right:12px;bottom:12px;width:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none}#ssc-btn{bottom:14px;left:14px}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const btn=document.createElement('button');btn.id='ssc-btn';btn.type='button';
@@ -162,11 +207,14 @@ function paint(){
   box.querySelector('header button').onclick=close;
   box.querySelector('form').onsubmit=e=>{e.preventDefault();const i=box.querySelector('input'),q=i.value.trim();if(!q)return;i.value='';ask(q)};
 }
-function add(h,u){if(u)box.classList.add('asked');const log=box.querySelector('.log');const d=document.createElement('div');d.className='m'+(u?' u':'');d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function add(h,u){if(u)box.classList.add('asked');const log=box.querySelector('.log');const d=document.createElement('div');d.className='m'+(u?' u':'');d.innerHTML=h;log.appendChild(d);
+  /* long answers start at their top, not their bottom */
+  log.scrollTop=u?log.scrollHeight:Math.max(0,d.offsetTop-log.offsetTop-60)}
 function ask(q){
   add(E(q),true);
   const a=answer(q);
   track_('chat_question',{answered:a?1:0});
+  if(!a)track_('chat_unanswered',{question:q.replace(/[0-9٠-٩][0-9٠-٩\s-]{4,}/g,'***').slice(0,100)});
   setTimeout(()=>add(a||tx('السؤال ده محتاج حد من الفريق يرد عليك بالظبط. ابعتهولنا على واتساب وهنرد عليك في أسرع وقت.',
                            'Someone from our team should answer this one. Send it on WhatsApp and we will get back to you soon.')+(a?'':waBtn(q))),250);
 }
@@ -179,10 +227,23 @@ function close(){box.classList.remove('open');btn.style.display=''}
 btn.onclick=open;
 box.addEventListener('click',e=>{
   const c=e.target.closest('[data-q]');if(c){add(E(c.textContent),true);track_('chat_chip',{topic:c.dataset.q});setTimeout(()=>add(A[c.dataset.q]()),200);return}
+  const au=e.target.closest('[data-aud]');if(au){add(E(au.textContent),true);track_('chat_guide',{audience:au.dataset.aud});setTimeout(()=>add(guideSize(au.dataset.aud)),200);return}
+  const gs=e.target.closest('[data-gsz]');if(gs&&pickAud){add(E(gs.textContent),true);track_('chat_guide_result',{audience:pickAud,size:gs.dataset.gsz});setTimeout(()=>add(guideResult(gs.dataset.gsz)),200);return}
   const lb=e.target.closest('[data-loc]');if(lb){add(E(lb.textContent),true);setTimeout(()=>add(locCard(+lb.dataset.loc)+`<a class="ssc-wa ssc-go" href="#booking">${tx('احجز','Book')}</a>`),200);return}
   const g=e.target.closest('.ssc-go');if(g){e.preventDefault();close();const t=document.getElementById('card')||document.getElementById('book');if(t)t.scrollIntoView({behavior:'smooth'})}
 });
 paint();
+/* a gentle nudge after 20 seconds, once per visit, only if the chat was never opened */
+const nudge=document.createElement('div');nudge.id='ssc-nudge';
+const seen=()=>{try{return sessionStorage.getItem('ssc-nudge')}catch(e){return 1}};
+setTimeout(()=>{
+  if(started||seen())return;try{sessionStorage.setItem('ssc-nudge','1')}catch(e){}
+  nudge.innerHTML=`<button type="button" class="go">${tx('محتاج مساعدة تختار مكان لإعلانك؟','Need help picking a spot for your ad?')}</button><button type="button" class="x" aria-label="${tx('قفل','Close')}">×</button>`;
+  nudge.className=ar()?'':'en';document.body.appendChild(nudge);track_('chat_nudge');
+  nudge.querySelector('.x').onclick=()=>nudge.remove();
+  nudge.querySelector('.go').onclick=()=>{nudge.remove();open();add(E(tx('ساعدني أختار مكان','Help me pick a spot')),true);setTimeout(()=>add(A.guide()),200)};
+},20000);
+btn.addEventListener('click',()=>nudge.remove());
 /* follow the site's language switch */
 let lastLang=S.lang;
 document.addEventListener('click',()=>setTimeout(()=>{if(S.lang!==lastLang){lastLang=S.lang;paint()}},50));

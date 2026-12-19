@@ -560,7 +560,7 @@ if(typeof claude==='undefined')$('admBtn').remove();
 if(location.hash==='#admin')admShow(true);
 const st=$('street'),mq=matchMedia('(max-width:700px)');const fit=()=>st.setAttribute('viewBox',mq.matches?'210 20 780 420':'0 0 1200 440');fit();mq.addEventListener('change',fit);
 chrome();
-window.SS={L,TYPES,free,booked,fd,PRICES,CASH,get lang(){return lang}}; /* read by chat.js */
+window.SS={L,TYPES,free,booked,fd,mapUrl:i=>gm(...center(i)),PRICES,CASH,get lang(){return lang}}; /* read by chat.js */
 }
 </script>
 <script src="chat.js" defer></script>
