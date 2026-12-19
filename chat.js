@@ -139,7 +139,11 @@ const css=`
 #ssc .ok{color:#1f9d55}
 #ssc .ssc-t{border-collapse:collapse;margin:6px 0;font-size:12.5px;width:100%}
 #ssc .ssc-t td,#ssc .ssc-t th{border:1px solid #e7e1ee;padding:4px 6px;text-align:center}#ssc .ssc-t th{background:#f6f3fa}
-@media(max-width:480px){#ssc{left:12px;right:12px;bottom:12px;width:auto;height:calc(100vh - 24px);max-height:none}#ssc-btn{bottom:14px;left:14px}}
+#ssc .ssc-sugg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#ssc:not(.asked) .chips{display:none}
+#ssc .ssc-sugg button{border:1px solid #d9cde8;background:#f6f3fa;color:#3b0f6b;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.35;font-weight:600;font-family:inherit;text-align:start;cursor:pointer}
+#ssc .ssc-sugg button:hover{background:#ece6f4}
+@media(max-width:480px){#ssc{left:12px;right:12px;bottom:12px;width:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none}#ssc-btn{bottom:14px;left:14px}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const btn=document.createElement('button');btn.id='ssc-btn';btn.type='button';
@@ -148,7 +152,7 @@ document.body.append(btn,box);
 let started=false;
 function paint(){
   btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>${tx('اسألنا','Ask us')}`;
-  box.className=(box.classList.contains('open')?'open ':'')+(ar()?'':'en');
+  box.className=(box.classList.contains('open')?'open ':'')+(box.classList.contains('asked')?'asked ':'')+(ar()?'':'en');
   box.setAttribute('aria-label',tx('شات ساين & سيا','Sign & Sia chat'));
   const log=box.querySelector('.log');const keep=log?log.innerHTML:'';
   box.innerHTML=`<header><span class="av"><img src="img/mark.webp" alt=""></span><span><b>${tx('ساين & سيا','Sign & Sia')}</b><small>${tx('بيرد في ثواني','Replies instantly')}</small></span><button type="button" aria-label="${tx('قفل','Close')}">×</button></header>
@@ -158,7 +162,7 @@ function paint(){
   box.querySelector('header button').onclick=close;
   box.querySelector('form').onsubmit=e=>{e.preventDefault();const i=box.querySelector('input'),q=i.value.trim();if(!q)return;i.value='';ask(q)};
 }
-function add(h,u){const log=box.querySelector('.log');const d=document.createElement('div');d.className='m'+(u?' u':'');d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function add(h,u){if(u)box.classList.add('asked');const log=box.querySelector('.log');const d=document.createElement('div');d.className='m'+(u?' u':'');d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight}
 function ask(q){
   add(E(q),true);
   const a=answer(q);
@@ -166,7 +170,11 @@ function ask(q){
   setTimeout(()=>add(a||tx('السؤال ده محتاج حد من الفريق يرد عليك بالظبط. ابعتهولنا على واتساب وهنرد عليك في أسرع وقت.',
                            'Someone from our team should answer this one. Send it on WhatsApp and we will get back to you soon.')+(a?'':waBtn(q))),250);
 }
-function open(){box.classList.add('open');btn.style.display='none';if(!started){started=true;add(A.hi())}box.querySelector('input').focus({preventScroll:true});track_('chat_open')}
+/* the welcome shows the suggestions right under it; the keyboard opens only when the visitor taps the box */
+function open(){box.classList.add('open');btn.style.display='none';
+  if(!started){started=true;add(A.hi()+`<div class="ssc-sugg">${CHIPS().map(([k,l])=>`<button type="button" data-q="${k}">${l}</button>`).join('')}</div>`);box.querySelector('.log').scrollTop=0}
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches)box.querySelector('input').focus({preventScroll:true});
+  track_('chat_open')}
 function close(){box.classList.remove('open');btn.style.display=''}
 btn.onclick=open;
 box.addEventListener('click',e=>{
