@@ -197,7 +197,7 @@ header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid v
 .lview button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--mut);border-radius:999px;padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .lview button[aria-pressed="true"]{background:var(--soft);color:var(--ink)}
 .lmap{height:480px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#eef0ec;position:relative;z-index:0}
-.lmap .leaflet-tile-pane{filter:saturate(.45) brightness(1.04)}
+.lmap .lveil{position:absolute;left:-6000px;top:-6000px;width:12000px;height:12000px;background:rgba(250,249,252,.32);pointer-events:none}
 .lpin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 3px 10px rgba(20,18,23,.35);display:grid;place-items:center}
 .lpin b{transform:rotate(45deg);color:#fff;font:700 12px/1 system-ui,sans-serif}
 .leaflet-tooltip.ltip{font-family:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:4px 9px}
@@ -478,7 +478,7 @@ function loadLL(){if(llP)return llP;llP=new Promise((ok,no)=>{const c=document.c
 function drawMap(){loadLL().then(()=>{const LL=window.L;
   if(!lmapO){lmapO=LL.map('lmap',{scrollWheelZoom:false,dragging:!LL.Browser.mobile,tap:false,zoomControl:true,attributionControl:true});
     LL.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(lmapO);
-    lmapO.attributionControl.setPrefix(false);lmapG=LL.layerGroup().addTo(lmapO)}
+    lmapO.attributionControl.setPrefix(false);lmapO.createPane('veil').style.zIndex=250;LL.DomUtil.create('div','lveil',lmapO.getPane('veil'));lmapG=LL.layerGroup().addTo(lmapO)}
   lmapG.clearLayers();const b=[];
   L.forEach((l,i)=>{if(lf!=='all'&&l.type!==lf)return;const col=TCOL[l.type],pts=PTS[i+1]||[];
     pts.forEach(q=>LL.circleMarker(q,{radius:3,weight:0,fillColor:col,fillOpacity:.55,interactive:false}).addTo(lmapG));
@@ -486,7 +486,8 @@ function drawMap(){loadLL().then(()=>{const LL=window.L;
     LL.marker(c,{icon:LL.divIcon({className:'',html:`<div class="lpin" style="background:${col}"><b>${i+1}</b></div>`,iconSize:[30,30],iconAnchor:[15,30]}),title:nm(l),alt:nm(l),keyboard:true})
       .bindTooltip(`${esc(nm(l))}${lm(l)?' · '+esc(lm(l)):''}`,{className:'ltip',direction:'top',offset:[0,-30]})
       .on('click',()=>openLoc(i,'map')).addTo(lmapG)});
-  setTimeout(()=>{lmapO.invalidateSize();if(b.length)lmapO.fitBounds(b,{padding:[36,36],maxZoom:16})},0)
+  lmapO._b=b;const fit=()=>{lmapO.invalidateSize();const bb=lmapO._b;if(bb.length)lmapO.fitBounds(bb,{padding:[28,28],maxZoom:15,animate:false})};fit();requestAnimationFrame(fit);setTimeout(fit,350);
+  if(!lmapO._ro&&window.ResizeObserver){let w=0;lmapO._ro=new ResizeObserver(en=>{const nw=Math.round(en[0].contentRect.width);if(nw&&nw!==w){w=nw;fit()}});lmapO._ro.observe($('lmap'))}
 }).catch(()=>{$('lmap').innerHTML=`<p style="padding:20px;text-align:center">${esc(t('vMap'))} ✕</p>`})}
 
 /* ---- location details: opened from a card, a map pin, or a shared #loc-N link ---- */
