@@ -210,8 +210,11 @@ footer a,footer .admlink{color:var(--gold)}
 .clt{font-size:clamp(18px,2.2vw,22px);font-weight:700;color:var(--mut);text-align:center;margin:0 0 26px}
 .clg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px 48px;max-width:960px;margin-inline:auto}
 .clg img{height:52px;max-width:150px;width:auto;object-fit:contain;opacity:.72;transition:opacity .2s}
-.clg img.w{height:38px;max-width:170px}.clg img:hover{opacity:1}
-@media(max-width:600px){.clg{gap:20px 28px}.clg img{height:40px;max-width:110px}.clg img.w{height:28px;max-width:130px}}
+.clg img.w{height:38px;max-width:170px}
+.clg img.f{height:68px;max-width:180px}
+.clg .br{flex-basis:100%;height:0}.clg img:hover{opacity:1}
+@media(max-width:600px){.clg{gap:20px 28px}.clg img{height:40px;max-width:110px}.clg img.w{height:28px;max-width:130px}
+.clg img.f{height:54px;max-width:150px}}
 .svg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .sv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:6px}
 .sv i{width:52px;height:52px;border-radius:14px;background:var(--tint);color:var(--brand);display:grid;place-items:center;margin-bottom:6px}
@@ -462,7 +465,7 @@ function chrome(){
   document.title=lang==='ar'?'ساين & سيا | احجز لوحتك في مدينة السادات':'Sign & Sia | Book a billboard in Sadat City';
   $('sLoc').textContent=L.length;$('sPan').textContent=L.reduce((a,l)=>a+total(l),0)
   if($('tgrid'))$('tgrid').innerHTML=Object.entries(TYPES).map(([k,p])=>{const c=L.filter(l=>l.type===k);return `<div class="tc"><div class="ph"><img src="${p.img}" alt="${esc(p[lang])}"></div><div class="bd"><h3>${esc(p[lang])}</h3><p>${p.sizes.map(szT).join(' · ')}</p><p>${t('locs',c.length)} · ${t('panels',c.reduce((a,l)=>a+total(l),0))}</p><button class="btn" data-bt="${k}">${t('tBtn')}</button></div></div>`}).join('');
-  if($('clgrid'))$('clgrid').innerHTML=CLIENTS.map(([k,a,e])=>`<img src="img/clients/${k}.webp" alt="${esc(lang==='ar'?a:e)}" title="${esc(lang==='ar'?a:e)}" loading="lazy"${['athar','osool','gedix','axis','jzoor'].includes(k)?' class="w"':''}>`).join('');
+  if($('clgrid'))$('clgrid').innerHTML=CLIENTS.map(([k,a,e])=>`<img src="img/clients/${k}.webp" alt="${esc(lang==='ar'?a:e)}" title="${esc(lang==='ar'?a:e)}" loading="lazy"${k==='othaim'?' class="f"':['athar','osool','gedix','axis','jzoor'].includes(k)?' class="w"':''}>`+(k==='othaim'?'<i class="br"></i>':'')).join('');
   if($('svgrid'))$('svgrid').innerHTML=T[lang].sv.map(([k,h,p])=>`<div class="sv"><i>${SVI[k]}</i><h3>${esc(h)}</h3><p>${esc(p)}</p><a href="https://wa.me/201093818303?text=${encodeURIComponent(t('svM',h))}" target="_blank" rel="noopener">${t('svA')}</a></div>`).join('');
   if($('lgrid'))$('lgrid').innerHTML=L.map((l,i)=>`<button class="lc" data-lg="${i}"><span class="lm"><img src="img/maps/${i+1}.webp" alt="" loading="lazy" style="object-position:50% ${MAPY[i]}%"><span class="tg">${esc(TYPES[l.type][lang])}</span></span><span class="lb"><h3>${esc(nm(l))}</h3><small>${esc(lm(l))}</small><small>${szT(l.size)} · ${t('panels',total(l))}</small><span class="lf"><span class="go">${t('lBtn')}</span></span></span></button>`).join('');
   render();
