@@ -188,7 +188,7 @@ const css=`
 #ssc-nudge .x{background:none;border:0;color:#6c6377;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
 @keyframes sscin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#ssc-nudge{animation:none}}
-@media(max-width:480px){#ssc-nudge{left:14px;bottom:70px}#ssc{left:12px;right:12px;bottom:12px;width:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none}#ssc-btn{bottom:14px;left:14px}}
+@media(max-width:480px){#ssc-nudge{left:14px;bottom:70px}#ssc{left:12px;right:12px;bottom:12px;width:auto;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none}#ssc-btn{bottom:14px;left:14px;width:54px;height:54px;padding:0;justify-content:center;font-size:0;gap:0}#ssc-btn svg{width:26px;height:26px}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const btn=document.createElement('button');btn.id='ssc-btn';btn.type='button';
@@ -196,7 +196,7 @@ const box=document.createElement('div');box.id='ssc';box.setAttribute('role','di
 document.body.append(btn,box);
 let started=false;
 function paint(){
-  btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>${tx('اسألنا','Ask us')}`;
+  btn.setAttribute('aria-label',tx('اسألنا','Ask us'));btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>${tx('اسألنا','Ask us')}`;
   box.className=(box.classList.contains('open')?'open ':'')+(box.classList.contains('asked')?'asked ':'')+(ar()?'':'en');
   box.setAttribute('aria-label',tx('شات ساين & سيا','Sign & Sia chat'));
   const log=box.querySelector('.log');const keep=log?log.innerHTML:'';
