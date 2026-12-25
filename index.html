@@ -501,6 +501,24 @@ body,button,input,select,textarea,.duo,.hero h1,.hero h1 em,.duo em,.mt2 h3{font
 @media(min-width:761px){.stick{display:none}}
 @media(max-width:760px){.hero .hin{gap:16px}.hcta a{flex:1;min-width:140px;padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---- hero: light poster, big headline, gold sign on a gold disc ---- */
+.hero{display:block;position:relative;overflow:hidden;direction:ltr;background:#f6f1e7;height:calc(100svh - 68px);min-height:480px;max-height:none;padding:0}
+.hero .gold1,.hero .hin{position:absolute;margin:0;padding:0;min-height:0;max-width:none;width:auto;height:auto;flex:none;align-self:auto;background:none}
+.hero .hin{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;left:22px;right:22px;top:28px;bottom:20px;z-index:3;text-align:left}
+.hero h1{margin:0;color:#1d0029;text-shadow:none;text-align:left;font-size:clamp(46px,15.5vw,96px);line-height:.98}
+.hero h1 em,html[dir=ltr] .hero h1 em{color:#76591f;font-size:.36em;margin-top:12px}
+.hcta{margin-top:auto}html[dir=rtl] .hcta{direction:rtl}
+.hcta .pri{background:#1d0029;color:#fff}.hcta .sec{color:#1d0029;border-color:#1d0029;background:#f6f1e7}
+.hero .gold1{left:22%;right:4%;top:32%;bottom:98px;z-index:1}
+.hero .gold1::before{content:"";position:absolute;width:125%;aspect-ratio:1;right:-30%;top:12%;border-radius:50%;background:#c8a96a}
+.hero .gold1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(-18px 24px 22px rgba(29,0,41,.35))}
+@media(min-width:761px){.hero{height:min(720px,calc(100svh - 78px))}
+.hero .hin{left:7vw;right:45%;top:18%;bottom:auto}.hero h1{font-size:min(9vw,120px,15svh)}
+.hcta{margin-top:16px;justify-content:flex-start}html[dir=rtl] .hcta{justify-content:flex-end}
+.hero .gold1{left:56%;right:6%;top:5%;bottom:5%}.hero .gold1::before{width:110%;right:-5%}}
+/* the chat button waits until the hero is scrolled past, so it never covers the hero buttons */
+@media(max-width:760px){body.athero #ssc-btn,body.athero #ssc-nudge{opacity:0;visibility:hidden}}
+@media(max-width:360px){.hero .hin{left:16px;right:16px}.hcta{gap:8px}.hcta a{min-width:0;padding:0 8px;font-size:14px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إزاي أحجز لوحة؟", "acceptedAnswer": {"@type": "Answer", "text": "من الموقع في 4 خطوات: تختار نوع اليفطة، وبعدين المكان، وبعدين العدد والمدة، وتكتب اسمك ورقمك وتبعت الطلب على واتساب."}}, {"@type": "Question", "name": "إيه مدد الحجز المتاحة؟", "acceptedAnswer": {"@type": "Answer", "text": "3 شهور أو 6 شهور أو 12 شهر."}}, {"@type": "Question", "name": "أعرف منين الأماكن الفاضية؟", "acceptedAnswer": {"@type": "Answer", "text": "ابعتلنا على واتساب بالمكان اللي يهمك، ونرد عليك بالمتاح ومواعيده."}}, {"@type": "Question", "name": "أنواع اللوحات ومقاساتها إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "يافطة دهبية (140 × 90 و210 × 120 سم)، يافطة دهبية بشبكة (140 × 90 و300 × 165 سم)، وميجا (400 × 200 سم)."}}, {"@type": "Question", "name": "فيه خصومات؟", "acceptedAnswer": {"@type": "Answer", "text": "فيه خصم 10% لشركات التطوير العقاري والعيادات واللي من خارج مدينة السادات، وبتختاره في آخر خطوة وإنت بتحجز."}}, {"@type": "Question", "name": "نظام الدفع إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "نظام الدفع بيتحدد مع عرض السعر، ومتاح تقسيط."}}, {"@type": "Question", "name": "بتعملوا التصميم والطباعة؟", "acceptedAnswer": {"@type": "Answer", "text": "وكمان بنعمل تصميم وطباعة وتصنيع يفط للمحلات والشركات، ابعتلنا التفاصيل على واتساب."}}, {"@type": "Question", "name": "مكانكم فين؟", "acceptedAnswer": {"@type": "Answer", "text": "إحنا في مدينة السادات، وكل لوحاتنا في شوارع ومداخل المدينة. تقدر تكلمنا على 01093818303 أو 01107272722."}}]}</script>
 </head>
@@ -807,7 +825,7 @@ const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400);figs.forEach(([el,n])=>el.
 </script>
 <script>
 /* mobile: keep "book" one tap away between the hero and the booking form */
-if('IntersectionObserver'in window){const b=document.querySelector('.stick'),seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));b.classList.toggle('on',!seen.size)});['#top','#book','footer'].forEach(q=>io.observe(document.querySelector(q)))}
+if('IntersectionObserver'in window){const b=document.querySelector('.stick'),seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));b.classList.toggle('on',!seen.size);document.body.classList.toggle('athero',seen.has(document.getElementById('top')))});['#top','#book','footer'].forEach(q=>io.observe(document.querySelector(q)))}
 </script>
 </body>
 </html>
