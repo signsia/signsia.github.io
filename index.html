@@ -520,6 +520,11 @@ body,button,input,select,textarea,.duo,.hero h1,.hero h1 em,.duo em,.mt2 h3{font
 .hero .gold1::before{z-index:0}.hero .gold1 img{z-index:1;filter:none}
 .hero .gold1::after{content:"";position:absolute;z-index:0;left:-300%;right:-100%;bottom:-98px;height:calc(98px + 9.5%);background:linear-gradient(#ddd0b4 0,#e9dfca 35%,#f6f1e7 100%)}
 @media(min-width:761px){.hero .gold1::after{bottom:-5svh;height:calc(5svh + 10%)}}
+/* the disc is always a whole circle: inside the screen and above the floor */
+.hero .gold1::before{width:min(84vw,40svh);right:auto;left:50%;top:47%;transform:translate(-50%,-50%)}
+@media(max-width:760px){.hero .gold1{left:16%;right:8%}}
+@media(min-width:761px){.hero .gold1::before{width:min(38vw,62svh);top:46%}}
+@media(max-width:760px) and (max-height:650px){.hero .gold1::before{width:58vw;top:43%}}
 /* the chat button waits until the hero is scrolled past, so it never covers the hero buttons */
 @media(max-width:760px){body.athero #ssc-btn,body.athero #ssc-nudge{opacity:0;visibility:hidden}}
 @media(max-width:360px){.hero .hin{left:16px;right:16px}.hcta{gap:8px}.hcta a{min-width:0;padding:0 8px;font-size:14px}}
