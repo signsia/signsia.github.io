@@ -516,6 +516,10 @@ body,button,input,select,textarea,.duo,.hero h1,.hero h1 em,.duo em,.mt2 h3{font
 .hero .hin{left:7vw;right:45%;top:18%;bottom:auto}.hero h1{font-size:min(9vw,120px,15svh)}
 .hcta{margin-top:16px;justify-content:flex-start}html[dir=rtl] .hcta{justify-content:flex-end}
 .hero .gold1{left:56%;right:6%;top:5%;bottom:5%}.hero .gold1::before{width:110%;right:-5%}}
+/* the sign stands on a floor: ground plane under it, shadow baked into the photo */
+.hero .gold1::before{z-index:0}.hero .gold1 img{z-index:1;filter:none}
+.hero .gold1::after{content:"";position:absolute;z-index:0;left:-300%;right:-100%;bottom:-98px;height:calc(98px + 9.5%);background:linear-gradient(#ddd0b4 0,#e9dfca 35%,#f6f1e7 100%)}
+@media(min-width:761px){.hero .gold1::after{bottom:-5svh;height:calc(5svh + 10%)}}
 /* the chat button waits until the hero is scrolled past, so it never covers the hero buttons */
 @media(max-width:760px){body.athero #ssc-btn,body.athero #ssc-nudge{opacity:0;visibility:hidden}}
 @media(max-width:360px){.hero .hin{left:16px;right:16px}.hcta{gap:8px}.hcta a{min-width:0;padding:0 8px;font-size:14px}}
@@ -533,7 +537,7 @@ body,button,input,select,textarea,.duo,.hero h1,.hero h1 em,.duo em,.mt2 h3{font
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="gold1"><img src="img/gold-hero.webp?v=5" alt="يافطة دهبية من ساين & سيا" width="1600" height="4040" fetchpriority="high"></div>
+  <div class="gold1"><img src="img/gold-hero.webp?v=7" alt="يافطة دهبية من ساين & سيا" width="1860" height="4300" fetchpriority="high"></div>
   <div class="hin"><h1 dir="ltr" lang="en"><span data-t="hA"></span><em data-t="hB"></em></h1>
     <div class="hcta"><a class="pri" href="#book" data-t="cta"></a><a class="sec" href="#locs" data-t="cvL"></a></div></div>
 </section>
