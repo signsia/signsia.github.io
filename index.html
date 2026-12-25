@@ -194,6 +194,48 @@ html[dir=ltr] .stick{left:96px;right:16px}
  .shot img{height:100%;width:100%;aspect-ratio:auto}
  .hero{grid-template-rows:1fr auto 1fr}
 }
+/* one palette: deep purple, gold, white. one rhythm: same width, same heading, same gap */
+:root{--ink:#1d0029;--brand:#1d0029;--gold:#c8a96a;--goldd:#7a5c22;--mut:#6a5f73;--tile:#f7f5f9;--line:#e9e4ee;--soft:#f1edf4;--paper:#f7f5f9;--plum:#1d0029}
+body{color:var(--ink)}
+.hero h1 em{color:var(--goldd)}
+.pill,.hb.wa,.btn{background:var(--plum);border-color:var(--plum);color:#fff}.pill.o{background:transparent;color:var(--plum)}
+.btn.ghost,.lmore .btn{background:#fff;color:var(--plum);border:1px solid var(--line)}
+#ssc-btn{background:#1d0029!important}
+.sec,footer{margin:0}.sec{padding:44px 0 0}
+.wrap,.in,.in.narrow{width:min(760px,100% - 32px)}
+.st2{font-size:22px;text-align:start;line-height:1.4;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.st2::before{content:"";width:4px;height:22px;border-radius:4px;background:var(--gold);flex:none}
+.sub2{display:none}
+.tline,.tline{grid-template-columns:repeat(3,1fr);gap:8px}
+.ty,.ty:first-child{grid-column:auto;border-radius:16px;padding:14px 8px 10px;cursor:pointer;border:1px solid transparent}
+.ty:hover{border-color:var(--gold)}
+.ty .pic,.ty:first-child .pic,.ty .pic{height:170px;margin:0 0 10px}
+.ty h3{font-size:14px;line-height:1.5;text-wrap:balance}.ty p{font-size:11px;line-height:1.7;margin:2px 0 8px}
+.ty .pill{min-height:34px;padding:0 16px;font-size:12px;margin-top:auto}
+.figs{display:flex;justify-content:flex-start;gap:22px;margin:-6px 0 14px;text-align:start}
+.fig{display:flex;align-items:baseline;gap:6px}.fig b{font-size:24px;letter-spacing:0;color:var(--goldd)}.fig span{font-size:13px}
+.lbar{flex-direction:row;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;gap:8px}
+.lfil button{height:34px;padding:0 12px;font-size:13px}
+.lm{width:60px;height:60px;border-radius:12px}.lc{padding:10px 0;gap:12px}.lb h3{font-size:15px}.go{display:none}
+.lmore{margin-top:12px}.lmore .btn{min-height:40px;font-size:13px}.lmap{height:340px}
+.body{padding:16px}.q{font-size:18px}.qh{display:none}.opt{padding:6px 12px}.opt .im{height:56px;width:44px}.top{padding:14px 16px 0}.nav{padding:10px 16px}.card{border-radius:18px}
+details.fold{border:1px solid var(--line);border-radius:16px;background:var(--tile)}
+details.fold>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:800}
+details.fold>summary::after{content:"+";color:var(--goldd);font-size:22px;line-height:1}details.fold[open]>summary::after{content:"−"}
+.fold .tryg{padding:0 16px 16px;gap:14px}.fold .screen{max-width:320px}
+.svg,.svg{grid-template-columns:1fr 1fr;gap:8px}
+.sv{border-radius:16px;padding:16px 10px;gap:6px}.sv i svg{width:34px;height:34px}.sv .g{stroke:var(--goldd)}.sv h3{font-size:14px}.sv p{display:none}.sv a{font-size:12px;color:var(--goldd)}
+.cl2 .mq{overflow:hidden;direction:ltr;border-block:1px solid var(--line)}
+.cl2 .clg{display:flex;width:max-content;gap:0;animation:mq 34s linear infinite}
+.cl2 .clg img{width:120px;height:64px;flex:none;border:0;border-radius:0;padding:10px 18px;filter:grayscale(1);opacity:.75}
+@keyframes mq{to{transform:translateX(-50%)}}
+.fqx>summary{font-size:16px;text-align:start;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--tile)}
+footer{margin-top:44px;background:var(--plum);color:#fff;padding:28px 0 88px}
+footer .big img{width:150px;filter:none}.fin small{color:#b7a9c4}.fp a{color:var(--gold)}.admlink{color:#a99bb8}
+@media(min-width:761px){.svg{grid-template-columns:repeat(4,1fr)}.ty .pic,.ty:first-child .pic{height:260px}.ty h3{font-size:17px}.ty p{font-size:13px}}
+@media(min-width:861px){.hero{height:auto;min-height:0;max-height:none;padding:28px 0 0;grid-template-rows:auto auto auto;align-content:center}.hero h1{font-size:clamp(60px,6.4vw,92px)}.shot{height:min(600px,calc(100svh - 120px));min-height:480px}}
+.ty h3{min-height:3em;display:flex;align-items:center}.ty p{min-height:3.4em}.cl2 h2{font-size:22px}
+@media(min-width:861px){.wrap,.in,.in.narrow,.hero,.hd{width:min(1000px,100% - 48px)}.hero{column-gap:40px}.hero h1{font-size:clamp(56px,6vw,84px)}.shot{height:min(520px,calc(100svh - 120px));min-height:420px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "إزاي أحجز لوحة؟", "acceptedAnswer": {"@type": "Answer", "text": "من الموقع في 4 خطوات: تختار نوع اليفطة، وبعدين المكان، وبعدين العدد والمدة، وتكتب اسمك ورقمك وتبعت الطلب على واتساب."}}, {"@type": "Question", "name": "إيه مدد الحجز المتاحة؟", "acceptedAnswer": {"@type": "Answer", "text": "3 شهور أو 6 شهور أو 12 شهر."}}, {"@type": "Question", "name": "أعرف منين الأماكن الفاضية؟", "acceptedAnswer": {"@type": "Answer", "text": "ابعتلنا على واتساب بالمكان اللي يهمك، ونرد عليك بالمتاح ومواعيده."}}, {"@type": "Question", "name": "أنواع اللوحات ومقاساتها إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "يافطة دهبية (140 × 90 و210 × 120 سم)، يافطة دهبية بشبكة (140 × 90 و300 × 165 سم)، وميجا (400 × 200 سم)."}}, {"@type": "Question", "name": "فيه خصومات؟", "acceptedAnswer": {"@type": "Answer", "text": "فيه خصم 10% لشركات التطوير العقاري والعيادات واللي من خارج مدينة السادات، وبتختاره في آخر خطوة وإنت بتحجز."}}, {"@type": "Question", "name": "نظام الدفع إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "نظام الدفع بيتحدد مع عرض السعر، ومتاح تقسيط."}}, {"@type": "Question", "name": "بتعملوا التصميم والطباعة؟", "acceptedAnswer": {"@type": "Answer", "text": "وكمان بنعمل تصميم وطباعة وتصنيع يفط للمحلات والشركات، ابعتلنا التفاصيل على واتساب."}}, {"@type": "Question", "name": "مكانكم فين؟", "acceptedAnswer": {"@type": "Answer", "text": "إحنا في مدينة السادات، وكل لوحاتنا في شوارع ومداخل المدينة. تقدر تكلمنا على 01093818303 أو 01107272722."}}]}</script>
 </head>
@@ -219,21 +261,10 @@ html[dir=ltr] .stick{left:96px;right:16px}
   <div class="tline" id="tline"></div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <h2 class="st2"><span data-t="cvA"></span> <span data-t="cvB"></span></h2><p class="sub2"></p>
-  <div class="figs"><div class="fig"><b class="num" id="sLoc"></b><span data-t="sLoc"></span></div><div class="fig"><b class="num" id="sPan"></b><span data-t="sPan"></span></div><div class="fig"><b class="num">3</b><span data-t="sTypes"></span></div></div>
-</div></section>
-<section class="sec" id="locs"><div class="in"><h2 class="st2" data-t="lT"></h2><p class="sub2" data-t="lP"></p><div class="lbar"><div class="lfil" id="lfil" role="tablist"></div><div class="lview" id="lview"></div></div><div class="lmap" id="lmap" hidden></div><div class="lgrid" id="lgrid"></div><div class="lmore"><button class="btn ghost" id="lmore" hidden></button></div></div></section>
-<section class="sec try" id="try"><div class="wrap"><div class="tile tryg">
-  <div class="tf"><h2 class="st2" data-t="tryT"></h2><p class="sub2" data-t="tryP"></p>
-    <label for="adName" data-t="tryL"></label><input id="adName" maxlength="28" autocomplete="organization">
-    <div class="sw" id="sw" role="group"></div>
-    <button class="pill" type="button" id="tryBook" data-t="tryB"></button></div>
-  <div class="shotc"><svg class="screen" viewBox="190 130 660 1260" role="img" aria-labelledby="adT"><title id="adT">معاينة إعلانك على اليافطة · Your ad preview</title>
-    <image href="img/hero-street.webp" width="1024" height="1536"/>
-    <polygon id="adBg" points="379.5,357.5 727,372.5 724.5,1034 379,1034"/>
-    <g id="adTx" direction="rtl"></g></svg></div>
-</div></div></section>
+
+<section class="sec" id="locs"><div class="in"><h2 class="st2" data-t="lT"></h2>
+  <div class="figs"><div class="fig"><b class="num" id="sLoc"></b><span data-t="sLoc"></span></div><div class="fig"><b class="num" id="sPan"></b><span data-t="sPan"></span></div><div class="fig"><b class="num">3</b><span data-t="sTypes"></span></div></div><p class="sub2" data-t="lP"></p><div class="lbar"><div class="lfil" id="lfil" role="tablist"></div><div class="lview" id="lview"></div></div><div class="lmap" id="lmap" hidden></div><div class="lgrid" id="lgrid"></div><div class="lmore"><button class="btn ghost" id="lmore" hidden></button></div></div></section>
+
 
 <section class="sec" id="book"><div class="in narrow"><h2 class="st2" data-t="bT"></h2><p class="sub2" data-t="heroP"></p>
   <div class="card" id="card">
@@ -243,8 +274,19 @@ html[dir=ltr] .stick{left:96px;right:16px}
   </div>
   <div class="card adm" id="adm" hidden></div>
 </div></section>
-<section class="sec cl2" id="clients"><div class="wrap"><h2 data-t="clT"></h2><div class="clg" id="clgrid"></div></div></section>
+
+<section class="sec try" id="try"><div class="wrap"><details class="fold" id="fold"><summary data-t="tryT"></summary><div class="tryg">
+  <div class="tf">
+    <label for="adName" data-t="tryL"></label><input id="adName" maxlength="28" autocomplete="organization">
+    <div class="sw" id="sw" role="group"></div>
+    <button class="pill" type="button" id="tryBook" data-t="tryB"></button></div>
+  <div class="shotc"><svg class="screen" viewBox="190 130 660 1260" role="img" aria-labelledby="adT"><title id="adT">معاينة إعلانك على اليافطة · Your ad preview</title>
+    <image href="img/hero-street.webp" width="1024" height="1536"/>
+    <polygon id="adBg" points="379.5,357.5 727,372.5 724.5,1034 379,1034"/>
+    <g id="adTx" direction="rtl"></g></svg></div>
+</div></details></div></section>
 <section class="sec" id="services"><div class="in"><h2 class="st2" data-t="svT"></h2><p class="sub2" data-t="svP"></p><div class="svg" id="svgrid"></div></div></section>
+<section class="sec cl2" id="clients"><div class="wrap"><h2 class="st2" data-t="clT"></h2><div class="mq" tabindex="0"><div class="clg" id="clgrid"></div></div></div></section>
 <section class="sec" id="faq"><div class="in narrow"><details class="fqx"><summary data-t="fqT"></summary><div class="faq" id="faqL"></div></details></div></section>
 
 
@@ -281,12 +323,12 @@ const MAPY=[42,56,50,50,53,68,54,51,66,62,58,18,35,61,58,66,53];
 const SVI={fab:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 6h22v26H13z"/><path class="g" d="M18 12h12v14H18z"/><path d="M24 32v10M16 42h16"/></svg>',clad:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 42V10l17-4v36M24 14l17 4v24M4 42h40"/><path class="g" d="M12 16l7-1.6v7l-7 1.2zM12 28l7-.6v7H12z"/><path d="M30 24h5M30 31h5"/></svg>',print:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 8h24v10H12z"/><path d="M8 18h32v14h-6M14 32H8V18"/><path class="g" d="M14 27h20v13H14z"/></svg>',soc:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5h18a2 2 0 012 2v34a2 2 0 01-2 2H12a2 2 0 01-2-2V7a2 2 0 012-2z"/><path d="M18 37h6"/><path class="g" d="M27 14h13v11H32l-5 5z"/></svg>'};
 const CLIENTS=[["othaim", "العثيم", "Othaim"], ["rehab", "الرحاب للتطوير", "Al Rehab Developments"], ["gedix", "جيديكس للتطوير العقاري", "GEDIX Developments"], ["dai", "ضي ريزيدنس", "Dai Residence"], ["abm", "ABM للتطوير", "ABM Developments"], ["wedyan", "وديان للاستثمار والتنمية العمرانية", "Wedyan Investment & Urban Development"], ["athar", "أثر للتطوير العقاري", "Athar Developments"], ["rawasi", "رواسي ريزيدنس", "Rawasi Residence"], ["bonian", "بنيان للتعمير والاستثمار", "Bonian"], ["osool", "أصول للتطوير", "Osool Development"], ["ishbilia", "إشبيلية", "Ishbilia"], ["negm", "نجم جروب للتطوير العقاري", "Omar Negm Group"], ["jzoor", "جذور", "Jzoor"], ["golden", "جولدن لايف كمبوند", "Golden Life Compound"]];
 let lf='all',lAllOpen=false,lv='list',dlgI=null,lmapO=null,lmapG=null;
-const TCOL={gold:'#c9a227',grid:'#2a0f45',mega:'#8e44ec'};
+const TCOL={gold:'#b08d45',grid:'#1d0029',mega:'#5b2a86'};
 function paintLocs(){if(!$('lgrid'))return;
   $('lfil').innerHTML=[['all',t('lAll'),L.length],...Object.entries(TYPES).map(([k,p])=>[k,p[lang],L.filter(l=>l.type===k).length])].map(([k,n,c])=>`<button role="tab" data-lf="${k}" aria-selected="${lf===k}">${TCOL[k]?`<i style="background:${TCOL[k]}"></i>`:''}${esc(n)}<b>${c}</b></button>`).join('');
   $('lview').innerHTML=[['list','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>'],['map','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>']].map(([k,ic])=>`<button type="button" data-lv="${k}" aria-pressed="${lv===k}">${ic}${t(k==='list'?'vList':'vMap')}</button>`).join('');
   $('lgrid').hidden=lv==='map';$('lmap').hidden=lv!=='map';
-  const all=L.map((l,i)=>[l,i]).filter(([l])=>lf==='all'||l.type===lf),cap=4,show=lf!=='all'||lAllOpen?all:all.slice(0,cap);
+  const all=L.map((l,i)=>[l,i]).filter(([l])=>lf==='all'||l.type===lf),cap=3,show=lf!=='all'||lAllOpen?all:all.slice(0,cap);
   $('lgrid').innerHTML=show.map(([l,i])=>`<button class="lc" data-lg="${i}"><span class="lm"><img src="img/maps/${i+1}.webp" alt="" loading="lazy" style="object-position:50% ${MAPY[i]}%"><span class="tg">${esc(TYPES[l.type][lang])}</span></span><span class="lb"><h3>${esc(nm(l))}</h3><small>${esc(lm(l))}</small><small>${szT(l.size)} · ${t('panels',total(l))}</small><span class="lf"><span class="go">${t('lBtn')}</span></span></span></button>`).join('');
   if(lv==='map')drawMap();
   const mb=$('lmore');mb.hidden=lv==='map'||lf!=='all'||all.length<=cap;mb.textContent=lAllOpen?t('lLess'):t('lMore',all.length);}
@@ -385,12 +427,13 @@ function paintAd(){const bg=AD[adC][0],fg=AD[adC][1];$('adBg').setAttribute('fil
   const ts=[...g.querySelectorAll('.ln')],max=Math.max(...ts.map(e=>e.getComputedTextLength())),size=Math.min(88,88*300/(max||300));ts.forEach(e=>e.setAttribute('font-size',size));
   $('adName').placeholder=t('tryPh');
   $('sw').innerHTML=AD.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${i===adC}" aria-label="${i+1}" style="background:linear-gradient(135deg,${c[0]} 62%,${c[1]} 62%)"></button>`).join('');}
-function paintTypes(){$('tline').innerHTML=Object.entries(TYPES).map(([k,p])=>`<article class="ty"><h3>${esc(p[lang])}</h3><p>${p.sizes.map(szT).join(' · ')}</p><button type="button" class="pill" data-bt="${k}">${t('cta')}</button><div class="pic"><img src="${p.img}" alt="${esc(p[lang])}" loading="lazy"></div></article>`).join('')}
+function paintTypes(){$('tline').innerHTML=Object.entries(TYPES).map(([k,p])=>`<article class="ty"><div class="pic"><img src="${p.img}" alt="${esc(p[lang])}" loading="lazy"></div><h3>${esc(p[lang])}</h3><p>${p.sizes.map(szT).join('<br>')}</p><button type="button" class="pill" data-bt="${k}">${t('nBook')}</button></article>`).join('')}
 $('adName').oninput=paintAd;
 $('sw').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){adC=+b.dataset.c;paintAd()}});
 function bookType(k){type=k;loc=null;step=1;render();$('book').scrollIntoView({behavior:'smooth'})}
 $('tryBook').onclick=()=>{track('try_book',{});bookType('gold')};
 $('tline').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(b)bookType(b.dataset.bt)});
+$('fold').addEventListener('toggle',paintAd);
 if(document.fonts)document.fonts.ready.then(()=>paintAd());
 
 function chrome(){
