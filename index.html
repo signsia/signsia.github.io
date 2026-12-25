@@ -501,22 +501,21 @@ body,button,input,select,textarea,.duo,.hero h1,.hero h1 em,.duo em,.mt2 h3{font
 @media(min-width:761px){.stick{display:none}}
 @media(max-width:760px){.hero .hin{gap:16px}.hcta a{flex:1;min-width:140px;padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* ---- hero: big headline on cream, the gold sign photographed on the street ---- */
-.hero{display:flex;flex-direction:column;align-items:stretch;position:relative;overflow:hidden;direction:ltr;background:#f6f1e7;height:calc(100svh - 68px);min-height:480px;max-height:none;padding:0}
-.hero .hin{display:block;position:static;flex:none;width:auto;max-width:none;min-height:0;margin:0;padding:22px 22px 16px;background:none;text-align:left}
-.hero h1{margin:0;color:#1d0029;text-shadow:none;text-align:left;font-size:clamp(40px,13vw,88px);line-height:.98}
-.hero h1 em,html[dir=ltr] .hero h1 em{color:#76591f;font-size:.36em;margin-top:8px}
-.hero .gold1{order:2;position:relative;flex:1;width:auto;height:auto;min-height:0;margin:0;overflow:hidden;background:#1d2410}
-.hero .gold1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:none}
-.hero .gold1 .ad2{opacity:0;animation:ad2 10s ease-in-out infinite}
-@keyframes ad2{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
-.hcta{position:absolute;left:18px;right:18px;bottom:16px;width:auto;margin:0;z-index:3}html[dir=rtl] .hcta{direction:rtl}
+/* ---- hero: light poster, big headline, gold sign on a gold disc ---- */
+.hero{display:block;position:relative;overflow:hidden;direction:ltr;background:#f6f1e7;height:calc(100svh - 68px);min-height:480px;max-height:none;padding:0}
+.hero .gold1,.hero .hin{position:absolute;margin:0;padding:0;min-height:0;max-width:none;width:auto;height:auto;flex:none;align-self:auto;background:none}
+.hero .hin{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;left:22px;right:22px;top:28px;bottom:20px;z-index:3;text-align:left}
+.hero h1{margin:0;color:#1d0029;text-shadow:none;text-align:left;font-size:clamp(46px,15.5vw,96px);line-height:.98}
+.hero h1 em,html[dir=ltr] .hero h1 em{color:#76591f;font-size:.36em;margin-top:12px}
+.hcta{margin-top:auto}html[dir=rtl] .hcta{direction:rtl}
 .hcta .pri{background:#1d0029;color:#fff}.hcta .sec{color:#1d0029;border-color:#1d0029;background:#f6f1e7}
-@media(min-width:761px){.hero{flex-direction:row;align-items:center;height:min(720px,calc(100svh - 78px))}
-.hero .hin{flex:1;padding:0 4vw 0 7vw}.hero h1{font-size:min(8vw,112px,15svh)}
-.hero .gold1{flex:0 0 46%;align-self:stretch}
-.hcta{position:static;margin-top:28px;justify-content:flex-start}html[dir=rtl] .hcta{justify-content:flex-end}}
-@media(prefers-reduced-motion:reduce){.hero .gold1 .ad2{animation:none}}
+.hero .gold1{left:22%;right:4%;top:32%;bottom:98px;z-index:1}
+.hero .gold1::before{content:"";position:absolute;width:125%;aspect-ratio:1;right:-30%;top:12%;border-radius:50%;background:#c8a96a}
+.hero .gold1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(-18px 24px 22px rgba(29,0,41,.35))}
+@media(min-width:761px){.hero{height:min(720px,calc(100svh - 78px))}
+.hero .hin{left:7vw;right:45%;top:18%;bottom:auto}.hero h1{font-size:min(9vw,120px,15svh)}
+.hcta{margin-top:16px;justify-content:flex-start}html[dir=rtl] .hcta{justify-content:flex-end}
+.hero .gold1{left:56%;right:6%;top:5%;bottom:5%}.hero .gold1::before{width:110%;right:-5%}}
 /* the chat button waits until the hero is scrolled past, so it never covers the hero buttons */
 @media(max-width:760px){body.athero #ssc-btn,body.athero #ssc-nudge{opacity:0;visibility:hidden}}
 @media(max-width:360px){.hero .hin{left:16px;right:16px}.hcta{gap:8px}.hcta a{min-width:0;padding:0 8px;font-size:14px}}
@@ -534,7 +533,7 @@ body,button,input,select,textarea,.duo,.hero h1,.hero h1 em,.duo em,.mt2 h3{font
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="gold1"><img src="img/hero-1.webp" alt="يافطة دهبية في الشارع عليها إعلان وديان" width="1024" height="1536" fetchpriority="high"><img class="ad2" src="img/hero-2.webp" alt="يافطة دهبية في الشارع عليها إعلان رواسي" width="1024" height="1536"></div>
+  <div class="gold1"><img src="img/gold-hero.webp?v=3" alt="يافطة دهبية من ساين & سيا" width="1100" height="2775" fetchpriority="high"></div>
   <div class="hin"><h1 dir="ltr" lang="en"><span data-t="hA"></span><em data-t="hB"></em></h1>
     <div class="hcta"><a class="pri" href="#book" data-t="cta"></a><a class="sec" href="#locs" data-t="cvL"></a></div></div>
 </section>
